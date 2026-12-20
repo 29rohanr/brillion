@@ -53,6 +53,8 @@
     </div>
 
     <nav class="nav-actions">
+      <button class="icon-btn" id="btn-packs" title="Themed Packs">📦 <span>Packs</span></button>
+      <button class="icon-btn" id="btn-blight" title="Bluffing Blight">☣️ <span>Blight</span></button>
       <button class="icon-btn" id="btn-archive" title="Archived Brillions">🗂️ <span>Archive</span></button>
       <button class="icon-btn" id="btn-stats" title="Statistics">📊 <span>Stats</span></button>
       <button class="icon-btn" id="btn-help" title="How to Play">❓ <span>Rules</span></button>
@@ -83,7 +85,9 @@
 
         <div class="hero-actions">
           <button id="btn-start-daily" class="btn-primary btn-lg">Start Today's Dive ↓</button>
-          <button id="btn-open-archive-hero" class="btn-secondary btn-lg">Archived Brillions</button>
+          <button id="btn-open-packs-hero" class="btn-secondary btn-lg">📦 Themed Packs</button>
+          <button id="btn-open-blight-hero" class="btn-blight btn-lg">☣️ Bluffing Blight</button>
+          <button id="btn-open-archive-hero" class="btn-secondary btn-lg">🗂️ Archive</button>
         </div>
 
         <div class="reset-banner">
@@ -215,7 +219,126 @@
         <div id="summary-breakdown" class="breakdown-list"></div>
       </div>
     </section>
+
+    <!-- 4. BLUFFING BLIGHT VIEW (Our Original Twist on Puffer Party!) -->
+    <section id="view-blight" class="view">
+      <div class="blight-card krill-card">
+        <div class="blight-top">
+          <div>
+            <span class="edition-pill blight-pill">☣️ BLUFFING BLIGHT · HOT-POTATO + BLUFFING</span>
+            <h2 class="blight-title">BLUFFING BLIGHT</h2>
+          </div>
+          <button id="btn-blight-exit" class="btn-ghost-sm">← Exit</button>
+        </div>
+
+        <p class="blight-rules-brief">
+          Hidden fuse · 3 Hearts · No repeats. Play a <strong>Legit</strong> answer (Deep Cuts shave <strong>-2s</strong> off the fuse!),
+          <strong>🎭 BLUFF</strong> a fake word when panicked, or <strong>🚨 CALL BLIGHT</strong> to catch a bluffer!
+        </p>
+
+        <!-- Lobby / Mode Picker -->
+        <div id="blight-lobby" class="blight-lobby">
+          <div class="blight-mode-btns">
+            <button id="btn-blight-bots" class="btn-blight btn-lg">🤖 Play Solo vs. 3 Bots</button>
+            <button id="btn-blight-local" class="btn-secondary btn-lg">👥 Pass &amp; Play (Local Friends)</button>
+          </div>
+          <div id="blight-local-setup" class="blight-local-setup hidden">
+            <input type="text" id="blight-names-input" class="answer-input" placeholder="Enter 2-4 names separated by commas (e.g. Rohan, Alex, Maya)" />
+            <button id="btn-blight-start-local" class="btn-primary">Start Match →</button>
+          </div>
+        </div>
+
+        <!-- Active Match Area -->
+        <div id="blight-play-area" class="blight-play-area hidden">
+          <div id="blight-players-row" class="blight-players-row"></div>
+
+          <div class="blight-arena">
+            <div id="blight-spore-orb" class="blight-spore-orb">☣️</div>
+            <div class="blight-cat-label mono" id="blight-category-label">NAME A SOVEREIGN COUNTRY</div>
+            <div class="blight-holder-label" id="blight-holder-label">🤿 Your Turn</div>
+          </div>
+
+          <p id="blight-bot-thinking" class="blight-bot-thinking hidden"></p>
+
+          <div id="blight-input-wrap" class="blight-controls">
+            <button id="btn-call-blight" type="button" class="btn-call-blight hidden">🚨 CALL BLIGHT!</button>
+            <form id="blight-form" class="input-wrap" autocomplete="off">
+              <input type="text" id="blight-input" class="answer-input" placeholder="Type a valid answer — or a sneaky bluff..." spellcheck="false" autocomplete="off" />
+              <button type="submit" class="btn-primary">PASS ✓</button>
+              <button type="button" id="btn-submit-bluff" class="btn-bluff">🎭 BLUFF</button>
+            </form>
+            <p id="blight-feedback" class="retry-feedback hidden"></p>
+          </div>
+
+          <div id="blight-log-list" class="blight-log-list"></div>
+        </div>
+
+        <!-- Winner Box -->
+        <div id="blight-winner-box" class="blight-winner-box hidden">
+          <h3 id="blight-winner-title" class="blight-winner-title">🏆 WINNER!</h3>
+          <div class="hero-actions" style="margin-top:14px">
+            <button id="btn-blight-rematch" class="btn-blight btn-lg">↻ Play Again</button>
+            <button id="btn-blight-back-lobby" class="btn-secondary btn-lg">Change Mode</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- MODAL: THEMED PACKS (5 Free + 25 Supporter-Unlockable per Pack) -->
+  <div id="modal-packs" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="packs-title">
+    <div class="modal-card krill-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="packs-title">Themed Packs</h2>
+          <p class="modal-subtitle">All 7 questions on one theme — 100% unique prompts not in the 1,000 daily Brillions!</p>
+        </div>
+        <button class="modal-close" data-close="modal-packs" aria-label="Close">✕</button>
+      </div>
+
+      <div id="packs-donate-banner" class="donate-banner">
+        <div>
+          <strong class="gold-text">💖 Support Brillion ($4.99)</strong>
+          <p class="donate-sub">Unlock +25 bonus Brillions in every pack (30 games per pack = 125 extra Brillions!)</p>
+        </div>
+        <button id="btn-open-donate" class="btn-donate">Donate $4.99</button>
+      </div>
+
+      <div id="packs-list-view" class="packs-grid"></div>
+
+      <div id="pack-detail-view" class="hidden">
+        <div class="pack-detail-top">
+          <button id="btn-pack-back" class="btn-ghost-sm">← All Packs</button>
+          <span id="pack-detail-heading" class="pack-detail-heading"></span>
+        </div>
+        <div id="pack-games-grid" class="archive-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DONATE $4.99 SUPPORTER UNLOCK -->
+  <div id="modal-donate" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="donate-title">
+    <div class="modal-card krill-card">
+      <div class="modal-header">
+        <h2 id="donate-title">Support Brillion ($4.99)</h2>
+        <button class="modal-close" data-close="modal-donate" aria-label="Close">✕</button>
+      </div>
+      <div class="help-body">
+        <p>Every themed pack includes <strong>5 free Brillions</strong>. A one-time <strong>$4.99 donation</strong> unlocks <strong>25 more Brillions in every pack</strong> (up to <strong>30 games per pack</strong> — 125 extra games total!).</p>
+        <a id="btn-donate-link" href="https://buy.stripe.com/" target="_blank" rel="noopener noreferrer" class="btn-donate full-width" style="text-align:center;text-decoration:none;display:block;padding:13px;">
+          💖 Donate $4.99 to Unlock All 30 Games / Pack
+        </a>
+        <div class="supporter-code-box">
+          <label for="supporter-code-input" class="modal-section-title" style="display:block;margin-bottom:6px">Already donated? Enter Supporter Code:</label>
+          <div class="input-wrap">
+            <input type="text" id="supporter-code-input" class="answer-input" placeholder="Enter code (e.g. BRILLION-DEEP)" />
+            <button type="button" id="btn-redeem-code" class="btn-primary">Unlock</button>
+          </div>
+          <p id="supporter-code-msg" class="retry-feedback hidden"></p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: ARCHIVED BRILLIONS -->
   <div id="modal-archive" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="archive-title">

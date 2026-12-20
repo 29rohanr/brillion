@@ -2,11 +2,19 @@
 import { PUZZLES, TIERS, getRankBand } from './puzzles.js';
 import { matchAnswer, getAllTieredAnswers } from './matcher.js';
 import { loadWikiBanks } from './wiki.js';
+import { BluffingBlightGame } from './blight.js';
 import { sound } from './sound.js';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
+const SUPPORTER_KEY = 'brillion_supporter_unlocked';
+const VALID_SUPPORTER_CODES = ['BRILLION-DEEP', 'BRILLION-PRO', 'BRILLION-30'];
 const LAUNCH_DATE_ET = '2026-12-11';
+
+let packsData = [];
+let blightGame = null;
+let lastBlightMode = 'bots';
+let lastBlightNames = [];
 
 // ============================================================================
 // DAILY RESET SCHEDULER (9:00 PM PT = Midnight America/New_York)
@@ -124,6 +132,8 @@ const els = {
 
   headerEdition: document.getElementById('header-edition'),
   btnHome: document.getElementById('btn-home'),
+  btnPacks: document.getElementById('btn-packs'),
+  btnBlight: document.getElementById('btn-blight'),
   btnArchive: document.getElementById('btn-archive'),
   btnStats: document.getElementById('btn-stats'),
   btnHelp: document.getElementById('btn-help'),
@@ -133,11 +143,28 @@ const els = {
   viewLanding: document.getElementById('view-landing'),
   viewGame: document.getElementById('view-game'),
   viewSummary: document.getElementById('view-summary'),
+  viewBlight: document.getElementById('view-blight'),
 
   landingEditionLabel: document.getElementById('landing-edition-label'),
   btnStartDaily: document.getElementById('btn-start-daily'),
+  btnOpenPacksHero: document.getElementById('btn-open-packs-hero'),
+  btnOpenBlightHero: document.getElementById('btn-open-blight-hero'),
   btnOpenArchiveHero: document.getElementById('btn-open-archive-hero'),
   landingCountdown: document.getElementById('landing-countdown'),
+
+  modalPacks: document.getElementById('modal-packs'),
+  packsDonateBanner: document.getElementById('packs-donate-banner'),
+  btnOpenDonate: document.getElementById('btn-open-donate'),
+  packsListView: document.getElementById('packs-list-view'),
+  packDetailView: document.getElementById('pack-detail-view'),
+  btnPackBack: document.getElementById('btn-pack-back'),
+  packDetailHeading: document.getElementById('pack-detail-heading'),
+  packGamesGrid: document.getElementById('pack-games-grid'),
+
+  modalDonate: document.getElementById('modal-donate'),
+  supporterCodeInput: document.getElementById('supporter-code-input'),
+  btnRedeemCode: document.getElementById('btn-redeem-code'),
+  supporterCodeMsg: document.getElementById('supporter-code-msg'),
 
   hudProgress: document.getElementById('hud-progress'),
   hudDepth: document.getElementById('hud-depth'),
@@ -194,6 +221,138 @@ function switchView(name) {
   els.viewLanding.classList.toggle('active', name === 'landing');
   els.viewGame.classList.toggle('active', name === 'game');
   els.viewSummary.classList.toggle('active', name === 'summary');
+  els.viewBlight.classList.toggle('active', name === 'blight');
+  if (name !== 'blight' && blightGame) blightGame.stop();
+}
+
+function isSupporterUnlocked() {
+  return localStorage.getItem(SUPPORTER_KEY) === 'true';
+}
+
+function loadPacks() {
+  return fetch('./data/packs.json')
+    .then(r => (r.ok ? r.json() : []))
+    .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
+    .catch(() => []);
+}
+
+function startPackGame(pack, game, forceReplay = false) {
+  stopTimer();
+  const puzzleObj = {
+    id: game.id,
+    title: game.title,
+    isPack: true,
+    packName: pack.name,
+    questions: game.questions
+  };
+  state.activePuzzle = puzzleObj;
+  els.headerEdition.textContent = `${pack.emoji} ${game.title}`;
+
+  const existing = state.save.completed[game.id];
+  if (existing && !forceReplay) {
+    state.results = existing.results;
+    state.score = existing.score;
+    state.depth = existing.depth;
+    renderSummary();
+    return;
+  }
+
+  state.qIndex = 0;
+  state.results = [];
+  state.score = 0;
+  state.depth = 0;
+  state.awaitingNext = false;
+
+  updateOceanDepth(0);
+  switchView('game');
+  renderDiveDots();
+  loadQuestion(0);
+}
+
+function renderPacksModal() {
+  const unlocked = isSupporterUnlocked();
+  if (unlocked) {
+    els.packsDonateBanner.classList.add('unlocked');
+    els.packsDonateBanner.innerHTML = `
+      <div>
+        <strong class="green-text">🌟 Supporter Pass Active!</strong>
+        <p class="donate-sub">All 30 Brillions in every themed pack (150 pack games) are unlocked!</p>
+      </div>
+    `;
+  }
+
+  els.packDetailView.classList.add('hidden');
+  els.packsListView.classList.remove('hidden');
+  els.packsListView.innerHTML = '';
+
+  for (const pack of packsData) {
+    const avail = unlocked ? pack.totalCount : pack.freeCount;
+    const card = document.createElement('button');
+    card.className = 'pack-card';
+    card.innerHTML = `
+      <div class="pack-card-top">
+        <span class="pack-emoji">${pack.emoji}</span>
+        <span class="pack-count-pill">${avail} / ${pack.totalCount} UNLOCKED</span>
+      </div>
+      <div class="pack-name" style="color:${pack.accent}">${escapeHtml(pack.name)}</div>
+      <div class="pack-desc">${escapeHtml(pack.description)}</div>
+    `;
+    card.addEventListener('click', () => openPackDetail(pack));
+    els.packsListView.appendChild(card);
+  }
+  openModal(els.modalPacks);
+}
+
+function openPackDetail(pack) {
+  const unlocked = isSupporterUnlocked();
+  els.packsListView.classList.add('hidden');
+  els.packDetailView.classList.remove('hidden');
+  els.packDetailHeading.textContent = `${pack.emoji} ${pack.name} (${unlocked ? 30 : 5} / 30)`;
+  els.packGamesGrid.innerHTML = '';
+
+  for (const g of pack.games) {
+    const isLocked = g.locked && !unlocked;
+    const saved = state.save.completed[g.id];
+    const tile = document.createElement('button');
+    tile.className = `archive-tile${isLocked ? ' locked' : ''}`;
+
+    let statusLine = '<span class="archive-score" style="color:#7f97b4">Free · Play →</span>';
+    if (isLocked) {
+      statusLine = '<span class="archive-score gold-text">🔒 Donate $4.99</span>';
+    } else if (saved) {
+      const band = getRankBand(saved.score);
+      statusLine = `<span class="archive-score" style="color:${band.color}">${band.emoji} ${saved.depth.toLocaleString()}m (${saved.score}/700)</span>`;
+    }
+
+    tile.innerHTML = `
+      <div class="archive-top">
+        <span class="archive-num">#${g.num}</span>
+        <span class="archive-badge${saved ? ' done' : ''}">${isLocked ? 'LOCKED' : (saved ? 'DONE' : 'FREE')}</span>
+      </div>
+      <span class="archive-date">${escapeHtml(pack.name)}</span>
+      ${statusLine}
+    `;
+
+    tile.addEventListener('click', () => {
+      if (isLocked) {
+        openModal(els.modalDonate);
+      } else {
+        closeModal(els.modalPacks);
+        startPackGame(pack, g, false);
+      }
+    });
+    els.packGamesGrid.appendChild(tile);
+  }
+}
+
+function openBlightMode() {
+  stopTimer();
+  updateOceanDepth(260);
+  els.headerEdition.textContent = '☣️ Bluffing Blight';
+  document.getElementById('blight-lobby').classList.remove('hidden');
+  document.getElementById('blight-play-area').classList.add('hidden');
+  document.getElementById('blight-winner-box').classList.add('hidden');
+  switchView('blight');
 }
 
 function updateOceanDepth(score) {
@@ -878,9 +1037,92 @@ function initOceanCanvas() {
 
 function boot() {
   loadWikiBanks();
+  loadPacks();
   initOceanCanvas();
   updateLandingButtonLabel();
   els.muteIcon.textContent = sound.muted ? '🔇' : '🔊';
+
+  // Wire Bluffing Blight controller
+  blightGame = new BluffingBlightGame({
+    playArea: document.getElementById('blight-play-area'),
+    winnerBox: document.getElementById('blight-winner-box'),
+    winnerTitle: document.getElementById('blight-winner-title'),
+    playersRow: document.getElementById('blight-players-row'),
+    sporeOrb: document.getElementById('blight-spore-orb'),
+    categoryLabel: document.getElementById('blight-category-label'),
+    holderLabel: document.getElementById('blight-holder-label'),
+    botThinking: document.getElementById('blight-bot-thinking'),
+    inputWrap: document.getElementById('blight-input-wrap'),
+    input: document.getElementById('blight-input'),
+    callBtn: document.getElementById('btn-call-blight'),
+    feedback: document.getElementById('blight-feedback'),
+    logList: document.getElementById('blight-log-list')
+  });
+
+  const lobby = document.getElementById('blight-lobby');
+  const localSetup = document.getElementById('blight-local-setup');
+  const namesInput = document.getElementById('blight-names-input');
+
+  document.getElementById('btn-blight-bots').addEventListener('click', () => {
+    lastBlightMode = 'bots';
+    lobby.classList.add('hidden');
+    blightGame.startMatch('bots');
+  });
+  document.getElementById('btn-blight-local').addEventListener('click', () => {
+    localSetup.classList.toggle('hidden');
+    namesInput.focus();
+  });
+  document.getElementById('btn-blight-start-local').addEventListener('click', () => {
+    lastBlightMode = 'local';
+    lastBlightNames = namesInput.value.split(',').map(s => s.trim()).filter(Boolean);
+    lobby.classList.add('hidden');
+    blightGame.startMatch('local', lastBlightNames);
+  });
+  document.getElementById('blight-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    blightGame.submitHuman(document.getElementById('blight-input').value, false);
+  });
+  document.getElementById('btn-submit-bluff').addEventListener('click', () => {
+    blightGame.submitHuman(document.getElementById('blight-input').value, true);
+  });
+  document.getElementById('btn-call-blight').addEventListener('click', () => blightGame.callBlight());
+  document.getElementById('btn-blight-rematch').addEventListener('click', () => {
+    blightGame.startMatch(lastBlightMode, lastBlightNames);
+  });
+  document.getElementById('btn-blight-back-lobby').addEventListener('click', openBlightMode);
+  document.getElementById('btn-blight-exit').addEventListener('click', () => {
+    blightGame.stop();
+    updateOceanDepth(0);
+    els.headerEdition.textContent = 'Daily Dive';
+    switchView('landing');
+  });
+
+  // Wire Packs & $4.99 Donate modal
+  els.btnPacks.addEventListener('click', renderPacksModal);
+  els.btnOpenPacksHero.addEventListener('click', renderPacksModal);
+  els.btnPackBack.addEventListener('click', renderPacksModal);
+  els.btnBlight.addEventListener('click', openBlightMode);
+  els.btnOpenBlightHero.addEventListener('click', openBlightMode);
+  if (els.btnOpenDonate) {
+    els.btnOpenDonate.addEventListener('click', () => openModal(els.modalDonate));
+  }
+  els.btnRedeemCode.addEventListener('click', () => {
+    const code = els.supporterCodeInput.value.trim().toUpperCase();
+    if (VALID_SUPPORTER_CODES.includes(code)) {
+      localStorage.setItem(SUPPORTER_KEY, 'true');
+      els.supporterCodeMsg.style.color = '#34d399';
+      els.supporterCodeMsg.textContent = 'Unlocked all 30 Brillions in every pack! Enjoy!';
+      els.supporterCodeMsg.classList.remove('hidden');
+      setTimeout(() => {
+        closeModal(els.modalDonate);
+        renderPacksModal();
+      }, 900);
+    } else {
+      els.supporterCodeMsg.style.color = '#fca5a5';
+      els.supporterCodeMsg.textContent = 'Invalid code. Try BRILLION-DEEP after donating!';
+      els.supporterCodeMsg.classList.remove('hidden');
+    }
+  });
 
   const updateClocks = () => {
     const str = getCountdownToReset();
@@ -917,7 +1159,7 @@ function boot() {
   document.querySelectorAll('[data-close]').forEach(btn => {
     btn.addEventListener('click', () => closeModal(document.getElementById(btn.dataset.close)));
   });
-  [els.modalArchive, els.modalStats, els.modalHelp].forEach(modal => {
+  [els.modalArchive, els.modalStats, els.modalHelp, els.modalPacks, els.modalDonate].forEach(modal => {
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeModal(modal);
     });
@@ -954,7 +1196,14 @@ function boot() {
 
   els.btnShare.addEventListener('click', copyShareResults);
   els.btnReplay.addEventListener('click', () => {
-    if (state.activePuzzle) startPuzzle(state.activePuzzle.id, true);
+    if (!state.activePuzzle) return;
+    if (state.activePuzzle.isPack) {
+      const pack = packsData.find(p => p.name === state.activePuzzle.packName);
+      const game = pack?.games.find(g => g.id === state.activePuzzle.id);
+      if (pack && game) startPackGame(pack, game, true);
+    } else {
+      startPuzzle(state.activePuzzle.id, true);
+    }
   });
 }
 
