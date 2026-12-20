@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brillion — The Daily Deep-Sea Trivia Dive</title>
+  <meta name="description" content="Think deeper than the crowd. 7 daily questions, 25 seconds each, 6 rarity tiers from Plankton to One in a Brillion. Resets daily at 9:00 PM PT." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%230c1938'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fbbf24' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='26' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dynamic Deep-Sea Ocean Backdrop -->
+  <div id="ocean-backdrop" class="ocean-backdrop" data-zone="surface">
+    <div class="caustics"></div>
+    <canvas id="ocean-canvas"></canvas>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Depth Trench Gauge (Visible during gameplay) -->
+  <aside id="depth-gauge" class="depth-gauge hidden" aria-label="Ocean Depth Gauge">
+    <div class="gauge-track">
+      <div id="gauge-fill" class="gauge-fill" style="height: 0%"></div>
+      <div id="gauge-marker" class="gauge-marker" style="top: 0%">
+        <span class="diver-dot"></span>
+      </div>
+    </div>
+    <div class="gauge-labels">
+      <span>0m</span>
+      <span>1.5k</span>
+      <span>3.5k</span>
+      <span>5.5k</span>
+      <span>7km</span>
+    </div>
+  </aside>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand" id="btn-home" role="button" tabindex="0" aria-label="Brillion Home">
+      <span class="brand-icon" aria-hidden="true">🫧</span>
+      <div class="brand-text">
+        <span class="brand-name">BRILLION</span>
+        <span class="brand-tag" id="header-edition">Daily Dive</span>
+      </div>
+    </div>
+
+    <nav class="nav-actions">
+      <button class="icon-btn" id="btn-archive" title="Archived Brillions" aria-label="Archived Brillions">
+        <span class="btn-emoji">🗂️</span>
+        <span class="btn-label">Archive</span>
+      </button>
+      <button class="icon-btn" id="btn-stats" title="Statistics" aria-label="Statistics">
+        <span class="btn-emoji">📊</span>
+        <span class="btn-label">Stats</span>
+      </button>
+      <button class="icon-btn" id="btn-help" title="How to Play" aria-label="How to Play">
+        <span class="btn-emoji">❓</span>
+        <span class="btn-label">Rules</span>
+      </button>
+      <button class="icon-btn icon-only" id="btn-mute" title="Toggle Sound" aria-label="Toggle Sound">
+        <span id="mute-icon">🔊</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- 1. LANDING / TITLE VIEW -->
+    <section id="view-landing" class="view active">
+      <div class="hero-card glass-card">
+        <div class="edition-pill">
+          <span class="pulse-dot"></span>
+          <span id="landing-edition-label">Brillion #10 · Today's Dive</span>
+        </div>
+
+        <h1 class="hero-title">
+          Think Deeper<br />
+          <span class="gradient-text">Than the Crowd.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          7 trivia prompts. 25 seconds each. Obvious answers keep you floating with the
+          <strong>Plankton</strong> — rare, obscure gems sink you all the way to
+          <strong class="gold-text">One in a Brillion</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <button id="btn-start-daily" class="btn-primary btn-lg">
+            <span>Start Today's Dive</span>
+            <span class="arrow">↓</span>
+          </button>
+          <button id="btn-open-archive-hero" class="btn-secondary btn-lg">
+            <span>Play Archived Brillions</span>
+          </button>
+        </div>
+
+        <div class="tier-preview-strip" aria-label="Scoring Tiers">
+          <span class="tier-chip" style="--tc:#94a3b8">⚪ Plankton · 10</span>
+          <span class="tier-chip" style="--tc:#fb923c">🟠 Too Clever · 15</span>
+          <span class="tier-chip" style="--tc:#38bdf8">🔵 Schooler · 30</span>
+          <span class="tier-chip" style="--tc:#34d399">🟢 Rare · 60</span>
+          <span class="tier-chip" style="--tc:#c084fc">🟣 Deep Cut · 85</span>
+          <span class="tier-chip" style="--tc:#fbbf24">🌟 Brillion · 100</span>
+        </div>
+
+        <div class="reset-banner">
+          <span class="reset-label">Next Daily Brillion resets at 9:00 PM PT</span>
+          <span class="reset-clock mono" id="landing-countdown">--:--:--</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GAMEPLAY VIEW -->
+    <section id="view-game" class="view">
+      <div class="game-hud">
+        <div class="hud-left">
+          <span class="hud-pill" id="hud-progress">Question 1 / 7</span>
+          <span class="hud-category" id="hud-category">Geography</span>
+        </div>
+        <div class="hud-right">
+          <div class="hud-metric">
+            <span class="metric-label">DEPTH</span>
+            <span class="metric-val mono" id="hud-depth">0m</span>
+          </div>
+          <div class="hud-metric">
+            <span class="metric-label">SCORE</span>
+            <span class="metric-val mono" id="hud-score">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-dot dive progress -->
+      <div class="dive-dots" id="dive-dots" aria-label="Round Progress"></div>
+
+      <!-- Question Card -->
+      <div class="question-card glass-card" id="question-card">
+        <div class="timer-row">
+          <div class="timer-bar-bg">
+            <div class="timer-bar-fill" id="timer-bar-fill"></div>
+          </div>
+          <span class="timer-text mono" id="timer-text">25s</span>
+        </div>
+
+        <h2 class="question-prompt" id="question-prompt">Loading prompt...</h2>
+        <p class="question-hint" id="question-hint"></p>
+
+        <!-- Input state -->
+        <form id="answer-form" class="answer-form" autocomplete="off">
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="answer-input"
+              class="answer-input"
+              placeholder="Type your rarest valid answer..."
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              aria-label="Your Answer"
+            />
+            <button type="submit" id="btn-submit" class="btn-primary">Dive ↓</button>
+          </div>
+          <div class="input-footer">
+            <span class="tip-text">Press <kbd>Enter</kbd> to lock in · Misspellings forgiven</span>
+            <button type="button" id="btn-skip" class="btn-ghost-sm">Skip (0 pts)</button>
+          </div>
+        </form>
+
+        <!-- Reveal state -->
+        <div id="reveal-panel" class="reveal-panel hidden">
+          <div class="reveal-badge-row">
+            <span id="reveal-tier-badge" class="tier-badge">🌟 One in a Brillion</span>
+            <span id="reveal-points" class="reveal-points mono">+100 pts · +1,000m</span>
+          </div>
+
+          <div class="reveal-answer-line">
+            <span class="reveal-submitted-label">Your answer:</span>
+            <strong id="reveal-user-answer" class="reveal-user-answer">—</strong>
+          </div>
+
+          <p id="reveal-quip" class="reveal-quip hidden"></p>
+
+          <div class="reveal-peek">
+            <div class="peek-col">
+              <span class="peek-title">🌟 One in a Brillion</span>
+              <span id="peek-brillion" class="peek-val gold-text">—</span>
+            </div>
+            <div class="peek-col">
+              <span class="peek-title">🟠 Too Clever Trap</span>
+              <span id="peek-clever" class="peek-val orange-text">—</span>
+            </div>
+            <div class="peek-col">
+              <span class="peek-title">🟣 Sample Deep Cuts</span>
+              <span id="peek-deep" class="peek-val purple-text">—</span>
+            </div>
+          </div>
+
+          <button id="btn-next" class="btn-primary btn-lg full-width">
+            Next Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SUMMARY / RESULTS VIEW -->
+    <section id="view-summary" class="view">
+      <div class="summary-card glass-card">
+        <div class="summary-header">
+          <span class="edition-pill" id="summary-edition">Brillion #10</span>
+          <div class="summary-rank-emoji" id="summary-rank-emoji">🌟</div>
+          <h2 class="summary-rank-title" id="summary-rank-title">One in a Brillion</h2>
+          <p class="summary-zone" id="summary-zone">Hadal Trench</p>
+
+          <div class="summary-stats-row">
+            <div class="summary-stat">
+              <span class="stat-big mono" id="summary-depth">0m</span>
+              <span class="stat-sub">Total Depth (max 7,000m)</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-stat">
+              <span class="stat-big mono" id="summary-score">0 / 700</span>
+              <span class="stat-sub">Total Points</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button id="btn-share" class="btn-primary btn-lg">
+            <span>📋 Share Dive Results</span>
+          </button>
+          <button id="btn-summary-archive" class="btn-secondary btn-lg">
+            <span>🗂️ Play Archive</span>
+          </button>
+          <button id="btn-replay" class="btn-ghost">↻ Replay This Dive</button>
+        </div>
+        <p id="share-toast" class="share-toast hidden">Copied spoiler-free results to clipboard!</p>
+
+        <div class="reset-banner compact">
+          <span class="reset-label">Next Daily Brillion (9:00 PM PT)</span>
+          <span class="reset-clock mono" id="summary-countdown">--:--:--</span>
+        </div>
+
+        <h3 class="breakdown-heading">Dive Breakdown <span class="breakdown-sub">(click any round to inspect all tiers)</span></h3>
+        <div id="summary-breakdown" class="breakdown-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: ARCHIVED BRILLIONS -->
+  <div id="modal-archive" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="archive-title">
+    <div class="modal-card glass-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="archive-title">Archived Brillions</h2>
+          <p class="modal-subtitle">Dive into any past Brillion anytime. New puzzle drops daily at 9:00 PM PT.</p>
+        </div>
+        <button class="modal-close" data-close="modal-archive" aria-label="Close">✕</button>
+      </div>
+      <div id="archive-grid" class="archive-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: STATS -->
+  <div id="modal-stats" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2 id="stats-title">Your Diving Log</h2>
+        <button class="modal-close" data-close="modal-stats" aria-label="Close">✕</button>
+      </div>
+      <div class="stats-kpi-grid" id="stats-kpi-grid"></div>
+      <h3 class="modal-section-title">Answer Tier Distribution</h3>
+      <div class="tier-bars" id="stats-tier-bars"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: HOW TO PLAY -->
+  <div id="modal-help" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2 id="help-title">How to Play Brillion</h2>
+        <button class="modal-close" data-close="modal-help" aria-label="Close">✕</button>
+      </div>
+      <div class="help-body">
+        <p><strong>Brillion</strong> is a daily deep-sea trivia game where <strong>rarity is everything</strong>. Each Daily Dive has <strong>7 questions</strong> with <strong>25 seconds</strong> per prompt:</p>
+        <ul class="help-list">
+          <li><strong>Q1:</strong> Geography (Countries, States, or Cities — 25+ valid answers!)</li>
+          <li><strong>Q2:</strong> Chemical Element</li>
+          <li><strong>Q3:</strong> Sports</li>
+          <li><strong>Q4:</strong> Foods &amp; Drinks</li>
+          <li><strong>Q5:</strong> Days, Holidays, Years, Months, Festivals, or Religions</li>
+          <li><strong>Q6:</strong> Famous People (outside sports &amp; the periodic table)</li>
+          <li><strong>Q7:</strong> Miscellaneous</li>
+        </ul>
+        <p>Every point sinks your diver <strong>10 meters deeper</strong> (up to <strong>7,000m</strong>):</p>
+        <div class="help-tiers">
+          <div class="help-tier-row"><span>🌟 One in a Brillion</span><span class="mono gold-text">100 pts · 1,000m</span></div>
+          <div class="help-tier-row"><span>🟣 Deep Cut</span><span class="mono purple-text">85 pts · 850m</span></div>
+          <div class="help-tier-row"><span>🟢 Rare</span><span class="mono green-text">60 pts · 600m</span></div>
+          <div class="help-tier-row"><span>🔵 Schooler</span><span class="mono blue-text">30 pts · 300m</span></div>
+          <div class="help-tier-row"><span>🟠 Too Clever (the trivia trap!)</span><span class="mono orange-text">15 pts · 150m</span></div>
+          <div class="help-tier-row"><span>⚪ Plankton (obvious reflex)</span><span class="mono gray-text">10 pts · 100m</span></div>
+          <div class="help-tier-row"><span>🔴 Surface Miss / Time Up</span><span class="mono red-text">0 pts · 0m</span></div>
+        </div>
+        <p class="help-footnote">A new Daily Brillion unlocks every day at <strong>9:00 PM PT</strong> (midnight ET). Missed a day? Play any past puzzle in the <strong>Archive</strong>!</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
