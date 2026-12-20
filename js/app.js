@@ -546,42 +546,150 @@ function renderSummary() {
   state.results.forEach((r, idx) => {
     const q = puzzle.questions[idx];
     const tier = TIERS[r.tierId];
+    const allGrouped = getAllTieredAnswers(q);
+
+    // Build flat searchable entries with quip lookup
+    const quipMap = new Map();
+    for (const a of q.answers) {
+      if (a.quip) quipMap.set(a.name.toLowerCase(), a.quip);
+    }
+
+    const tierOrder = ['brillion', 'deep_cut', 'rare', 'schooler', 'too_clever', 'plankton'];
+    const allEntries = [];
+    for (const tid of tierOrder) {
+      const names = (allGrouped[tid] || []).slice().sort((x, y) => x.localeCompare(y));
+      for (const name of names) {
+        allEntries.push({
+          name,
+          tierId: tid,
+          quip: quipMap.get(name.toLowerCase()) || ''
+        });
+      }
+    }
 
     const item = document.createElement('div');
     item.className = 'breakdown-item';
 
     const header = document.createElement('div');
     header.className = 'breakdown-summary';
+    const displayAns = r.matchedName ? r.matchedName : `"${r.userInput}"`;
     header.innerHTML = `
-      <div class="breakdown-left">
-        <span class="breakdown-q">${idx + 1}. [${q.category}] ${q.prompt}</span>
-        <span class="breakdown-ans">You answered: <strong>${escapeHtml(r.matchedName || r.userInput)}</strong></span>
+      <div class="catch-row-left">
+        <span class="catch-num mono">${idx + 1}</span>
+        <span class="catch-icon">${tier.emoji}</span>
+        <div class="breakdown-left">
+          <span class="breakdown-q">${escapeHtml(q.prompt)}</span>
+          <span class="breakdown-ans">${escapeHtml(displayAns)}</span>
+        </div>
       </div>
       <div class="breakdown-right">
-        <span class="mini-tier" style="color:${tier.color};background:${tier.bg};border:1px solid ${tier.border}">
-          ${tier.emoji} ${tier.shortLabel} · +${r.points}
-        </span>
+        <span class="catch-pts mono" style="color:${tier.color}">${r.points}</span>
+        <span class="catch-toggle mono">+</span>
       </div>
     `;
 
     const drawer = document.createElement('div');
     drawer.className = 'breakdown-drawer hidden';
-    const allGrouped = getAllTieredAnswers(q);
-    const tierOrder = ['brillion', 'deep_cut', 'rare', 'schooler', 'too_clever', 'plankton'];
-    drawer.innerHTML = tierOrder.map(tid => {
-      const list = allGrouped[tid] || [];
-      if (!list.length) return '';
-      const t = TIERS[tid];
-      return `<div class="drawer-tier-line"><span class="drawer-tier-tag" style="color:${t.color}">${t.emoji} ${t.label} (${t.points}):</span> ${escapeHtml(list.join(', '))}</div>`;
-    }).join('');
 
-    header.addEventListener('click', () => drawer.classList.toggle('hidden'));
+    // Filter tabs: All + each non-empty tier with exact counts
+    const tabsWrap = document.createElement('div');
+    tabsWrap.className = 'tier-filter-tabs';
+
+    const searchInput = document.createElement('input');
+    searchInput.type = 'text';
+    searchInput.className = 'catch-search';
+    searchInput.placeholder = 'Search All answers...';
+
+    const listWrap = document.createElement('div');
+    listWrap.className = 'catch-answer-list';
+
+    let activeFilter = 'all';
+
+    const renderFilteredList = () => {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = allEntries.filter(ent => {
+        if (activeFilter !== 'all' && ent.tierId !== activeFilter) return false;
+        if (query && !ent.name.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        listWrap.innerHTML = `<div class="catch-empty">No matching answers found.</div>`;
+        return;
+      }
+
+      const cap = 200;
+      const slice = filtered.slice(0, cap);
+      listWrap.innerHTML = slice.map(ent => {
+        const t = TIERS[ent.tierId];
+        return `
+          <div class="catch-answer-row">
+            <div class="catch-answer-main">
+              <span>${t.emoji}</span>
+              <div>
+                <div class="catch-answer-name">${escapeHtml(ent.name)}</div>
+                ${ent.quip ? `<div class="catch-answer-quip">${escapeHtml(ent.quip)}</div>` : ''}
+              </div>
+            </div>
+            <span class="catch-answer-pts mono" style="color:${t.color}">+${t.points}</span>
+          </div>
+        `;
+      }).join('');
+
+      if (filtered.length > cap) {
+        const more = document.createElement('div');
+        more.className = 'catch-empty';
+        more.textContent = `Showing ${cap} of ${filtered.length.toLocaleString()} answers — type in the search bar to filter.`;
+        listWrap.appendChild(more);
+      }
+    };
+
+    const tabDefs = [{ id: 'all', label: 'All', count: allEntries.length, color: '#ffffff' }];
+    for (const tid of tierOrder) {
+      const c = (allGrouped[tid] || []).length;
+      if (c > 0) {
+        tabDefs.push({ id: tid, label: TIERS[tid].shortLabel, count: c, color: TIERS[tid].color });
+      }
+    }
+
+    tabDefs.forEach(td => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `tier-tab${td.id === 'all' ? ' active' : ''}`;
+      btn.style.color = td.color;
+      btn.innerHTML = `${td.label}<span class="tier-tab-count">${td.count.toLocaleString()}</span>`;
+      btn.addEventListener('click', () => {
+        activeFilter = td.id;
+        tabsWrap.querySelectorAll('.tier-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        searchInput.placeholder = td.id === 'all'
+          ? 'Search All answers...'
+          : `Search ${TIERS[td.id].label} answers...`;
+        renderFilteredList();
+      });
+      tabsWrap.appendChild(btn);
+    });
+
+    searchInput.addEventListener('input', renderFilteredList);
+
+    drawer.appendChild(tabsWrap);
+    drawer.appendChild(searchInput);
+    drawer.appendChild(listWrap);
+
+    let renderedOnce = false;
+    header.addEventListener('click', () => {
+      const nowHidden = drawer.classList.toggle('hidden');
+      header.querySelector('.catch-toggle').textContent = nowHidden ? '+' : '−';
+      if (!nowHidden && !renderedOnce) {
+        renderedOnce = true;
+        renderFilteredList();
+      }
+    });
+
     item.appendChild(header);
     item.appendChild(drawer);
     els.summaryBreakdown.appendChild(item);
   });
-
-  if (els.btnToggleAllTiers) els.btnToggleAllTiers.textContent = '👁️ Show All Answers';
 }
 
 function copyShareResults() {
