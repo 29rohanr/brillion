@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=20';
-import { getWikiEntriesForQuestion } from './wiki.js?v=20';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=22';
+import { getWikiEntriesForQuestion } from './wiki.js?v=22';
 
 export function normalize(str) {
   if (!str) return '';
@@ -47,11 +47,13 @@ function levenshtein(a, b) {
 }
 
 function maxAllowedDistance(target) {
-  // Never fuzzy-match pure numbers (like years) or short codes (<= 4 chars)
+  // Never fuzzy-match pure numbers (like years) or very short codes (<= 3 chars)
+  // For < 3 words: allow 0-3 letters off depending on word length!
   if (/^\d+$/.test(target)) return 0;
-  if (target.length <= 4) return 0;
-  if (target.length <= 8) return 1;
-  return 2;
+  if (target.length <= 3) return 0;
+  if (target.length <= 5) return 1;
+  if (target.length <= 8) return 2;
+  return 3;
 }
 
 function inferDomain(question) {
@@ -108,12 +110,22 @@ function findInList(normInput, list, getName, getAliases, allowShortForm = true)
     }
   }
 
-  // Pass 1.5: smart category short-form autocorrect (e.g. "tomato" -> "Tomato Soup", "miso" -> "Miso Soup")
+  // Pass 1.5: smart category short-form & 3+ word prefix autocorrect
+  // For 3+ word answers: if the last word is missing OR different (e.g. "mint chocolate" or "mint chocolate crunch" -> "Mint Chocolate Chip"), autocorrect!
   if (allowShortForm && normInput.length >= 3 && !/^\d+$/.test(normInput)) {
+    const inWords = normInput.split(' ');
     for (const item of list) {
-      const stripped = stripCategoryNoise(normalize(getName(item)));
+      const normName = normalize(getName(item));
+      const stripped = stripCategoryNoise(normName);
       if (stripped && stripped === normInput) {
         return { item, matchedText: getName(item) };
+      }
+      const candWords = normName.split(' ');
+      if (candWords.length >= 3 && (inWords.length === candWords.length - 1 || inWords.length === candWords.length)) {
+        const prefixMatch = candWords.slice(0, candWords.length - 1).every((w, i) => w === inWords[i]);
+        if (prefixMatch) {
+          return { item, matchedText: getName(item) };
+        }
       }
     }
   }

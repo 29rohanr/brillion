@@ -9,7 +9,7 @@ export function loadWikiBanks() {
   if (banksCache) return Promise.resolve(banksCache);
   if (loadPromise) return loadPromise;
 
-  loadPromise = fetch('./data/wiki_banks.json?v=20')
+  loadPromise = fetch('./data/wiki_banks.json?v=22')
     .then(res => (res.ok ? res.json() : {}))
     .then(data => {
       banksCache = data || {};
@@ -32,6 +32,7 @@ export function inferWikiBankKey(question) {
   if (question.wikiBank) return question.wikiBank;
   const p = (question.prompt || '').toLowerCase();
 
+  if (p.includes('ice cream')) return 'ice_cream';
   if (p.includes('indian dish')) return 'indian_dishes';
   if (p.includes('japanese dish')) return 'japanese_dishes';
   if (p.includes('mexican dish')) return 'mexican_dishes';
