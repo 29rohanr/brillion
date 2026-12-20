@@ -118,21 +118,31 @@ function findInList(normInput, list, getName, getAliases, allowShortForm = true)
     }
   }
 
-  // Pass 2: fuzzy Levenshtein autocorrect match
+  // Pass 2: fuzzy Levenshtein autocorrect match (checks full name, aliases, AND stripped short forms!)
   let best = null;
   let bestDist = Infinity;
+  const normInputSingular = normInput.length > 4 && normInput.endsWith('s') ? normInput.slice(0, -1) : normInput;
+
   for (const item of list) {
-    const candidates = [getName(item), ...(getAliases(item) || [])];
+    const baseName = getName(item);
+    const candidates = [baseName, ...(getAliases(item) || [])];
+    if (allowShortForm) {
+      const stripped = stripCategoryNoise(normalize(baseName));
+      if (stripped && stripped.length >= 4) candidates.push(stripped);
+    }
+
     for (const cand of candidates) {
       const normCand = normalize(cand);
       const limit = maxAllowedDistance(normCand);
       if (limit === 0) continue;
-      if (Math.abs(normCand.length - normInput.length) > limit) continue;
 
-      const dist = levenshtein(normInput, normCand);
-      if (dist <= limit && dist < bestDist) {
-        bestDist = dist;
-        best = { item, matchedText: cand };
+      for (const testIn of (normInputSingular !== normInput ? [normInput, normInputSingular] : [normInput])) {
+        if (Math.abs(normCand.length - testIn.length) > limit) continue;
+        const dist = levenshtein(testIn, normCand);
+        if (dist <= limit && dist < bestDist) {
+          bestDist = dist;
+          best = { item, matchedText: baseName };
+        }
       }
     }
   }
