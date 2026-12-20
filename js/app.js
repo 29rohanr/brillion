@@ -1,6 +1,6 @@
 // Brillion — Main Application Engine
 import { PUZZLES, TIERS, getRankBand } from './puzzles.js';
-import { matchAnswer } from './matcher.js';
+import { matchAnswer, getAllTieredAnswers } from './matcher.js';
 import { sound } from './sound.js';
 
 const QUESTION_TIME_SECONDS = 25;
@@ -174,6 +174,7 @@ const els = {
 
   answerForm: document.getElementById('answer-form'),
   answerInput: document.getElementById('answer-input'),
+  retryFeedback: document.getElementById('retry-feedback'),
   btnSkip: document.getElementById('btn-skip'),
 
   revealPanel: document.getElementById('reveal-panel'),
@@ -181,9 +182,6 @@ const els = {
   revealPoints: document.getElementById('reveal-points'),
   revealUserAnswer: document.getElementById('reveal-user-answer'),
   revealQuip: document.getElementById('reveal-quip'),
-  peekBrillion: document.getElementById('peek-brillion'),
-  peekClever: document.getElementById('peek-clever'),
-  peekDeep: document.getElementById('peek-deep'),
   btnNext: document.getElementById('btn-next'),
 
   summaryEdition: document.getElementById('summary-edition'),
@@ -197,6 +195,7 @@ const els = {
   btnReplay: document.getElementById('btn-replay'),
   shareToast: document.getElementById('share-toast'),
   summaryCountdown: document.getElementById('summary-countdown'),
+  btnToggleAllTiers: document.getElementById('btn-toggle-all-tiers'),
   summaryBreakdown: document.getElementById('summary-breakdown'),
 
   modalArchive: document.getElementById('modal-archive'),
@@ -227,6 +226,7 @@ function updateOceanDepth(score) {
   else if (score >= 151) zone = 'twilight';
 
   els.backdrop.setAttribute('data-zone', zone);
+  sound.setDepth(depth);
 
   const pct = Math.min(100, (depth / 7000) * 100);
   els.gaugeFill.style.height = `${pct}%`;
@@ -305,6 +305,8 @@ function loadQuestion(idx) {
 
   els.answerForm.classList.remove('hidden');
   els.revealPanel.classList.add('hidden');
+  els.retryFeedback.classList.add('hidden');
+  els.answerInput.classList.remove('shake');
   els.answerInput.value = '';
   els.answerInput.disabled = false;
   setTimeout(() => els.answerInput.focus(), 40);
@@ -347,7 +349,7 @@ function startTimer() {
 
     if (remainingMs <= 0) {
       stopTimer();
-      submitAnswer('', true);
+      submitAnswer('', true, false);
     }
   }, 60);
 }
@@ -359,14 +361,36 @@ function stopTimer() {
   }
 }
 
-function submitAnswer(rawInput, timedOut = false) {
+function submitAnswer(rawInput, timedOut = false, skipped = false) {
   if (state.awaitingNext) return;
-  stopTimer();
-  state.awaitingNext = true;
 
   const q = state.activePuzzle.questions[state.qIndex];
   const trimmed = rawInput.trim();
-  const matched = (!timedOut && trimmed) ? matchAnswer(trimmed, q) : null;
+
+  // If user pressed Enter with an empty box, just ignore and keep ticking
+  if (!timedOut && !skipped && !trimmed) {
+    els.answerInput.focus();
+    return;
+  }
+
+  const matched = (!timedOut && !skipped && trimmed) ? matchAnswer(trimmed, q) : null;
+
+  // KRILLION BEHAVIOR: If it's a wrong/unrecognized answer and time is still left,
+  // DO NOT end the round — shake, show feedback, and keep the timer ticking so they can retry!
+  if (!timedOut && !skipped && !matched) {
+    sound.playTier('miss');
+    els.retryFeedback.textContent = `"${trimmed}" doesn't match — keep trying before time runs out!`;
+    els.retryFeedback.classList.remove('hidden');
+    els.answerInput.classList.remove('shake');
+    void els.answerInput.offsetWidth; // trigger reflow for repeat shake
+    els.answerInput.classList.add('shake');
+    els.answerInput.select();
+    els.answerInput.focus();
+    return;
+  }
+
+  stopTimer();
+  state.awaitingNext = true;
 
   const tierId = matched ? matched.tier : 'miss';
   const tier = TIERS[tierId];
@@ -376,7 +400,7 @@ function submitAnswer(rawInput, timedOut = false) {
 
   const record = {
     questionIndex: state.qIndex,
-    userInput: timedOut ? '(Time Up)' : (trimmed || '(Skipped)'),
+    userInput: timedOut ? '(Time Up)' : (skipped ? '(Skipped)' : trimmed),
     matchedName: matched ? matched.name : null,
     tierId,
     points: tier.points,
@@ -393,7 +417,7 @@ function submitAnswer(rawInput, timedOut = false) {
   renderDiveDots();
   sound.playTier(tierId);
 
-  // Render Reveal Panel
+  // Render Reveal Panel (NO spoilers for other tiers until end of dive!)
   els.answerForm.classList.add('hidden');
   els.revealPanel.classList.remove('hidden');
 
@@ -405,7 +429,7 @@ function submitAnswer(rawInput, timedOut = false) {
 
   els.revealPoints.textContent = `+${tier.points} pts · +${tier.depth.toLocaleString()}m`;
   els.revealUserAnswer.textContent = matched
-    ? (matched.name.toLowerCase() === trimmed.toLowerCase() ? matched.name : `${matched.name} (from "${trimmed}")`)
+    ? (matched.name.toLowerCase() === trimmed.toLowerCase() ? matched.name : `${matched.name} (autocorrected from "${trimmed}")`)
     : record.userInput;
 
   // Quip
@@ -416,21 +440,12 @@ function submitAnswer(rawInput, timedOut = false) {
   } else if (tierId === 'miss') {
     els.revealQuip.textContent = timedOut
       ? 'Time ran out! You floated back to the surface for 0 points.'
-      : 'That answer was not on our verified list for this prompt.';
+      : 'Skipped — 0 points for this round.';
     els.revealQuip.classList.remove('hidden');
     els.revealQuip.classList.add('clever-quip');
   } else {
     els.revealQuip.classList.add('hidden');
   }
-
-  // Peek answers for this round
-  const brillionAns = q.answers.find(x => x.tier === 'brillion');
-  const cleverAns = q.answers.find(x => x.tier === 'too_clever');
-  const deepCuts = q.answers.filter(x => x.tier === 'deep_cut').slice(0, 3);
-
-  els.peekBrillion.textContent = brillionAns ? brillionAns.name : '—';
-  els.peekClever.textContent = cleverAns ? cleverAns.name : '—';
-  els.peekDeep.textContent = deepCuts.map(x => x.name).join(', ') || '—';
 
   els.btnNext.textContent = state.qIndex === 6 ? 'View Dive Summary →' : 'Next Question →';
   setTimeout(() => els.btnNext.focus(), 60);
@@ -528,9 +543,10 @@ function renderSummary() {
 
     const drawer = document.createElement('div');
     drawer.className = 'breakdown-drawer hidden';
+    const allGrouped = getAllTieredAnswers(q);
     const tierOrder = ['brillion', 'deep_cut', 'rare', 'schooler', 'too_clever', 'plankton'];
     drawer.innerHTML = tierOrder.map(tid => {
-      const list = q.answers.filter(x => x.tier === tid).map(x => x.name);
+      const list = allGrouped[tid] || [];
       if (!list.length) return '';
       const t = TIERS[tid];
       return `<div class="drawer-tier-line"><span class="drawer-tier-tag" style="color:${t.color}">${t.emoji} ${t.label} (${t.points}):</span> ${escapeHtml(list.join(', '))}</div>`;
@@ -544,6 +560,10 @@ function renderSummary() {
     item.appendChild(drawer);
     els.summaryBreakdown.appendChild(item);
   });
+
+  if (els.btnToggleAllTiers) {
+    els.btnToggleAllTiers.textContent = '👁️ Show All Answers';
+  }
 }
 
 function copyShareResults() {
@@ -712,6 +732,15 @@ function boot() {
   updateLandingButtonLabel();
   els.muteIcon.textContent = sound.muted ? '🔇' : '🔊';
 
+  // Start Krillion-style ambient underwater music on first user interaction
+  const unlockAudio = () => {
+    sound.startAmbientMusic();
+    document.removeEventListener('pointerdown', unlockAudio);
+    document.removeEventListener('keydown', unlockAudio);
+  };
+  document.addEventListener('pointerdown', unlockAudio);
+  document.addEventListener('keydown', unlockAudio);
+
   // Live 9:00 PM PT countdown clock
   const updateClocks = () => {
     const str = getCountdownToReset();
@@ -759,10 +788,19 @@ function boot() {
   // Gameplay form
   els.answerForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    submitAnswer(els.answerInput.value, false);
+    submitAnswer(els.answerInput.value, false, false);
   });
-  els.btnSkip.addEventListener('click', () => submitAnswer('', false));
+  els.btnSkip.addEventListener('click', () => submitAnswer('', false, true));
   els.btnNext.addEventListener('click', advanceQuestion);
+
+  if (els.btnToggleAllTiers) {
+    els.btnToggleAllTiers.addEventListener('click', () => {
+      const drawers = els.summaryBreakdown.querySelectorAll('.breakdown-drawer');
+      const anyHidden = Array.from(drawers).some(d => d.classList.contains('hidden'));
+      drawers.forEach(d => d.classList.toggle('hidden', !anyHidden));
+      els.btnToggleAllTiers.textContent = anyHidden ? '🙈 Hide All Answers' : '👁️ Show All Answers';
+    });
+  }
 
   // Enter key advances during reveal
   document.addEventListener('keydown', (e) => {

@@ -3,7 +3,8 @@
    ========================================================================== */
 
 :root {
-  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --text-primary: #f1f5f9;
@@ -170,13 +171,16 @@ html, body {
 }
 
 .diver-dot {
-  display: block;
-  width: 16px;
-  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #ffffff;
-  border: 3px solid var(--accent-cyan);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.9);
+  background: rgba(8, 28, 56, 0.92);
+  border: 2px solid var(--accent-cyan);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.9);
+  font-size: 13px;
 }
 
 .gauge-labels {
@@ -228,9 +232,10 @@ html, body {
 }
 
 .brand-name {
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 70%, #fbbf24 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -357,10 +362,11 @@ html, body {
 }
 
 .hero-title {
+  font-family: var(--font-display);
   font-size: clamp(36px, 6vw, 54px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   margin-bottom: 16px;
 }
 
@@ -689,6 +695,56 @@ html, body {
 .answer-input:focus {
   border-color: var(--accent-cyan);
   box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
+}
+
+.answer-input.shake {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.22);
+  animation: inputShake 0.36s ease;
+}
+
+@keyframes inputShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.retry-feedback {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fca5a5;
+}
+
+.reveal-spoiler-note {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breakdown-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.breakdown-top-row .breakdown-heading {
+  margin-bottom: 0;
+}
+
+.expand-all-btn {
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 5px 11px;
+}
+
+.expand-all-btn:hover {
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.18);
 }
 
 .input-footer {
