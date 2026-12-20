@@ -346,13 +346,6 @@ function getAllTieredAnswersRaw(question) {
         const tier = obscurityToTier(entity.obscurity);
         grouped[tier].push(entity.name);
         seen.add(norm);
-      } else if (entity.aliases) {
-        const validAlias = entity.aliases.find(al => satisfiesRule(al, rule));
-        if (validAlias && !seen.has(normalize(validAlias))) {
-          const tier = obscurityToTier(entity.obscurity);
-          grouped[tier].push(validAlias);
-          seen.add(norm);
-        }
       }
     }
   }
