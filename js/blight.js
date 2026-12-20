@@ -1,5 +1,10 @@
 // BLUFFING BLIGHT — Brillion's Original Twist on Puffer Party!
-// Hot-potato hidden fuse + 3 Hearts + BLUFFING + CALL BLIGHT accusations + Deep Cut Heat!
+// Supports:
+//   1. Real Online Multiplayer (4-letter Room Codes via PeerJS WebRTC P2P — no backend needed!)
+//   2. Solo vs. 3 Deep-Sea Bots
+//   3. Pass & Play (2-4 Local Friends)
+// Bluff UX: Never gives away valid answers — if your guess isn't in the database,
+// asks "Not in our database — do you want to BLUFF with '<word>'?"
 
 import { COUNTRIES, US_STATES, CAPITALS, ELEMENTS } from './knowledge.js';
 import { getWikiBanksSync } from './wiki.js';
@@ -18,6 +23,8 @@ const BLIGHT_CATEGORIES = [
   { id: 'painters',   label: 'Name a Famous Painter',       fakes: ['Lorenzo Marchetti', 'Henri Delacroix-Vane', 'Klara Lindqvist', 'Tomasz Vermeer'] },
   { id: 'sports',     label: 'Name a Sport',                fakes: ['Veloball', 'Skiff Polo', 'Trenchball', 'Kite Lacrosse', 'Cairn Toss'] }
 ];
+
+const AVATARS = ['🤿', '🦑', '🐙', '🦞', '🦈', '🐡'];
 
 function getPoolForCategory(catId) {
   const wiki = getWikiBanksSync();
@@ -48,6 +55,13 @@ function getPoolForCategory(catId) {
   }
 }
 
+function randomRoomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
+}
+
 export class BluffingBlightGame {
   constructor(dom) {
     this.dom = dom;
@@ -56,22 +70,281 @@ export class BluffingBlightGame {
     this.category = null;
     this.pool = [];
     this.usedNorms = new Set();
-    this.lastMove = null; // { playerIdx, text, isBluff, isDeep }
+    this.lastMove = null;
     this.fuseMs = 0;
     this.tickTimer = null;
     this.botTimeout = null;
     this.running = false;
     this.log = [];
+    this.pendingBluffWord = null;
+
+    // Online Multiplayer (PeerJS WebRTC) state
+    this.netRole = 'offline'; // 'offline' | 'host' | 'guest'
+    this.peer = null;
+    this.roomCode = null;
+    this.hostConn = null;
+    this.guestConns = new Map(); // peerId -> { conn, playerIdx }
+    this.myPlayerIdx = 0;
+    this.isCritical = false;
   }
 
-  stop() {
+  stop(keepNetwork = false) {
     this.running = false;
+    this.pendingBluffWord = null;
     if (this.tickTimer) { clearInterval(this.tickTimer); this.tickTimer = null; }
     if (this.botTimeout) { clearTimeout(this.botTimeout); this.botTimeout = null; }
+    if (!keepNetwork) {
+      this.disconnectOnline();
+    }
   }
 
+  disconnectOnline() {
+    try { this.hostConn?.close(); } catch (_) {}
+    for (const g of this.guestConns.values()) {
+      try { g.conn?.close(); } catch (_) {}
+    }
+    this.guestConns.clear();
+    try { this.peer?.destroy(); } catch (_) {}
+    this.peer = null;
+    this.hostConn = null;
+    this.roomCode = null;
+    this.netRole = 'offline';
+  }
+
+  // ==========================================================================
+  // ONLINE MULTIPLAYER (HOST / JOIN ROOM VIA PEERJS WEBRTC)
+  // ==========================================================================
+
+  hostOnlineRoom(hostName) {
+    this.stop(false);
+    if (typeof window.Peer === 'undefined') {
+      this.dom.onlineStatus.textContent = 'PeerJS failed to load — check your internet connection.';
+      return;
+    }
+
+    const code = randomRoomCode();
+    this.roomCode = code;
+    this.netRole = 'host';
+    this.myPlayerIdx = 0;
+    this.players = [{ name: hostName || 'Host', isBot: false, hearts: 3, avatar: AVATARS[0], peerId: 'HOST' }];
+
+    this.dom.onlineStatus.textContent = 'Creating online room...';
+    this.peer = new window.Peer(`brillion-blight-${code}`);
+
+    this.peer.on('open', () => {
+      this.dom.onlineRoomCode.textContent = code;
+      this.dom.onlineStatus.textContent = `Room ${code} is live! Share the code or invite link with friends.`;
+      this.dom.onlineStartBtn.classList.remove('hidden');
+      this.renderOnlineLobbyPlayers();
+    });
+
+    this.peer.on('connection', (conn) => {
+      conn.on('data', (msg) => this.handleHostMessage(conn, msg));
+      conn.on('close', () => {
+        const entry = this.guestConns.get(conn.peer);
+        if (entry) {
+          this.guestConns.delete(conn.peer);
+          if (!this.running) {
+            this.players = this.players.filter(p => p.peerId !== conn.peer);
+            this.renderOnlineLobbyPlayers();
+            this.broadcastLobby();
+          }
+        }
+      });
+    });
+
+    this.peer.on('error', (err) => {
+      this.dom.onlineStatus.textContent = `Connection issue: ${err.type || err.message}`;
+    });
+  }
+
+  joinOnlineRoom(codeInput, playerName) {
+    this.stop(false);
+    if (typeof window.Peer === 'undefined') {
+      this.dom.onlineStatus.textContent = 'PeerJS failed to load — check your internet connection.';
+      return;
+    }
+
+    const code = codeInput.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length < 4) {
+      this.dom.onlineStatus.textContent = 'Enter a valid 4-character room code.';
+      return;
+    }
+
+    this.roomCode = code;
+    this.netRole = 'guest';
+    this.dom.onlineStatus.textContent = `Connecting to room ${code}...`;
+    this.dom.onlineRoomCode.textContent = code;
+    this.dom.onlineStartBtn.classList.add('hidden');
+
+    this.peer = new window.Peer();
+    this.peer.on('open', () => {
+      const conn = this.peer.connect(`brillion-blight-${code}`, { reliable: true });
+      this.hostConn = conn;
+      conn.on('open', () => {
+        conn.send({ type: 'join', name: playerName || 'Diver' });
+        this.dom.onlineStatus.textContent = `Joined room ${code}! Waiting for host to start...`;
+      });
+      conn.on('data', (msg) => this.handleGuestMessage(msg));
+      conn.on('close', () => {
+        this.dom.onlineStatus.textContent = 'Disconnected from host.';
+      });
+    });
+
+    this.peer.on('error', (err) => {
+      this.dom.onlineStatus.textContent = `Could not join room ${code}: ${err.type || err.message}`;
+    });
+  }
+
+  handleHostMessage(conn, msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'join') {
+      if (this.running || this.players.length >= 6) {
+        conn.send({ type: 'error', text: 'Room is full or already in progress.' });
+        return;
+      }
+      const idx = this.players.length;
+      const p = {
+        name: String(msg.name || `Diver ${idx + 1}`).slice(0, 16),
+        isBot: false,
+        hearts: 3,
+        avatar: AVATARS[idx % AVATARS.length],
+        peerId: conn.peer
+      };
+      this.players.push(p);
+      this.guestConns.set(conn.peer, { conn, playerIdx: idx });
+      conn.send({ type: 'welcome', playerIdx: idx, roomCode: this.roomCode });
+      this.renderOnlineLobbyPlayers();
+      this.broadcastLobby();
+    } else if (msg.type === 'submit') {
+      const entry = this.guestConns.get(conn.peer);
+      if (!entry || entry.playerIdx !== this.turnIdx || !this.running) return;
+      this.processMoveSubmission(msg.text, Boolean(msg.asBluff), conn);
+    } else if (msg.type === 'call_blight') {
+      const entry = this.guestConns.get(conn.peer);
+      if (!entry || entry.playerIdx !== this.turnIdx || !this.running) return;
+      this.callBlight();
+    }
+  }
+
+  handleGuestMessage(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'welcome') {
+      this.myPlayerIdx = msg.playerIdx;
+    } else if (msg.type === 'lobby') {
+      this.players = msg.players;
+      this.renderOnlineLobbyPlayers();
+    } else if (msg.type === 'state') {
+      this.players = msg.players;
+      this.turnIdx = msg.turnIdx;
+      this.category = msg.category;
+      this.lastMove = msg.lastMove;
+      this.log = msg.log;
+      this.running = msg.running;
+      this.isCritical = msg.critical;
+
+      this.dom.onlineBox.classList.add('hidden');
+      this.dom.lobby.classList.add('hidden');
+      this.dom.winnerBox.classList.add('hidden');
+      this.dom.playArea.classList.remove('hidden');
+      this.dom.sporeOrb.classList.toggle('critical', this.isCritical);
+
+      if (msg.sound === 'tick') sound.playTick(true);
+      else if (msg.sound === 'pass') sound.playDescentTick(2);
+      else if (msg.sound === 'boom') sound.playTier('miss');
+
+      this.renderAll();
+      this.updateControlsForOnlineGuest();
+    } else if (msg.type === 'prompt_bluff') {
+      this.showBluffAsk(msg.word);
+    } else if (msg.type === 'reject') {
+      sound.playNoEcho();
+      this.dom.feedback.textContent = msg.text;
+      this.dom.feedback.classList.remove('hidden');
+    } else if (msg.type === 'winner') {
+      this.players = msg.players;
+      this.endMatch(msg.winnerIdx, true);
+    } else if (msg.type === 'error') {
+      this.dom.onlineStatus.textContent = msg.text;
+    }
+  }
+
+  renderOnlineLobbyPlayers() {
+    this.dom.onlinePlayersList.innerHTML = this.players.map((p, i) =>
+      `<span class="online-player-chip">${p.avatar} ${p.name}${i === 0 ? ' (Host)' : ''}</span>`
+    ).join('');
+  }
+
+  broadcastLobby() {
+    const payload = { type: 'lobby', players: this.players };
+    for (const g of this.guestConns.values()) g.conn.send(payload);
+  }
+
+  broadcastState(soundCue = null) {
+    if (this.netRole !== 'host') return;
+    // Never leak isBluff to guests!
+    const safeLastMove = this.lastMove
+      ? { playerIdx: this.lastMove.playerIdx, text: this.lastMove.text }
+      : null;
+    const payload = {
+      type: 'state',
+      players: this.players,
+      turnIdx: this.turnIdx,
+      category: this.category ? { id: this.category.id, label: this.category.label } : null,
+      lastMove: safeLastMove,
+      log: this.log,
+      running: this.running,
+      critical: this.isCritical,
+      sound: soundCue
+    };
+    for (const g of this.guestConns.values()) g.conn.send(payload);
+  }
+
+  startOnlineMatchAsHost() {
+    if (this.netRole !== 'host') return;
+    if (this.players.length < 2) {
+      this.dom.onlineStatus.textContent = 'Need at least 2 players in the room to start!';
+      return;
+    }
+    this.players.forEach(p => { p.hearts = 3; });
+    this.turnIdx = 0;
+    this.log = [];
+    this.running = true;
+    this.dom.onlineBox.classList.add('hidden');
+    this.dom.lobby.classList.add('hidden');
+    this.dom.winnerBox.classList.add('hidden');
+    this.dom.playArea.classList.remove('hidden');
+    this.startNewRound('Online Blight Match started! Pass the Spore before the hidden fuse blows!');
+  }
+
+  updateControlsForOnlineGuest() {
+    const isMyTurn = this.running && this.turnIdx === this.myPlayerIdx;
+    this.clearBluffAsk();
+    if (isMyTurn) {
+      this.dom.botThinking.classList.add('hidden');
+      this.dom.inputWrap.classList.remove('hidden');
+      this.dom.feedback.classList.add('hidden');
+      this.dom.callBtn.classList.toggle('hidden', !this.lastMove);
+      if (this.lastMove) {
+        const prevName = this.players[this.lastMove.playerIdx]?.name || 'Opponent';
+        this.dom.callBtn.textContent = `🚨 CALL BLIGHT on "${this.lastMove.text}" (${prevName})`;
+      }
+      setTimeout(() => this.dom.input.focus(), 40);
+    } else {
+      this.dom.inputWrap.classList.add('hidden');
+      this.dom.botThinking.classList.remove('hidden');
+      const cur = this.players[this.turnIdx];
+      this.dom.botThinking.textContent = cur ? `${cur.avatar} Waiting for ${cur.name}...` : '';
+    }
+  }
+
+  // ==========================================================================
+  // OFFLINE MODES (SOLO VS BOTS / PASS & PLAY)
+  // ==========================================================================
+
   startMatch(mode = 'bots', customNames = []) {
-    this.stop();
+    this.stop(false);
+    this.netRole = 'offline';
     if (mode === 'bots') {
       this.players = [
         { name: 'You',      isBot: false, hearts: 3, avatar: '🤿' },
@@ -81,9 +354,8 @@ export class BluffingBlightGame {
       ];
     } else {
       const names = customNames.filter(Boolean);
-      const avatars = ['🤿', '🦑', '🐙', '🦞'];
       this.players = (names.length >= 2 ? names : ['Diver 1', 'Diver 2', 'Diver 3']).slice(0, 4).map((n, i) => ({
-        name: n, isBot: false, hearts: 3, avatar: avatars[i % avatars.length]
+        name: n, isBot: false, hearts: 3, avatar: AVATARS[i % AVATARS.length]
       }));
     }
 
@@ -117,14 +389,14 @@ export class BluffingBlightGame {
       return;
     }
 
-    // Pick a category with plenty of entries
     const validCats = BLIGHT_CATEGORIES.filter(c => getPoolForCategory(c.id).length >= 20);
     this.category = validCats[Math.floor(Math.random() * validCats.length)] || BLIGHT_CATEGORIES[0];
     this.pool = getPoolForCategory(this.category.id);
     this.usedNorms = new Set();
     this.lastMove = null;
+    this.isCritical = false;
+    this.clearBluffAsk();
 
-    // Hidden randomized fuse between 14s and 26s!
     this.fuseMs = (14 + Math.random() * 12) * 1000;
 
     if (this.players[this.turnIdx].hearts <= 0) {
@@ -133,6 +405,7 @@ export class BluffingBlightGame {
 
     this.addLog(bannerText, 'system');
     this.renderAll();
+    this.broadcastState(null);
     this.startFuseLoop();
     this.scheduleTurn();
   }
@@ -144,12 +417,18 @@ export class BluffingBlightGame {
       if (!this.running) return;
       this.fuseMs -= 100;
 
-      // Tension pulse when fuse gets low (hidden exact seconds, just visual danger pulse + ticks under 5s!)
       const secLeft = Math.ceil(this.fuseMs / 1000);
-      this.dom.sporeOrb.classList.toggle('critical', secLeft <= 5);
+      const crit = secLeft <= 5;
+      if (crit !== this.isCritical) {
+        this.isCritical = crit;
+        this.dom.sporeOrb.classList.toggle('critical', crit);
+        this.broadcastState(null);
+      }
+
       if (secLeft <= 5 && secLeft > 0 && secLeft !== lastBeepSec) {
         lastBeepSec = secLeft;
         sound.playTick(secLeft <= 2);
+        this.broadcastState('tick');
       }
 
       if (this.fuseMs <= 0) {
@@ -166,6 +445,7 @@ export class BluffingBlightGame {
     this.players[victimIdx].hearts = Math.max(0, this.players[victimIdx].hearts - 1);
     this.addLog(message, 'boom');
     this.renderAll();
+    this.broadcastState('boom');
 
     const alive = this.getAliveIndices();
     if (alive.length <= 1) {
@@ -175,12 +455,16 @@ export class BluffingBlightGame {
 
     this.turnIdx = this.nextAliveIndex(victimIdx);
     setTimeout(() => {
-      if (this.running) this.startNewRound(`Fresh Blight Spore! New category dropped.`);
-    }, 1200);
+      if (this.running) this.startNewRound('Fresh Blight Spore! New category dropped.');
+    }, 1300);
   }
 
-  endMatch(winnerIdx) {
-    this.stop();
+  endMatch(winnerIdx, fromNetwork = false) {
+    if (!fromNetwork && this.netRole === 'host') {
+      const payload = { type: 'winner', winnerIdx, players: this.players };
+      for (const g of this.guestConns.values()) g.conn.send(payload);
+    }
+    this.stop(this.netRole !== 'offline');
     const winner = this.players[winnerIdx];
     sound.playTier('brillion');
     this.dom.playArea.classList.add('hidden');
@@ -191,14 +475,24 @@ export class BluffingBlightGame {
 
   scheduleTurn() {
     if (this.botTimeout) { clearTimeout(this.botTimeout); this.botTimeout = null; }
+    this.clearBluffAsk();
     const current = this.players[this.turnIdx];
     this.renderAll();
+
+    if (this.netRole === 'host') {
+      this.broadcastState(null);
+      if (this.turnIdx !== 0) {
+        this.dom.inputWrap.classList.add('hidden');
+        this.dom.botThinking.classList.remove('hidden');
+        this.dom.botThinking.textContent = `${current.avatar} Waiting for ${current.name}...`;
+        return;
+      }
+    }
 
     if (current.isBot) {
       this.dom.inputWrap.classList.add('hidden');
       this.dom.botThinking.classList.remove('hidden');
       this.dom.botThinking.textContent = `${current.avatar} ${current.name} is holding the Blight Spore...`;
-
       const thinkMs = 1500 + Math.random() * 1900;
       this.botTimeout = setTimeout(() => this.runBotTurn(), thinkMs);
     } else {
@@ -217,9 +511,6 @@ export class BluffingBlightGame {
 
   runBotTurn() {
     if (!this.running) return;
-    const bot = this.players[this.turnIdx];
-
-    // 1. Should the bot CALL BLIGHT on the previous move?
     if (this.lastMove) {
       const suspectChance = this.lastMove.isBluff ? 0.42 : (this.lastMove.isDeep ? 0.22 : 0.04);
       if (Math.random() < suspectChance) {
@@ -228,60 +519,101 @@ export class BluffingBlightGame {
       }
     }
 
-    // 2. Otherwise bot plays a legit answer (78%) or sneaks a BLUFF (22%)!
     const doBluff = Math.random() < 0.22;
     if (doBluff) {
-      const fake = this.category.fakes[Math.floor(Math.random() * this.category.fakes.length)] +
-        (this.usedNorms.has(normalize(this.category.fakes[0])) ? ' II' : '');
-      this.commitMove(fake, true, false);
+      const fake = this.category.fakes[Math.floor(Math.random() * this.category.fakes.length)];
+      this.commitMove(this.usedNorms.has(normalize(fake)) ? `${fake} Prime` : fake, true, false);
     } else {
       const unused = this.pool.filter(x => !this.usedNorms.has(normalize(x.name)));
       if (!unused.length) {
         this.commitMove('Abyssalia', true, false);
         return;
       }
-      // Prefer common/mid answers, occasionally a Deep Cut
-      const sliceMax = Math.min(unused.length, 65);
-      const pick = unused[Math.floor(Math.random() * sliceMax)];
+      const pick = unused[Math.floor(Math.random() * Math.min(unused.length, 65))];
       this.commitMove(pick.name, false, pick.isDeep);
     }
   }
 
+  // ==========================================================================
+  // BLUFF CONFIRMATION UX (Never gives away answers — asks if they want to bluff!)
+  // ==========================================================================
+
+  showBluffAsk(word) {
+    this.pendingBluffWord = word;
+    sound.playNoEcho();
+    this.dom.bluffPromptText.textContent = `"${word}" is not in our database — do you want to bluff with it?`;
+    this.dom.bluffConfirmBtn.textContent = `🎭 YES, BLUFF "${word}"`;
+    this.dom.bluffPromptBox.classList.remove('hidden');
+  }
+
+  clearBluffAsk() {
+    this.pendingBluffWord = null;
+    if (this.dom.bluffPromptBox) this.dom.bluffPromptBox.classList.add('hidden');
+  }
+
+  confirmPendingBluff() {
+    if (!this.pendingBluffWord) return;
+    const word = this.pendingBluffWord;
+    this.clearBluffAsk();
+    this.submitHuman(word, true);
+  }
+
   submitHuman(rawText, asBluff = false) {
-    if (!this.running || this.players[this.turnIdx].isBot) return;
+    if (!this.running) return;
     const text = rawText.trim();
     if (!text) return;
 
+    if (this.netRole === 'guest') {
+      if (this.turnIdx !== this.myPlayerIdx) return;
+      this.hostConn?.send({ type: 'submit', text, asBluff });
+      if (asBluff) this.dom.input.value = '';
+      return;
+    }
+
+    if (this.players[this.turnIdx].isBot) return;
+    if (this.netRole === 'host' && this.turnIdx !== 0) return;
+
+    this.processMoveSubmission(text, asBluff, null);
+  }
+
+  processMoveSubmission(rawText, asBluff, guestConn) {
+    const text = rawText.trim();
     const norm = normalize(text);
+
     if (this.usedNorms.has(norm)) {
-      sound.playTier('miss');
-      this.dom.feedback.textContent = `"${text}" was already played! Pick another or BLUFF!`;
-      this.dom.feedback.classList.remove('hidden');
-      this.dom.input.select();
+      const msg = `"${text}" was already played this round! Try another word.`;
+      if (guestConn) guestConn.send({ type: 'reject', text: msg });
+      else {
+        sound.playNoEcho();
+        this.dom.feedback.textContent = msg;
+        this.dom.feedback.classList.remove('hidden');
+        this.dom.input.select();
+      }
       return;
     }
 
     if (asBluff) {
-      // Smuggle ANY plausible fake word past the database!
       if (text.length < 3) {
-        this.dom.feedback.textContent = 'Bluff must be at least 3 letters!';
-        this.dom.feedback.classList.remove('hidden');
+        const msg = 'Bluff must be at least 3 letters!';
+        if (guestConn) guestConn.send({ type: 'reject', text: msg });
+        else {
+          this.dom.feedback.textContent = msg;
+          this.dom.feedback.classList.remove('hidden');
+        }
         return;
       }
       this.commitMove(text, true, false);
       return;
     }
 
-    // Validate against real pool
     const match = this.pool.find(x =>
       normalize(x.name) === norm || (x.aliases || []).some(al => normalize(al) === norm)
     );
 
     if (!match) {
-      sound.playTier('miss');
-      this.dom.feedback.textContent = `"${text}" isn't in the database — try again OR click 🎭 BLUFF to smuggle it!`;
-      this.dom.feedback.classList.remove('hidden');
-      this.dom.input.select();
+      // Do NOT give away any answer — tell them it's not there & ask if they want to bluff!
+      if (guestConn) guestConn.send({ type: 'prompt_bluff', word: text });
+      else this.showBluffAsk(text);
       return;
     }
 
@@ -289,13 +621,13 @@ export class BluffingBlightGame {
   }
 
   commitMove(displayText, isBluff, isDeep) {
+    this.clearBluffAsk();
     const actor = this.players[this.turnIdx];
     this.usedNorms.add(normalize(displayText));
     this.lastMove = { playerIdx: this.turnIdx, text: displayText, isBluff, isDeep };
 
     sound.playDescentTick(isDeep ? 4 : 1);
 
-    // 8-second safety floor on pass — EXCEPT a Deep Cut shaves 2 seconds off the fuse!
     if (this.fuseMs < 8000) this.fuseMs = 8000;
     if (!isBluff && isDeep) {
       this.fuseMs = Math.max(5500, this.fuseMs - 2000);
@@ -305,11 +637,17 @@ export class BluffingBlightGame {
     }
 
     this.turnIdx = this.nextAliveIndex(this.turnIdx);
+    this.broadcastState('pass');
     this.scheduleTurn();
   }
 
   callBlight() {
     if (!this.running || !this.lastMove) return;
+    if (this.netRole === 'guest') {
+      if (this.turnIdx === this.myPlayerIdx) this.hostConn?.send({ type: 'call_blight' });
+      return;
+    }
+
     if (this.tickTimer) { clearInterval(this.tickTimer); this.tickTimer = null; }
     if (this.botTimeout) { clearTimeout(this.botTimeout); this.botTimeout = null; }
 
@@ -352,9 +690,8 @@ export class BluffingBlightGame {
   renderAll() {
     this.renderPlayers();
     this.dom.categoryLabel.textContent = this.category ? this.category.label.toUpperCase() : '';
-    this.dom.holderLabel.textContent = this.running
-      ? `${this.players[this.turnIdx].avatar} ${this.players[this.turnIdx].name}'s Turn`
-      : '';
+    const cur = this.players[this.turnIdx];
+    this.dom.holderLabel.textContent = (this.running && cur) ? `${cur.avatar} ${cur.name}'s Turn` : '';
     this.dom.logList.innerHTML = this.log.map(entry =>
       `<div class="blight-log-row ${entry.kind}">${entry.text}</div>`
     ).join('');

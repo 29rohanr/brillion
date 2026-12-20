@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
   <!-- EXACT KRILLION-STYLE OCEAN SCENE BACKDROP -->
@@ -243,12 +244,37 @@
         <!-- Lobby / Mode Picker -->
         <div id="blight-lobby" class="blight-lobby">
           <div class="blight-mode-btns">
-            <button id="btn-blight-bots" class="btn-blight btn-lg">🤖 Play Solo vs. 3 Bots</button>
-            <button id="btn-blight-local" class="btn-secondary btn-lg">👥 Pass &amp; Play (Local Friends)</button>
+            <button id="btn-blight-online" class="btn-primary btn-lg">🌐 Play Online vs. Friends</button>
+            <button id="btn-blight-bots" class="btn-blight btn-lg">🤖 Solo vs. 3 Bots</button>
+            <button id="btn-blight-local" class="btn-secondary btn-lg">👥 Pass &amp; Play</button>
           </div>
           <div id="blight-local-setup" class="blight-local-setup hidden">
             <input type="text" id="blight-names-input" class="answer-input" placeholder="Enter 2-4 names separated by commas (e.g. Rohan, Alex, Maya)" />
             <button id="btn-blight-start-local" class="btn-primary">Start Match →</button>
+          </div>
+        </div>
+
+        <!-- Online Room Setup (WebRTC P2P Room Codes!) -->
+        <div id="blight-online-box" class="blight-online-box hidden">
+          <div class="online-form-row">
+            <input type="text" id="blight-online-name" class="answer-input" placeholder="Your diver name (e.g. Rohan)" maxlength="16" />
+          </div>
+          <div class="online-split-row">
+            <button id="btn-online-host" class="btn-blight">🏠 Host New Room</button>
+            <div class="online-join-wrap">
+              <input type="text" id="blight-join-code" class="answer-input mono" placeholder="4-LETTER CODE" maxlength="4" style="text-transform:uppercase;max-width:155px" />
+              <button id="btn-online-join" class="btn-primary">Join →</button>
+            </div>
+          </div>
+
+          <div class="online-room-panel">
+            <div class="online-code-row">
+              <span>ROOM CODE: <strong id="blight-room-code" class="gold-text mono">----</strong></span>
+              <button id="btn-copy-room-link" class="btn-ghost-sm">📋 Copy Invite Link</button>
+            </div>
+            <p id="blight-online-status" class="online-status">Host a room or enter a friend's 4-letter code to play live!</p>
+            <div id="blight-online-players" class="online-players-list"></div>
+            <button id="btn-online-start" class="btn-primary btn-lg full-width hidden" style="margin-top:10px">Start Online Match →</button>
           </div>
         </div>
 
@@ -267,10 +293,13 @@
           <div id="blight-input-wrap" class="blight-controls">
             <button id="btn-call-blight" type="button" class="btn-call-blight hidden">🚨 CALL BLIGHT!</button>
             <form id="blight-form" class="input-wrap" autocomplete="off">
-              <input type="text" id="blight-input" class="answer-input" placeholder="Type a valid answer — or a sneaky bluff..." spellcheck="false" autocomplete="off" />
-              <button type="submit" class="btn-primary">PASS ✓</button>
-              <button type="button" id="btn-submit-bluff" class="btn-bluff">🎭 BLUFF</button>
+              <input type="text" id="blight-input" class="answer-input" placeholder="Type an answer (or try a bluff)..." spellcheck="false" autocomplete="off" />
+              <button type="submit" class="btn-primary">PASS SPORE →</button>
             </form>
+            <div id="blight-bluff-prompt" class="bluff-prompt-box hidden">
+              <span id="blight-bluff-prompt-text">Not in our database — do you want to bluff?</span>
+              <button type="button" id="btn-confirm-bluff" class="btn-bluff">🎭 YES, BLUFF</button>
+            </div>
             <p id="blight-feedback" class="retry-feedback hidden"></p>
           </div>
 

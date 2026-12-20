@@ -40,8 +40,10 @@ export function inferWikiBankKey(question) {
   if (p.includes('cocktail') || p.includes('mocktail')) return 'cocktails';
   if (p.includes('spice') || p.includes('herb')) return 'spices';
   if (p.includes('beverage') || p.includes('drink')) return 'beverages';
+  if (p.includes('fruit')) return 'fruits';
+  if (p.includes('vegetable')) return 'vegetables';
 
-  if (p.includes('painter') || p.includes('visual artist')) return 'painters';
+  if (p.includes('painter') || p.includes('visual artist') || p.includes('renaissance artist')) return 'painters';
   if (p.includes('composer')) return 'composers';
   if (p.includes('film director')) return 'directors';
   if (p.includes('novelist') || p.includes('author')) return 'novelists';
@@ -49,10 +51,15 @@ export function inferWikiBankKey(question) {
   if (p.includes('inventor')) return 'inventors';
   if (p.includes('explorer') || p.includes('navigator')) return 'explorers';
   if (p.includes('nobel peace')) return 'nobel_peace';
+  if (p.includes('monarch') || p.includes('emperor') || p.includes('queen')) return 'monarchs';
+  if (p.includes('actor') || p.includes('actress')) return 'actors';
+  if (p.includes('tennis')) return 'tennis_champions';
 
   if (p.includes('water sport')) return 'water_sports';
   if (p.includes('combat sport') || p.includes('martial art')) return 'martial_arts';
 
+  if (p.includes('disney') || p.includes('pixar')) return 'disney_pixar';
+  if (p.includes('best picture')) return 'best_picture';
   if (p.includes('movie franchise') || p.includes('film series')) return 'film_franchises';
   if (p.includes('science-fiction movie') || p.includes('sci-fi')) return 'scifi_movies';
   if (p.includes('horror') || p.includes('thriller movie')) return 'horror_movies';
@@ -62,6 +69,7 @@ export function inferWikiBankKey(question) {
   if (p.includes('musical')) return 'musicals';
   if (p.includes('superhero')) return 'superheroes';
 
+  if (p.includes('sacred text') || p.includes('scripture')) return 'sacred_texts';
   if (p.includes('world religion') || p.includes('philosophical tradition')) return 'religions';
   if (p.includes('calendar system')) return 'calendars';
   if (p.includes('festival') || p.includes('holiday') || p.includes('observance')) return 'holidays';

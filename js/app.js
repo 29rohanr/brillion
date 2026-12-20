@@ -347,14 +347,22 @@ function openPackDetail(pack) {
   }
 }
 
-function openBlightMode() {
+function openBlightMode(autoJoinCode = null) {
   stopTimer();
   updateOceanDepth(260);
   els.headerEdition.textContent = '☣️ Bluffing Blight';
   document.getElementById('blight-lobby').classList.remove('hidden');
+  document.getElementById('blight-online-box').classList.add('hidden');
   document.getElementById('blight-play-area').classList.add('hidden');
   document.getElementById('blight-winner-box').classList.add('hidden');
   switchView('blight');
+
+  if (autoJoinCode) {
+    document.getElementById('blight-lobby').classList.add('hidden');
+    document.getElementById('blight-online-box').classList.remove('hidden');
+    document.getElementById('blight-join-code').value = autoJoinCode;
+    document.getElementById('blight-online-status').textContent = `Invite detected for Room ${autoJoinCode}! Enter your name and click Join →`;
+  }
 }
 
 function updateOceanDepth(score) {
@@ -1079,8 +1087,14 @@ function boot() {
   updateLandingButtonLabel();
   els.muteIcon.textContent = sound.muted ? '🔇' : '🔊';
 
-  // Wire Bluffing Blight controller
+  // Wire Bluffing Blight controller (Online P2P + Solo Bots + Pass & Play)
   blightGame = new BluffingBlightGame({
+    lobby: document.getElementById('blight-lobby'),
+    onlineBox: document.getElementById('blight-online-box'),
+    onlineRoomCode: document.getElementById('blight-room-code'),
+    onlineStatus: document.getElementById('blight-online-status'),
+    onlinePlayersList: document.getElementById('blight-online-players'),
+    onlineStartBtn: document.getElementById('btn-online-start'),
     playArea: document.getElementById('blight-play-area'),
     winnerBox: document.getElementById('blight-winner-box'),
     winnerTitle: document.getElementById('blight-winner-title'),
@@ -1092,13 +1106,41 @@ function boot() {
     inputWrap: document.getElementById('blight-input-wrap'),
     input: document.getElementById('blight-input'),
     callBtn: document.getElementById('btn-call-blight'),
+    bluffPromptBox: document.getElementById('blight-bluff-prompt'),
+    bluffPromptText: document.getElementById('blight-bluff-prompt-text'),
+    bluffConfirmBtn: document.getElementById('btn-confirm-bluff'),
     feedback: document.getElementById('blight-feedback'),
     logList: document.getElementById('blight-log-list')
   });
 
   const lobby = document.getElementById('blight-lobby');
+  const onlineBox = document.getElementById('blight-online-box');
   const localSetup = document.getElementById('blight-local-setup');
   const namesInput = document.getElementById('blight-names-input');
+
+  document.getElementById('btn-blight-online').addEventListener('click', () => {
+    lobby.classList.add('hidden');
+    onlineBox.classList.remove('hidden');
+  });
+  document.getElementById('btn-online-host').addEventListener('click', () => {
+    const nm = document.getElementById('blight-online-name').value.trim() || 'Host';
+    blightGame.hostOnlineRoom(nm);
+  });
+  document.getElementById('btn-online-join').addEventListener('click', () => {
+    const nm = document.getElementById('blight-online-name').value.trim() || 'Diver';
+    const code = document.getElementById('blight-join-code').value.trim();
+    blightGame.joinOnlineRoom(code, nm);
+  });
+  document.getElementById('btn-online-start').addEventListener('click', () => {
+    blightGame.startOnlineMatchAsHost();
+  });
+  document.getElementById('btn-copy-room-link').addEventListener('click', () => {
+    if (!blightGame.roomCode) return;
+    const url = `${window.location.href.split('#')[0]}#blight=${blightGame.roomCode}`;
+    navigator.clipboard.writeText(url).then(() => {
+      document.getElementById('blight-online-status').textContent = `Copied invite link for Room ${blightGame.roomCode}!`;
+    }).catch(() => prompt('Share this invite link:', url));
+  });
 
   document.getElementById('btn-blight-bots').addEventListener('click', () => {
     lastBlightMode = 'bots';
@@ -1119,27 +1161,37 @@ function boot() {
     e.preventDefault();
     blightGame.submitHuman(document.getElementById('blight-input').value, false);
   });
-  document.getElementById('btn-submit-bluff').addEventListener('click', () => {
-    blightGame.submitHuman(document.getElementById('blight-input').value, true);
+  document.getElementById('blight-input').addEventListener('input', () => {
+    blightGame.clearBluffAsk();
+  });
+  document.getElementById('btn-confirm-bluff').addEventListener('click', () => {
+    blightGame.confirmPendingBluff();
   });
   document.getElementById('btn-call-blight').addEventListener('click', () => blightGame.callBlight());
   document.getElementById('btn-blight-rematch').addEventListener('click', () => {
-    blightGame.startMatch(lastBlightMode, lastBlightNames);
+    if (blightGame.netRole === 'host') blightGame.startOnlineMatchAsHost();
+    else blightGame.startMatch(lastBlightMode, lastBlightNames);
   });
-  document.getElementById('btn-blight-back-lobby').addEventListener('click', openBlightMode);
+  document.getElementById('btn-blight-back-lobby').addEventListener('click', () => openBlightMode(null));
   document.getElementById('btn-blight-exit').addEventListener('click', () => {
-    blightGame.stop();
+    blightGame.stop(false);
     updateOceanDepth(0);
     els.headerEdition.textContent = 'Daily Dive';
     switchView('landing');
   });
 
+  // Auto-open Bluffing Blight join screen if opened via #blight=XXXX invite link!
+  const hashMatch = window.location.hash.match(/^#blight=([A-Z0-9]{4})/i);
+  if (hashMatch) {
+    openBlightMode(hashMatch[1].toUpperCase());
+  }
+
   // Wire Packs & $4.99 Donate modal
   els.btnPacks.addEventListener('click', renderPacksModal);
   els.btnOpenPacksHero.addEventListener('click', renderPacksModal);
   els.btnPackBack.addEventListener('click', renderPacksModal);
-  els.btnBlight.addEventListener('click', openBlightMode);
-  els.btnOpenBlightHero.addEventListener('click', openBlightMode);
+  els.btnBlight.addEventListener('click', () => openBlightMode(null));
+  els.btnOpenBlightHero.addEventListener('click', () => openBlightMode(null));
   if (els.btnOpenDonate) {
     els.btnOpenDonate.addEventListener('click', () => openModal(els.modalDonate));
   }
