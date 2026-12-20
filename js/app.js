@@ -495,7 +495,7 @@ function startTimer() {
 
     if (remainingMs <= 0) {
       stopTimer();
-      submitAnswer('', true, false);
+      submitAnswer(els.answerInput.value, true, false);
     }
   }, 60);
 }
@@ -580,7 +580,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
   const record = {
     questionIndex: state.qIndex,
-    userInput: timedOut ? '(Time Up)' : (skipped ? '(Skipped)' : trimmed),
+    userInput: trimmed || 'nothing',
     matchedName: matched ? matched.name : null,
     tierId,
     points: tier.points,
@@ -634,7 +634,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
     els.revealFinalAnswer.textContent = matched
       ? `"${matched.name}"`
-      : (timedOut ? 'Time ran out' : 'Skipped');
+      : (trimmed ? `"${trimmed}"` : '"nothing"');
 
     els.revealPoints.textContent = `+${tier.points} PTS · sink ${tier.depth.toLocaleString()}m`;
     els.revealPoints.style.color = tier.color;
@@ -799,7 +799,7 @@ function renderSummary() {
 
     const header = document.createElement('div');
     header.className = 'breakdown-summary';
-    const displayAns = r.matchedName ? r.matchedName : `"${r.userInput}"`;
+    const displayAns = r.matchedName ? `"${r.matchedName}"` : `"${r.userInput}"`;
     header.innerHTML = `
       <div class="catch-row-left">
         <span class="catch-num mono">${idx + 1}</span>
@@ -1263,7 +1263,7 @@ function boot() {
     e.preventDefault();
     submitAnswer(els.answerInput.value, false, false);
   });
-  els.btnSkip.addEventListener('click', () => submitAnswer('', false, true));
+  els.btnSkip.addEventListener('click', () => submitAnswer(els.answerInput.value, false, true));
   els.btnNext.addEventListener('click', advanceQuestion);
 
   if (els.btnToggleAllTiers) {
