@@ -514,7 +514,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
   // Enforce the signature Brillion Twist! If it breaks the twist, shake + keep timer ticking!
   if (!timedOut && !skipped && matched && state.activeTwist && !checkTwist(matched.name, state.activeTwist)) {
-    sound.playTier('miss');
+    sound.playNoEcho();
     els.retryFeedback.textContent = `"${matched.name}" breaks the Brillion Twist (${state.activeTwist.label}) — try again!`;
     els.retryFeedback.classList.remove('hidden');
     els.answerInput.classList.remove('shake');
@@ -527,7 +527,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
   // Retry on invalid answer while timer keeps ticking! (Krillion exact phrasing)
   if (!timedOut && !skipped && !matched) {
-    sound.playTier('miss');
+    sound.playNoEcho();
     els.retryFeedback.textContent = `"${trimmed}": no echo. try again`;
     els.retryFeedback.classList.remove('hidden');
     els.answerInput.classList.remove('shake');
@@ -623,6 +623,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   }
 
   // ALWAYS keep TOO CLEVER · 15 on the sinking ocean ladder (even if the prompt has 0 Too Clever answers!)
+  sound.playSplashDive();
   els.sinkOceanStage.classList.remove('hidden');
   const sinkStops = [
     { id: 'plankton',   topPct: 16 },
@@ -677,6 +678,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
 function advanceQuestion() {
   if (!state.awaitingNext) return;
+  sound.playDescend();
   if (state.qIndex < 6) {
     state.qIndex += 1;
     loadQuestion(state.qIndex);
@@ -1179,6 +1181,11 @@ function boot() {
     });
   });
 
+  els.answerInput.addEventListener('keydown', (e) => {
+    if (e.key.length === 1 || e.key === 'Backspace') {
+      sound.playKeyClick();
+    }
+  });
   els.answerForm.addEventListener('submit', (e) => {
     e.preventDefault();
     submitAnswer(els.answerInput.value, false, false);
