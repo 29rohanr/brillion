@@ -317,13 +317,21 @@ export function getBrillionTwist(question, puzzleId = 1, qIndex = 0) {
     if (tw.id === 'min_2_vowels' && promptLower.includes('vowels')) return false;
     if (tw.id === 'min_4_consonants' && promptLower.includes('consonants')) return false;
 
+    const hasAll5Tiers =
+      allRaw.brillion.some(n => tw.test(n)) &&
+      allRaw.deep_cut.some(n => tw.test(n)) &&
+      allRaw.rare.some(n => tw.test(n)) &&
+      allRaw.schooler.some(n => tw.test(n)) &&
+      allRaw.plankton.some(n => tw.test(n));
+    if (!hasAll5Tiers) return false;
+
     const passCount = allNames.filter(n => tw.test(n)).length;
     return passCount >= Math.min(8, Math.floor(allNames.length * 0.5)) && passCount >= allNames.length * 0.35;
   });
 
-  const pool = viable.length ? viable : [TWIST_CANDIDATES[TWIST_CANDIDATES.length - 1]];
+  if (!viable.length) return null;
   const seed = hashSeed(`${puzzleId}:${qIndex}:${question.prompt}`);
-  return pool[seed % pool.length];
+  return viable[seed % viable.length];
 }
 
 export function checkTwist(answerName, twist) {

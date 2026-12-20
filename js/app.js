@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=22';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=22';
-import { loadWikiBanks } from './wiki.js?v=22';
-import { BluffingBlightGame } from './blight.js?v=22';
-import { sound } from './sound.js?v=22';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=23';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=23';
+import { loadWikiBanks } from './wiki.js?v=23';
+import { BluffingBlightGame } from './blight.js?v=23';
+import { sound } from './sound.js?v=23';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
