@@ -9,7 +9,7 @@ export function loadWikiBanks() {
   if (banksCache) return Promise.resolve(banksCache);
   if (loadPromise) return loadPromise;
 
-  loadPromise = fetch('./data/wiki_banks.json')
+  loadPromise = fetch('./data/wiki_banks.json?v=20')
     .then(res => (res.ok ? res.json() : {}))
     .then(data => {
       banksCache = data || {};
@@ -91,7 +91,7 @@ export function inferWikiBankKey(question) {
   if (p.includes('sacred text') || p.includes('scripture')) return 'sacred_texts';
   if (p.includes('world religion') || p.includes('philosophical tradition')) return 'religions';
   if (p.includes('calendar system')) return 'calendars';
-  if (p.includes('festival') || p.includes('holiday') || p.includes('observance')) return 'holidays';
+  if (p.includes('festival') || p.includes('holiday') || p.includes('observance') || p.includes('celebration')) return 'holidays';
 
   return null;
 }
