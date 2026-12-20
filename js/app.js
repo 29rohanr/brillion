@@ -156,11 +156,13 @@ const els = {
 
   revealPanel: document.getElementById('reveal-panel'),
   sinkOceanStage: document.getElementById('sink-ocean-stage'),
+  sinkLinesLayer: document.getElementById('sink-lines-layer'),
   sinkingAnswerPill: document.getElementById('sinking-answer-pill'),
   revealUserAnswer: document.getElementById('reveal-user-answer'),
-  sinkLiveDepth: document.getElementById('sink-live-depth'),
   revealResultBox: document.getElementById('reveal-result-box'),
+  revealRankArt: document.getElementById('reveal-rank-art'),
   revealTierBadge: document.getElementById('reveal-tier-badge'),
+  revealFinalAnswer: document.getElementById('reveal-final-answer'),
   revealPoints: document.getElementById('reveal-points'),
   revealQuip: document.getElementById('reveal-quip'),
   btnNext: document.getElementById('btn-next'),
@@ -341,10 +343,10 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
   const matched = (!timedOut && !skipped && trimmed) ? matchAnswer(trimmed, q) : null;
 
-  // Retry on invalid answer while timer keeps ticking!
+  // Retry on invalid answer while timer keeps ticking! (Krillion exact phrasing)
   if (!timedOut && !skipped && !matched) {
     sound.playTier('miss');
-    els.retryFeedback.textContent = `"${trimmed}" doesn't match — keep trying!`;
+    els.retryFeedback.textContent = `"${trimmed}": no echo. try again`;
     els.retryFeedback.classList.remove('hidden');
     els.answerInput.classList.remove('shake');
     void els.answerInput.offsetWidth;
@@ -381,74 +383,92 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   els.revealPanel.classList.remove('hidden');
   els.revealResultBox.classList.add('hidden');
 
-  els.revealUserAnswer.textContent = matched
-    ? (matched.name.toLowerCase() === trimmed.toLowerCase() ? matched.name : `${matched.name} (from "${trimmed}")`)
-    : record.userInput;
+  const displayWord = matched ? `"${matched.name.toUpperCase()}"` : '"NOTHING LANDED"';
+  els.revealUserAnswer.textContent = displayWord;
+
+  const getRankSvg = (tid) => {
+    switch (tid) {
+      case 'brillion':
+        return `<svg viewBox="0 0 32 32" width="58" height="58"><rect x="14" y="3" width="4" height="4" fill="#fbbf24"/><rect x="8" y="8" width="16" height="4" fill="#fcd34d"/><rect x="6" y="12" width="20" height="8" fill="#fbbf24"/><rect x="10" y="20" width="12" height="4" fill="#f59e0b"/><rect x="12" y="14" width="3" height="3" fill="#0f1c2e"/><rect x="17" y="14" width="3" height="3" fill="#0f1c2e"/></svg>`;
+      case 'deep_cut':
+        return `<svg viewBox="0 0 32 32" width="56" height="56"><rect x="10" y="5" width="12" height="8" fill="#c084fc"/><rect x="8" y="13" width="16" height="5" fill="#a855f7"/><rect x="9" y="18" width="3" height="9" fill="#c084fc"/><rect x="15" y="18" width="3" height="10" fill="#a855f7"/><rect x="21" y="18" width="3" height="8" fill="#c084fc"/></svg>`;
+      case 'rare':
+        return `<svg viewBox="0 0 32 32" width="56" height="56"><rect x="13" y="4" width="6" height="4" fill="#f45b84"/><rect x="10" y="8" width="12" height="9" fill="#f45b84"/><rect x="12" y="12" width="2" height="2" fill="#0f1c2e"/><rect x="18" y="12" width="2" height="2" fill="#0f1c2e"/><rect x="9" y="17" width="3" height="10" fill="#e14672"/><rect x="14" y="17" width="4" height="11" fill="#f45b84"/><rect x="20" y="17" width="3" height="10" fill="#e14672"/></svg>`;
+      case 'schooler':
+        return `<svg viewBox="0 0 32 32" width="56" height="56"><rect x="8" y="10" width="14" height="8" fill="#38bdf8"/><rect x="6" y="12" width="4" height="4" fill="#7dd3fc"/><rect x="22" y="9" width="4" height="10" fill="#0ea5e9"/><rect x="11" y="12" width="2" height="2" fill="#0f1c2e"/></svg>`;
+      case 'too_clever':
+        // Bright crackling orange lightning/spark cluster!
+        return `<svg viewBox="0 0 32 32" width="58" height="58"><polygon points="18,2 7,17 15,17 12,30 25,13 17,13" fill="#ff7a00"/><polygon points="17,6 10,16 16,16 14,25 22,14 16,14" fill="#ffcc00"/><rect x="4" y="8" width="3" height="3" fill="#ffaa00"/><rect x="25" y="20" width="3" height="3" fill="#ffaa00"/><rect x="24" y="6" width="2" height="2" fill="#ff7a00"/><rect x="6" y="22" width="2" height="2" fill="#ff7a00"/></svg>`;
+      case 'plankton':
+        return `<svg viewBox="0 0 32 32" width="54" height="54"><circle cx="14" cy="14" r="6" fill="none" stroke="#94a3b8" stroke-width="2"/><circle cx="21" cy="21" r="3" fill="none" stroke="#94a3b8" stroke-width="1.5"/><circle cx="10" cy="22" r="2" fill="#94a3b8"/></svg>`;
+      default:
+        // Nothing landed — faint surface ripple
+        return `<svg viewBox="0 0 32 32" width="54" height="54"><rect x="6" y="15" width="20" height="2" fill="#64748b"/><rect x="10" y="20" width="12" height="2" fill="#475569"/></svg>`;
+    }
+  };
 
   const finalizeReveal = () => {
+    els.sinkOceanStage.classList.add('hidden');
     els.hudScore.textContent = String(state.score);
     els.hudDepth.textContent = `${state.depth.toLocaleString()}m`;
     updateOceanDepth(state.score);
     renderDiveDots();
     sound.playTier(tierId);
 
-    els.revealTierBadge.textContent = `${tier.emoji} ${tier.label}`;
+    els.revealRankArt.innerHTML = getRankSvg(tierId);
+    els.revealRankArt.classList.toggle('crackling', tierId === 'too_clever');
+
+    els.revealTierBadge.textContent = tier.label;
     els.revealTierBadge.style.color = tier.color;
-    els.revealTierBadge.style.background = tier.bg;
-    els.revealTierBadge.style.borderColor = tier.border;
-    els.revealTierBadge.classList.toggle('brillion-glow', tierId === 'brillion');
 
-    els.revealPoints.textContent = `+${tier.points} pts · +${tier.depth.toLocaleString()}m`;
+    els.revealFinalAnswer.textContent = matched
+      ? `"${matched.name}"`
+      : (timedOut ? 'Time ran out' : 'Skipped');
 
-    if (record.quip) {
-      els.revealQuip.textContent = record.quip;
-      els.revealQuip.classList.remove('hidden');
-      els.revealQuip.classList.toggle('clever-quip', tierId === 'too_clever');
-    } else if (tierId === 'miss') {
-      els.revealQuip.textContent = timedOut
-        ? 'Time ran out! You stayed at the surface for 0 points.'
-        : 'Skipped — 0 points for this round.';
-      els.revealQuip.classList.remove('hidden');
-      els.revealQuip.classList.add('clever-quip');
-    } else {
-      els.revealQuip.classList.add('hidden');
-    }
+    els.revealPoints.textContent = `+${tier.points} PTS · sink ${tier.depth.toLocaleString()}m`;
+    els.revealPoints.style.color = tier.color;
 
-    els.btnNext.textContent = state.qIndex === 6 ? 'View Dive Summary →' : 'Next Question →';
+    els.revealQuip.textContent = record.quip || tier.description;
+    els.btnNext.textContent = state.qIndex === 6 ? 'VIEW CATCH ▼' : 'DESCEND ▼';
     els.revealResultBox.classList.remove('hidden');
     setTimeout(() => els.btnNext.focus(), 60);
   };
 
-  // Animate the ANSWER ITSELF floating/sinking down into the ocean with tick-tick-tick!
+  // If no answer / Nothing landed -> show clean Nothing Landed reveal right away!
+  if (tierId === 'miss') {
+    finalizeReveal();
+    return;
+  }
+
+  // Animate the ANSWER ITSELF floating/sinking down into the ocean past dashed depth lines!
+  els.sinkOceanStage.classList.remove('hidden');
   const hasTooClever = q.answers.some(x => x.tier === 'too_clever');
   const sinkStops = hasTooClever
     ? [
         { id: 'plankton',   topPct: 16 },
-        { id: 'too_clever', topPct: 28 },
-        { id: 'schooler',   topPct: 44 },
+        { id: 'too_clever', topPct: 29 },
+        { id: 'schooler',   topPct: 45 },
         { id: 'rare',       topPct: 62 },
-        { id: 'deep_cut',   topPct: 78 },
-        { id: 'brillion',   topPct: 89 }
+        { id: 'deep_cut',   topPct: 77 },
+        { id: 'brillion',   topPct: 90 }
       ]
     : [
-        { id: 'plankton',   topPct: 16 },
-        { id: 'schooler',   topPct: 36 },
+        { id: 'plankton',   topPct: 18 },
+        { id: 'schooler',   topPct: 37 },
         { id: 'rare',       topPct: 56 },
-        { id: 'deep_cut',   topPct: 74 },
-        { id: 'brillion',   topPct: 89 }
+        { id: 'deep_cut',   topPct: 75 },
+        { id: 'brillion',   topPct: 90 }
       ];
 
-  els.sinkingAnswerPill.style.top = '8%';
-  els.sinkingAnswerPill.style.borderColor = '#38bdf8';
-  els.sinkingAnswerPill.style.boxShadow = '0 0 18px rgba(56, 189, 248, 0.45)';
-  els.sinkLiveDepth.textContent = '0m';
+  // Draw dashed depth lines for each rank
+  els.sinkLinesLayer.innerHTML = sinkStops.map(s => {
+    const t = TIERS[s.id];
+    return `<div class="sink-depth-line mono" data-stop="${s.id}" style="top:${s.topPct}%">${t.label} · ${t.points}</div>`;
+  }).join('');
 
-  if (tierId === 'miss') {
-    els.sinkingAnswerPill.style.borderColor = '#ef4444';
-    els.sinkingAnswerPill.style.boxShadow = '0 0 18px rgba(239, 68, 68, 0.45)';
-    finalizeReveal();
-    return;
-  }
+  els.sinkingAnswerPill.style.top = '6%';
+  els.sinkingAnswerPill.style.borderColor = '#f45b84';
+  els.sinkingAnswerPill.style.boxShadow = '0 0 20px rgba(244, 91, 132, 0.45)';
 
   const targetIdx = sinkStops.findIndex(s => s.id === tierId);
   let step = 0;
@@ -458,18 +478,20 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
     const stepTier = TIERS[stop.id];
 
     els.sinkingAnswerPill.style.top = `${stop.topPct}%`;
-    els.sinkLiveDepth.textContent = `+${stepTier.depth.toLocaleString()}m`;
     els.hudScore.textContent = String(prevScore + stepTier.points);
     els.hudDepth.textContent = `${(prevDepth + stepTier.depth).toLocaleString()}m`;
     updateOceanDepth(prevScore + stepTier.points);
+
+    const lineEl = els.sinkLinesLayer.querySelector(`[data-stop="${stop.id}"]`);
+    if (lineEl) lineEl.classList.add('crossed');
 
     // Tick-tick-tick for every rank passed!
     sound.playDescentTick(step);
 
     if (step === targetIdx) {
       els.sinkingAnswerPill.style.borderColor = stepTier.color;
-      els.sinkingAnswerPill.style.boxShadow = `0 0 26px ${stepTier.color}88`;
-      setTimeout(finalizeReveal, 260);
+      els.sinkingAnswerPill.style.boxShadow = `0 0 26px ${stepTier.color}99`;
+      setTimeout(finalizeReveal, 360);
       return;
     }
 
@@ -477,7 +499,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
     setTimeout(sinkStep, 230 + step * 35);
   };
 
-  setTimeout(sinkStep, 120);
+  setTimeout(sinkStep, 130);
 }
 
 function advanceQuestion() {

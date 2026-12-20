@@ -149,35 +149,25 @@
           </div>
         </form>
 
-        <!-- Sinking Answer Reveal (Answer floats/sinks down into the ocean!) -->
+        <!-- Sinking Answer Reveal (Full-Ocean Sinking + Exact Krillion Rank Reveal) -->
         <div id="reveal-panel" class="reveal-panel hidden">
           <div id="sink-ocean-stage" class="sink-ocean-stage">
-            <div class="sink-water-lines">
-              <span>100m</span>
-              <span>300m</span>
-              <span>600m</span>
-              <span>850m</span>
-              <span>1000m</span>
-            </div>
-            <div id="sinking-answer-pill" class="sinking-answer-pill" style="top: 4%">
-              <span class="sink-krill" aria-hidden="true">🦐</span>
+            <div id="sink-lines-layer" class="sink-lines-layer"></div>
+            <div id="sinking-answer-pill" class="sinking-answer-pill" style="top: 10%">
               <span id="reveal-user-answer" class="sink-answer-text">—</span>
-              <span id="sink-live-depth" class="sink-live-depth mono">0m</span>
+              <span class="sink-krill" aria-hidden="true">🦐</span>
             </div>
           </div>
 
           <div id="reveal-result-box" class="reveal-result-box hidden">
-            <div class="reveal-badge-row">
-              <span id="reveal-tier-badge" class="tier-badge">🌟 One in a Brillion</span>
-              <span id="reveal-points" class="reveal-points mono">+100 pts · +1,000m</span>
-            </div>
+            <div id="reveal-rank-art" class="reveal-rank-art" aria-hidden="true"></div>
+            <h3 id="reveal-tier-badge" class="reveal-rank-title">RARE</h3>
+            <div id="reveal-final-answer" class="reveal-final-answer">"WINNIPEG"</div>
+            <div id="reveal-points" class="reveal-points mono">+60 PTS · sink 600m</div>
+            <p id="reveal-quip" class="reveal-sub-quip"></p>
 
-            <p id="reveal-quip" class="reveal-quip hidden"></p>
-
-            <p class="reveal-spoiler-note">All tiers unlock at the end of your dive.</p>
-
-            <button id="btn-next" class="btn-primary btn-lg full-width">
-              Next Question →
+            <button id="btn-next" class="btn-descend">
+              DESCEND ▼
             </button>
           </div>
         </div>

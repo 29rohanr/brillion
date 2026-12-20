@@ -616,39 +616,49 @@ html, body {
 }
 
 /* ==========================================================================
-   SINKING ANSWER OCEAN STAGE (Answer floats/sinks down into the ocean!)
+   SINKING ANSWER OCEAN STAGE & EXACT KRILLION RANK REVEAL
    ========================================================================== */
 
 .reveal-panel {
-  margin-top: 8px;
-  padding-top: 16px;
-  border-top: 1px solid #1e3350;
+  margin-top: 4px;
+  padding-top: 8px;
 }
 
 .sink-ocean-stage {
   position: relative;
-  height: 210px;
+  height: 230px;
   border-radius: 10px;
-  background: linear-gradient(180deg, #17496b 0%, #0e2e4a 35%, #07192e 70%, #030a17 100%);
-  border: 1.5px solid #213d5e;
+  background: linear-gradient(180deg, #133c59 0%, #0b243b 42%, #051221 78%, #020812 100%);
+  border: 1px solid #1e3550;
   overflow: hidden;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
-.sink-water-lines {
+.sink-lines-layer {
   position: absolute;
-  inset: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  inset: 0;
   pointer-events: none;
 }
 
-.sink-water-lines span {
+.sink-depth-line {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  border-bottom: 1.5px dashed rgba(148, 195, 230, 0.25);
+  padding-bottom: 3px;
   font-size: 10px;
-  color: rgba(148, 195, 230, 0.38);
-  border-bottom: 1px dashed rgba(148, 195, 230, 0.14);
-  padding-bottom: 2px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(148, 195, 230, 0.55);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.sink-depth-line.crossed {
+  border-bottom-color: rgba(244, 91, 132, 0.5);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .sinking-answer-pill {
@@ -657,80 +667,112 @@ html, body {
   transform: translate(-50%, -50%);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  border-radius: 99px;
-  background: #0f1c2e;
-  border: 2px solid var(--accent-cyan);
-  box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(10, 22, 38, 0.88);
+  border: 1.5px solid var(--accent-pink);
+  box-shadow: 0 0 22px rgba(244, 91, 132, 0.45);
   white-space: nowrap;
   max-width: 92%;
-  transition: top 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: top 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
   z-index: 4;
 }
 
-.sink-krill { font-size: 16px; }
+.sink-krill { font-size: 15px; }
 
 .sink-answer-text {
-  font-size: 15px;
-  font-weight: 800;
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  font-weight: 700;
   color: #ffffff;
+  letter-spacing: 0.04em;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.sink-live-depth {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--accent-cyan);
+/* Exact Krillion Centered Rank Reveal */
+.reveal-result-box {
+  text-align: center;
+  padding: 12px 6px 6px;
+  animation: fadeUp 0.28s ease;
 }
 
-.reveal-result-box { animation: fadeUp 0.22s ease; }
-
-.reveal-badge-row {
+.reveal-rank-art {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
+  justify-content: center;
+  margin: 0 auto 12px;
+  min-height: 58px;
 }
 
-.tier-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 8px;
+.reveal-rank-art svg {
+  image-rendering: pixelated;
+}
+
+/* Crackling bright-orange animation for Too Clever */
+.reveal-rank-art.crackling svg {
+  filter: drop-shadow(0 0 14px rgba(255, 122, 0, 0.95));
+  animation: crackleZap 0.18s steps(2) infinite;
+}
+
+@keyframes crackleZap {
+  0%   { transform: translate(0, 0) scale(1); filter: drop-shadow(0 0 12px #ff7a00); }
+  25%  { transform: translate(-2px, 1px) scale(1.04); filter: drop-shadow(0 0 20px #ffaa00); }
+  50%  { transform: translate(2px, -1px) scale(0.98); filter: drop-shadow(0 0 14px #ff5500); }
+  75%  { transform: translate(-1px, -2px) scale(1.03); filter: drop-shadow(0 0 22px #ffcc00); }
+  100% { transform: translate(1px, 1px) scale(1); filter: drop-shadow(0 0 12px #ff7a00); }
+}
+
+.reveal-rank-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(22px, 4.5vw, 30px);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.reveal-final-answer {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.reveal-points {
   font-size: 14px;
   font-weight: 800;
-  border: 1.5px solid transparent;
+  margin-bottom: 10px;
 }
 
-.tier-badge.brillion-glow { box-shadow: 0 0 24px rgba(251, 191, 36, 0.45); }
-.reveal-points { font-size: 14.5px; font-weight: 800; color: #ffffff; }
-
-.reveal-quip {
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: rgba(251, 191, 36, 0.1);
-  border-left: 3px solid var(--accent-gold);
-  color: #fef3c7;
-  font-size: 13px;
-  line-height: 1.5;
-  margin-bottom: 12px;
-}
-
-.reveal-quip.clever-quip {
-  background: rgba(251, 146, 60, 0.12);
-  border-left-color: var(--accent-orange);
-  color: #ffedd5;
-}
-
-.reveal-spoiler-note {
-  font-size: 11.5px;
+.reveal-sub-quip {
+  font-size: 12.5px;
   color: var(--text-muted);
-  margin-bottom: 14px;
+  max-width: 420px;
+  margin: 0 auto 22px;
+  line-height: 1.5;
+}
+
+.btn-descend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 34px;
+  border-radius: 6px;
+  border: 1.5px solid #476487;
+  background: rgba(15, 28, 46, 0.85);
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.btn-descend:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(24, 46, 74, 0.95);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
