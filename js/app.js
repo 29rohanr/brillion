@@ -1,6 +1,6 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
 import { PUZZLES, TIERS, getRankBand } from './puzzles.js';
-import { matchAnswer, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js';
 import { loadWikiBanks } from './wiki.js';
 import { BluffingBlightGame } from './blight.js';
 import { sound } from './sound.js';
@@ -515,6 +515,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   // Enforce the signature Brillion Twist! If it breaks the twist, shake + keep timer ticking!
   if (!timedOut && !skipped && matched && state.activeTwist && !checkTwist(matched.name, state.activeTwist)) {
     sound.playNoEcho();
+    els.retryFeedback.style.color = '#fca5a5';
     els.retryFeedback.textContent = `"${matched.name}" breaks the Brillion Twist (${state.activeTwist.label}) — try again!`;
     els.retryFeedback.classList.remove('hidden');
     els.answerInput.classList.remove('shake');
@@ -528,6 +529,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   // Retry on invalid answer while timer keeps ticking! (Krillion exact phrasing)
   if (!timedOut && !skipped && !matched) {
     sound.playNoEcho();
+    els.retryFeedback.style.color = '#fca5a5';
     els.retryFeedback.textContent = `"${trimmed}": no echo. try again`;
     els.retryFeedback.classList.remove('hidden');
     els.answerInput.classList.remove('shake');
@@ -536,6 +538,25 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
     els.answerInput.select();
     els.answerInput.focus();
     return;
+  }
+
+  // KRILLION PRE-SUBMIT AUTOCORRECT CONFIRMATION (as shown in the video!):
+  // If user's input was autocorrected (e.g. "tomato" -> "Tomato Soup", "kazakstan" -> "Kazakhstan"),
+  // fill the input with the corrected name and ask to submit again to confirm (or edit)!
+  if (!timedOut && !skipped && matched) {
+    const normIn = normalize(trimmed);
+    const normCanon = normalize(matched.name);
+    const isExactAlias = (matched.aliases || []).some(al => normalize(al) === normIn);
+    if (normIn !== normCanon && !isExactAlias) {
+      sound.playKeyClick();
+      els.answerInput.value = matched.name;
+      els.retryFeedback.style.color = '#7dd3fc';
+      els.retryFeedback.textContent = `"${trimmed}" → "${matched.name}" · submit again to confirm · or edit`;
+      els.retryFeedback.classList.remove('hidden');
+      els.answerInput.focus();
+      els.answerInput.setSelectionRange(matched.name.length, matched.name.length);
+      return;
+    }
   }
 
   stopTimer();
