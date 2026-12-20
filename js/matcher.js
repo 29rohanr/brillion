@@ -4,6 +4,7 @@
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
 import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js';
+import { getWikiEntriesForQuestion } from './wiki.js';
 
 export function normalize(str) {
   if (!str) return '';
@@ -144,11 +145,18 @@ export function matchAnswer(userInput, question) {
     }
   }
 
+  // 3. Massive Wikidata Bank fallback (thousands of verified Wikipedia/Wikidata answers!)
+  const wikiEntries = getWikiEntriesForQuestion(question);
+  if (wikiEntries.length) {
+    const wikiHit = findInList(normInput, wikiEntries, x => x.name, x => x.aliases);
+    if (wikiHit) return wikiHit.item;
+  }
+
   return null;
 }
 
 // Return ALL valid answers grouped by tier for the End-of-Dive full tier explorer
-// Merges curated answers + all exhaustive domain matches (countries, states, capitals, elements)
+// Merges curated answers + all exhaustive domain matches + massive Wikidata banks!
 export function getAllTieredAnswers(question) {
   const grouped = {
     brillion: [],
@@ -186,6 +194,16 @@ export function getAllTieredAnswers(question) {
           seen.add(norm);
         }
       }
+    }
+  }
+
+  const wikiEntries = getWikiEntriesForQuestion(question);
+  for (const ent of wikiEntries) {
+    const norm = normalize(ent.name);
+    if (seen.has(norm)) continue;
+    if (grouped[ent.tier]) {
+      grouped[ent.tier].push(ent.name);
+      seen.add(norm);
     }
   }
 

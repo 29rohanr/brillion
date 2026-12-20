@@ -1,6 +1,7 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
 import { PUZZLES, TIERS, getRankBand } from './puzzles.js';
 import { matchAnswer, getAllTieredAnswers } from './matcher.js';
+import { loadWikiBanks } from './wiki.js';
 import { sound } from './sound.js';
 
 const QUESTION_TIME_SECONDS = 25;
@@ -876,6 +877,7 @@ function initOceanCanvas() {
 // ============================================================================
 
 function boot() {
+  loadWikiBanks();
   initOceanCanvas();
   updateLandingButtonLabel();
   els.muteIcon.textContent = sound.muted ? '🔇' : '🔊';
