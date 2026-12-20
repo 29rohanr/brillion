@@ -155,9 +155,131 @@ export function matchAnswer(userInput, question) {
   return null;
 }
 
-// Return ALL valid answers grouped by tier for the End-of-Dive full tier explorer
-// Merges curated answers + all exhaustive domain matches + massive Wikidata banks!
-export function getAllTieredAnswers(question) {
+// ============================================================================
+// SIGNATURE BRILLION TWIST SYSTEM
+// Adds a crisp, original, mathematically verified constraint to EVERY question
+// (e.g. "At least 5 letters", "Must contain 'A'", "Starts with a consonant")
+// ============================================================================
+
+const TWIST_CANDIDATES = [
+  {
+    id: 'min_len_5',
+    label: 'Answer must be at least 5 letters long',
+    test: (s) => lettersOnly(s).length >= 5
+  },
+  {
+    id: 'min_len_6',
+    label: 'Answer must be at least 6 letters long',
+    test: (s) => lettersOnly(s).length >= 6
+  },
+  {
+    id: 'starts_consonant',
+    label: 'Answer must start with a consonant',
+    test: (s) => /^[bcdfghjklmnpqrstvwxyz]/i.test(lettersOnly(s))
+  },
+  {
+    id: 'min_2_vowels',
+    label: 'Answer must have at least 2 vowels (A, E, I, O, U)',
+    test: (s) => (lettersOnly(s).match(/[aeiou]/g) || []).length >= 2
+  },
+  {
+    id: 'has_a',
+    label: 'Answer must contain the letter "A"',
+    test: (s) => lettersOnly(s).includes('a')
+  },
+  {
+    id: 'has_e',
+    label: 'Answer must contain the letter "E"',
+    test: (s) => lettersOnly(s).includes('e')
+  },
+  {
+    id: 'has_r',
+    label: 'Answer must contain the letter "R"',
+    test: (s) => lettersOnly(s).includes('r')
+  },
+  {
+    id: 'min_4_consonants',
+    label: 'Answer must have at least 4 consonants',
+    test: (s) => (lettersOnly(s).match(/[bcdfghjklmnpqrstvwxyz]/g) || []).length >= 4
+  },
+  {
+    id: 'no_s',
+    label: 'Answer cannot contain the letter "S"',
+    test: (s) => !lettersOnly(s).includes('s')
+  },
+  {
+    id: 'min_len_4',
+    label: 'Answer must be at least 4 letters long',
+    test: (s) => lettersOnly(s).length >= 4
+  }
+];
+
+function lettersOnly(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z]/g, '');
+}
+
+function hashSeed(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+// Deterministically pick a fair, verified Brillion Twist for any question
+export function getBrillionTwist(question, puzzleId = 1, qIndex = 0) {
+  const promptLower = (question.prompt || '').toLowerCase();
+  // Pure numeric year questions get a clean numeric twist
+  if (promptLower.includes('4-digit') || promptLower.includes('leap year') || promptLower.includes('20th century')) {
+    return {
+      id: 'after_1920',
+      label: 'Must be after the year 1920',
+      test: (s) => Number(String(s).replace(/\D/g, '')) > 1920
+    };
+  }
+
+  const allRaw = getAllTieredAnswersRaw(question);
+  const allNames = [
+    ...allRaw.brillion,
+    ...allRaw.deep_cut,
+    ...allRaw.rare,
+    ...allRaw.schooler,
+    ...allRaw.too_clever,
+    ...allRaw.plankton
+  ];
+  if (allNames.length < 6) return TWIST_CANDIDATES[TWIST_CANDIDATES.length - 1];
+
+  // Filter out twists redundant with the prompt itself & require >= 8 valid answers (and >= 35% of pool)
+  const viable = TWIST_CANDIDATES.filter(tw => {
+    if (tw.id === 'has_a' && promptLower.includes('"a"')) return false;
+    if (tw.id === 'has_e' && promptLower.includes('"e"')) return false;
+    if (tw.id === 'has_r' && promptLower.includes('"r"')) return false;
+    if (tw.id === 'no_s' && promptLower.includes('"s"')) return false;
+    if (tw.id.startsWith('min_len') && promptLower.includes('letters')) return false;
+    if (tw.id === 'min_2_vowels' && promptLower.includes('vowels')) return false;
+    if (tw.id === 'min_4_consonants' && promptLower.includes('consonants')) return false;
+
+    const passCount = allNames.filter(n => tw.test(n)).length;
+    return passCount >= Math.min(8, Math.floor(allNames.length * 0.5)) && passCount >= allNames.length * 0.35;
+  });
+
+  const pool = viable.length ? viable : [TWIST_CANDIDATES[TWIST_CANDIDATES.length - 1]];
+  const seed = hashSeed(`${puzzleId}:${qIndex}:${question.prompt}`);
+  return pool[seed % pool.length];
+}
+
+export function checkTwist(answerName, twist) {
+  if (!twist) return true;
+  return twist.test(answerName);
+}
+
+// Return ALL valid answers grouped by tier (before twist filtering)
+function getAllTieredAnswersRaw(question) {
   const grouped = {
     brillion: [],
     deep_cut: [],
@@ -208,4 +330,15 @@ export function getAllTieredAnswers(question) {
   }
 
   return grouped;
+}
+
+// Return ALL valid answers grouped by tier, filtered by the question's Brillion Twist!
+export function getAllTieredAnswers(question, twist = null) {
+  const raw = getAllTieredAnswersRaw(question);
+  if (!twist) return raw;
+  const out = {};
+  for (const [tier, list] of Object.entries(raw)) {
+    out[tier] = list.filter(name => twist.test(name));
+  }
+  return out;
 }

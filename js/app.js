@@ -1,6 +1,6 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
 import { PUZZLES, TIERS, getRankBand } from './puzzles.js';
-import { matchAnswer, getAllTieredAnswers } from './matcher.js';
+import { matchAnswer, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js';
 import { loadWikiBanks } from './wiki.js';
 import { BluffingBlightGame } from './blight.js';
 import { sound } from './sound.js';
@@ -175,6 +175,8 @@ const els = {
   timerBarFill: document.getElementById('timer-bar-fill'),
   timerText: document.getElementById('timer-text'),
   questionPrompt: document.getElementById('question-prompt'),
+  questionTwist: document.getElementById('question-twist'),
+  questionTwistText: document.getElementById('question-twist-text'),
   questionHint: document.getElementById('question-hint'),
 
   answerForm: document.getElementById('answer-form'),
@@ -424,6 +426,7 @@ function renderDiveDots() {
 function loadQuestion(idx) {
   const q = state.activePuzzle.questions[idx];
   state.awaitingNext = false;
+  state.activeTwist = getBrillionTwist(q, state.activePuzzle.id, idx);
 
   els.hudProgress.textContent = `PROMPT ${idx + 1} OF 7`;
   els.cardKicker.textContent = `PROMPT ${idx + 1} OF 7 · ${q.category.toUpperCase()}`;
@@ -431,6 +434,12 @@ function loadQuestion(idx) {
   els.hudScore.textContent = String(state.score);
 
   els.questionPrompt.textContent = q.prompt;
+  if (state.activeTwist) {
+    els.questionTwistText.textContent = state.activeTwist.label;
+    els.questionTwist.classList.remove('hidden');
+  } else {
+    els.questionTwist.classList.add('hidden');
+  }
   els.questionHint.textContent = q.hint || '';
 
   els.answerForm.classList.remove('hidden');
@@ -502,6 +511,19 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   }
 
   const matched = (!timedOut && !skipped && trimmed) ? matchAnswer(trimmed, q) : null;
+
+  // Enforce the signature Brillion Twist! If it breaks the twist, shake + keep timer ticking!
+  if (!timedOut && !skipped && matched && state.activeTwist && !checkTwist(matched.name, state.activeTwist)) {
+    sound.playTier('miss');
+    els.retryFeedback.textContent = `"${matched.name}" breaks the Brillion Twist (${state.activeTwist.label}) — try again!`;
+    els.retryFeedback.classList.remove('hidden');
+    els.answerInput.classList.remove('shake');
+    void els.answerInput.offsetWidth;
+    els.answerInput.classList.add('shake');
+    els.answerInput.select();
+    els.answerInput.focus();
+    return;
+  }
 
   // Retry on invalid answer while timer keeps ticking! (Krillion exact phrasing)
   if (!timedOut && !skipped && !matched) {
@@ -600,25 +622,16 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
     return;
   }
 
-  // Animate the ANSWER ITSELF floating/sinking down into the ocean past dashed depth lines!
+  // ALWAYS keep TOO CLEVER · 15 on the sinking ocean ladder (even if the prompt has 0 Too Clever answers!)
   els.sinkOceanStage.classList.remove('hidden');
-  const hasTooClever = q.answers.some(x => x.tier === 'too_clever');
-  const sinkStops = hasTooClever
-    ? [
-        { id: 'plankton',   topPct: 16 },
-        { id: 'too_clever', topPct: 29 },
-        { id: 'schooler',   topPct: 45 },
-        { id: 'rare',       topPct: 62 },
-        { id: 'deep_cut',   topPct: 77 },
-        { id: 'brillion',   topPct: 90 }
-      ]
-    : [
-        { id: 'plankton',   topPct: 18 },
-        { id: 'schooler',   topPct: 37 },
-        { id: 'rare',       topPct: 56 },
-        { id: 'deep_cut',   topPct: 75 },
-        { id: 'brillion',   topPct: 90 }
-      ];
+  const sinkStops = [
+    { id: 'plankton',   topPct: 16 },
+    { id: 'too_clever', topPct: 29 },
+    { id: 'schooler',   topPct: 45 },
+    { id: 'rare',       topPct: 62 },
+    { id: 'deep_cut',   topPct: 77 },
+    { id: 'brillion',   topPct: 90 }
+  ];
 
   // Draw dashed depth lines for each rank
   els.sinkLinesLayer.innerHTML = sinkStops.map(s => {
@@ -728,7 +741,8 @@ function renderSummary() {
   state.results.forEach((r, idx) => {
     const q = puzzle.questions[idx];
     const tier = TIERS[r.tierId];
-    const allGrouped = getAllTieredAnswers(q);
+    const twist = getBrillionTwist(q, puzzle.id, idx);
+    const allGrouped = getAllTieredAnswers(q, twist);
 
     // Build flat searchable entries with quip lookup
     const quipMap = new Map();

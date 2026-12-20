@@ -554,7 +554,31 @@ html, body {
   font-weight: 800;
   line-height: 1.32;
   color: #ffffff;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.question-twist {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1.5px solid rgba(251, 191, 36, 0.45);
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.twist-tag {
+  font-weight: 800;
+  color: var(--accent-gold);
+  letter-spacing: 0.08em;
+}
+
+.twist-text {
+  color: #fef3c7;
+  font-weight: 700;
 }
 
 .question-hint {
