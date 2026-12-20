@@ -81,7 +81,22 @@ function inferRuleFromPrompt(question) {
   return null;
 }
 
-function findInList(normInput, list, getName, getAliases) {
+// Common redundant category words players naturally omit when typing fast
+// (e.g., typing "tomato" for "Tomato Soup", "miso" for "Miso Soup", "everest" for "Mount Everest")
+const CATEGORY_NOISE_WORDS = new Set([
+  'soup', 'stew', 'broth', 'chowder', 'bisque', 'curry',
+  'cheese', 'bread', 'cake', 'pie', 'tea', 'coffee', 'juice', 'sauce', 'salad', 'sandwich',
+  'calendar', 'day', 'night', 'festival', 'holiday',
+  'ocean', 'sea', 'strait', 'river', 'lake', 'mount', 'mt', 'mountain', 'mountains', 'desert', 'island', 'islands',
+  'trilogy', 'movie', 'film', 'series', 'franchise', 'game', 'sport', 'racing', 'club', 'city'
+]);
+
+function stripCategoryNoise(normStr) {
+  const words = normStr.split(' ').filter(w => w && !CATEGORY_NOISE_WORDS.has(w));
+  return words.join(' ').trim();
+}
+
+function findInList(normInput, list, getName, getAliases, allowShortForm = true) {
   // Pass 1: exact normalized match
   for (const item of list) {
     if (normalize(getName(item)) === normInput) return { item, matchedText: getName(item) };
@@ -89,6 +104,16 @@ function findInList(normInput, list, getName, getAliases) {
     if (aliases) {
       for (const alias of aliases) {
         if (normalize(alias) === normInput) return { item, matchedText: alias };
+      }
+    }
+  }
+
+  // Pass 1.5: smart category short-form autocorrect (e.g. "tomato" -> "Tomato Soup", "miso" -> "Miso Soup")
+  if (allowShortForm && normInput.length >= 3 && !/^\d+$/.test(normInput)) {
+    for (const item of list) {
+      const stripped = stripCategoryNoise(normalize(getName(item)));
+      if (stripped && stripped === normInput) {
+        return { item, matchedText: getName(item) };
       }
     }
   }
@@ -118,15 +143,18 @@ export function matchAnswer(userInput, question) {
   const normInput = normalize(userInput);
   if (!normInput) return null;
 
+  const domain = inferDomain(question);
+  const rule = inferRuleFromPrompt(question);
+  // Don't strip words on strict spelling/letter-count rules (e.g. "exactly 6 letters")
+  const allowShortForm = !(domain && rule);
+
   // 1. Check curated question answers first
-  const curated = findInList(normInput, question.answers, x => x.name, x => x.aliases);
+  const curated = findInList(normInput, question.answers, x => x.name, x => x.aliases, allowShortForm);
   if (curated) return curated.item;
 
   // 2. Exhaustive authoritative fallback for Geography & Chemical Elements
-  const domain = inferDomain(question);
-  const rule = inferRuleFromPrompt(question);
   if (domain && rule && DOMAINS[domain]) {
-    const found = findInList(normInput, DOMAINS[domain], x => x.name, x => x.aliases);
+    const found = findInList(normInput, DOMAINS[domain], x => x.name, x => x.aliases, false);
     if (found) {
       const entity = found.item;
       // Valid if either the canonical name OR the recognized alias (e.g. "UAE") satisfies the rule
@@ -148,7 +176,7 @@ export function matchAnswer(userInput, question) {
   // 3. Massive Wikidata Bank fallback (thousands of verified Wikipedia/Wikidata answers!)
   const wikiEntries = getWikiEntriesForQuestion(question);
   if (wikiEntries.length) {
-    const wikiHit = findInList(normInput, wikiEntries, x => x.name, x => x.aliases);
+    const wikiHit = findInList(normInput, wikiEntries, x => x.name, x => x.aliases, allowShortForm);
     if (wikiHit) return wikiHit.item;
   }
 
