@@ -1,7 +1,7 @@
-// Brillion Daily Puzzle Bank — 10 Complete Hand-Crafted Daily Brillions (70 Questions)
+﻿// Brillion Daily Puzzle Bank â€” 10 Complete Hand-Crafted Daily Brillions (70 Questions)
 // Every Brillion follows the 7-category blueprint:
-//   1. Geography (Country, State, or City) — >= 25 valid options, strict letter/length/vowel/consonant rules
-//   2. Chemical Element — creative periodic table constraint
+//   1. Geography (Country, State, or City) â€” >= 25 valid options, strict letter/length/vowel/consonant rules
+//   2. Chemical Element â€” creative periodic table constraint
 //   3. Sports
 //   4. Foods & Drinks
 //   5. Days / Holidays / Years / Months / Festivals / Religions
@@ -9,12 +9,12 @@
 //   7. Miscellaneous
 //
 // Rarity Tiers:
-//   brillion   -> 100 pts (1,000m) — 1 crown-jewel answer per question
-//   deep_cut   ->  85 pts (  850m) — a few per question
-//   rare       ->  60 pts (  600m) — several per question
-//   schooler   ->  30 pts (  300m) — several per question
-//   too_clever ->  15 pts (  150m) — 1 trivia-trap answer per question
-//   plankton   ->  10 pts (  100m) — several obvious answers per question
+//   brillion   -> 100 pts (1,000m) â€” 1 crown-jewel answer per question
+//   deep_cut   ->  85 pts (  850m) â€” a few per question
+//   rare       ->  60 pts (  600m) â€” several per question
+//   schooler   ->  30 pts (  300m) â€” several per question
+//   too_clever ->  15 pts (  150m) â€” 1 trivia-trap answer per question
+//   plankton   ->  10 pts (  100m) â€” several obvious answers per question
 
 export const TIERS = {
   brillion: {
@@ -23,7 +23,7 @@ export const TIERS = {
     shortLabel: 'Brillion',
     points: 100,
     depth: 1000,
-    emoji: '🌟',
+    emoji: 'ðŸŒŸ',
     color: '#fbbf24',
     bg: 'rgba(251, 191, 36, 0.16)',
     border: 'rgba(251, 191, 36, 0.55)',
@@ -35,7 +35,7 @@ export const TIERS = {
     shortLabel: 'Deep Cut',
     points: 85,
     depth: 850,
-    emoji: '🟣',
+    emoji: 'ðŸŸ£',
     color: '#c084fc',
     bg: 'rgba(192, 132, 252, 0.16)',
     border: 'rgba(192, 132, 252, 0.5)',
@@ -47,7 +47,7 @@ export const TIERS = {
     shortLabel: 'Rare',
     points: 60,
     depth: 600,
-    emoji: '🟢',
+    emoji: 'ðŸŸ¢',
     color: '#34d399',
     bg: 'rgba(52, 211, 153, 0.16)',
     border: 'rgba(52, 211, 153, 0.45)',
@@ -59,7 +59,7 @@ export const TIERS = {
     shortLabel: 'Schooler',
     points: 30,
     depth: 300,
-    emoji: '🔵',
+    emoji: 'ðŸ”µ',
     color: '#38bdf8',
     bg: 'rgba(56, 189, 248, 0.16)',
     border: 'rgba(56, 189, 248, 0.45)',
@@ -71,11 +71,11 @@ export const TIERS = {
     shortLabel: 'Too Clever',
     points: 15,
     depth: 150,
-    emoji: '🟠',
+    emoji: 'ðŸŸ ',
     color: '#fb923c',
     bg: 'rgba(251, 146, 60, 0.16)',
     border: 'rgba(251, 146, 60, 0.5)',
-    description: 'The classic trivia-nerd trap — everyone thought they were being slick!'
+    description: 'The classic trivia-nerd trap â€” everyone thought they were being slick!'
   },
   plankton: {
     id: 'plankton',
@@ -83,7 +83,7 @@ export const TIERS = {
     shortLabel: 'Plankton',
     points: 10,
     depth: 100,
-    emoji: '⚪',
+    emoji: 'âšª',
     color: '#94a3b8',
     bg: 'rgba(148, 163, 184, 0.16)',
     border: 'rgba(148, 163, 184, 0.4)',
@@ -95,20 +95,20 @@ export const TIERS = {
     shortLabel: 'Miss',
     points: 0,
     depth: 0,
-    emoji: '🔴',
+    emoji: 'ðŸ”´',
     color: '#f87171',
     bg: 'rgba(248, 113, 113, 0.15)',
     border: 'rgba(248, 113, 113, 0.45)',
-    description: 'Not on the list — or time ran out!'
+    description: 'Not on the list â€” or time ran out!'
   }
 };
 
 export const RANK_BANDS = [
-  { min: 450, id: 'brillion', title: 'One in a Brillion', zone: 'Hadal Trench', emoji: '🌟', color: '#fbbf24' },
-  { min: 351, id: 'deep_cut', title: 'Deep Cut', zone: 'Abyssal Zone', emoji: '🟣', color: '#c084fc' },
-  { min: 251, id: 'rare', title: 'Rare', zone: 'Midnight Zone', emoji: '🟢', color: '#34d399' },
-  { min: 151, id: 'schooler', title: 'Schooler', zone: 'Twilight Zone', emoji: '🔵', color: '#38bdf8' },
-  { min: 0, id: 'plankton', title: 'Plankton', zone: 'Sunlit Zone', emoji: '⚪', color: '#94a3b8' }
+  { min: 450, id: 'brillion', title: 'One in a Brillion', zone: 'Hadal Trench', emoji: 'ðŸŒŸ', color: '#fbbf24' },
+  { min: 351, id: 'deep_cut', title: 'Deep Cut', zone: 'Abyssal Zone', emoji: 'ðŸŸ£', color: '#c084fc' },
+  { min: 251, id: 'rare', title: 'Rare', zone: 'Midnight Zone', emoji: 'ðŸŸ¢', color: '#34d399' },
+  { min: 151, id: 'schooler', title: 'Schooler', zone: 'Twilight Zone', emoji: 'ðŸ”µ', color: '#38bdf8' },
+  { min: 0, id: 'plankton', title: 'Plankton', zone: 'Sunlit Zone', emoji: 'âšª', color: '#94a3b8' }
 ];
 
 export function getRankBand(score) {
@@ -121,7 +121,7 @@ function a(name, tier, aliases = [], quip = '') {
 
 export const PUZZLES = [
   // =========================================================================
-  // BRILLION #1 — 2026-12-11
+  // BRILLION #1 â€” 2026-12-11
   // =========================================================================
   {
     id: 1,
@@ -134,13 +134,13 @@ export const PUZZLES = [
         hint: 'Single-word sovereign country names with 6 letters.',
         rule: { type: 'exact_len', value: 6 },
         answers: [
-          a('Tuvalu', 'brillion', [], 'Tiny Polynesian atoll nation of 11,000 people — pure trench gold!'),
+          a('Tuvalu', 'brillion', [], 'Tiny Polynesian atoll nation of 11,000 people â€” pure trench gold!'),
           a('Brunei', 'deep_cut', ['Brunei Darussalam']),
           a('Gambia', 'deep_cut', ['The Gambia']),
           a('Malawi', 'deep_cut'),
           a('Guyana', 'deep_cut'),
           a('Belize', 'deep_cut'),
-          a('Bhutan', 'too_clever', [], 'Everyone thinks the Thunder Dragon Kingdom is a secret weapon — packed lobby!'),
+          a('Bhutan', 'rare'),
           a('Cyprus', 'rare'),
           a('Guinea', 'rare'),
           a('Kosovo', 'rare'),
@@ -173,10 +173,10 @@ export const PUZZLES = [
         prompt: 'Name a chemical element whose symbol is only ONE letter.',
         hint: 'There are 14 single-letter elements on the periodic table.',
         answers: [
-          a('Yttrium', 'brillion', ['Y'], 'Named after the Swedish village of Ytterby — symbol Y, 1,000m down!'),
+          a('Yttrium', 'brillion', ['Y'], 'Named after the Swedish village of Ytterby â€” symbol Y, 1,000m down!'),
           a('Vanadium', 'deep_cut', ['V']),
           a('Boron', 'deep_cut', ['B']),
-          a('Tungsten', 'too_clever', ['W', 'Wolfram'], 'Everyone reaches for W (Wolfram) thinking they outsmarted the periodic table!'),
+          a('Tungsten', 'rare', ['W', 'Wolfram']),
           a('Iodine', 'rare', ['I']),
           a('Phosphorus', 'rare', ['P', 'Phosphorous']),
           a('Uranium', 'rare', ['U']),
@@ -194,12 +194,12 @@ export const PUZZLES = [
         prompt: 'Name an Olympic sport that does NOT use a ball.',
         hint: 'Summer or Winter Olympic sports with zero balls involved.',
         answers: [
-          a('Modern Pentathlon', 'brillion', ['Pentathlon'], 'Fencing, swimming, show jumping, shooting, and running — One in a Brillion!'),
+          a('Modern Pentathlon', 'brillion', ['Pentathlon'], 'Fencing, swimming, show jumping, shooting, and running â€” One in a Brillion!'),
           a('Biathlon', 'deep_cut'),
           a('Skeleton', 'deep_cut'),
           a('Luge', 'deep_cut'),
           a('Canoe Slalom', 'deep_cut', ['Canoeing', 'Kayaking']),
-          a('Curling', 'too_clever', [], 'Stones, not balls — and every trivia player swept straight into this trap!'),
+          a('Curling', 'too_clever', [], 'Stones, not balls â€” and every trivia player swept straight into this trap!'),
           a('Bobsleigh', 'rare', ['Bobsled']),
           a('Weightlifting', 'rare'),
           a('Equestrian', 'rare', ['Dressage', 'Show Jumping']),
@@ -224,12 +224,12 @@ export const PUZZLES = [
         prompt: 'Name a traditional pasta shape.',
         hint: 'Italian pasta shapes, from everyday staples to regional cuts.',
         answers: [
-          a('Trofie', 'brillion', [], 'Hand-twisted Ligurian pasta built for pesto — pure bottom-of-the-sea perfection!'),
+          a('Trofie', 'brillion', [], 'Hand-twisted Ligurian pasta built for pesto â€” pure bottom-of-the-sea perfection!'),
           a('Mafaldine', 'deep_cut', ['Mafalde']),
           a('Radiatori', 'deep_cut'),
           a('Bucatini', 'deep_cut'),
           a('Cavatappi', 'deep_cut'),
-          a('Orecchiette', 'too_clever', ['Orechiette'], '"Little ears" is every foodie’s reflex flex — super crowded!'),
+          a('Orecchiette', 'rare', ['Orechiette']),
           a('Gemelli', 'rare'),
           a('Pappardelle', 'rare'),
           a('Tagliatelle', 'rare'),
@@ -255,12 +255,12 @@ export const PUZZLES = [
         prompt: 'Name a festival or holiday celebrated with lights, lanterns, or fire.',
         hint: 'Religious, cultural, or national celebrations centered on light or fire.',
         answers: [
-          a('Inti Raymi', 'brillion', [], 'The Incan Festival of the Sun in Cusco — blazing at 1,000 meters!'),
+          a('Inti Raymi', 'brillion', [], 'The Incan Festival of the Sun in Cusco â€” blazing at 1,000 meters!'),
           a('Up Helly Aa', 'deep_cut'),
           a('Loy Krathong', 'deep_cut', ['Loi Krathong', 'Yi Peng']),
           a('St. Lucia Day', 'deep_cut', ['Saint Lucia Day', 'Sankta Lucia']),
           a('Beltane', 'deep_cut'),
-          a('Guy Fawkes Night', 'too_clever', ['Bonfire Night', 'Guy Fawkes Day'], 'Remember, remember — half the lobby grabbed the Fifth of November!'),
+          a('Guy Fawkes Night', 'rare', ['Bonfire Night', 'Guy Fawkes Day']),
           a('Las Fallas', 'rare', ['Fallas']),
           a('Lag BaOmer', 'rare', ['Lag Bomer']),
           a('Chaharshanbe Suri', 'rare'),
@@ -281,12 +281,12 @@ export const PUZZLES = [
         prompt: 'Name an individual Nobel Peace Prize laureate.',
         hint: 'Individual winners only (no organizations, no athletes or periodic-table figures).',
         answers: [
-          a('Wangari Maathai', 'brillion', ['Maathai'], 'Founder of the Green Belt Movement and first African woman to win — 1,000m!'),
+          a('Wangari Maathai', 'brillion', ['Maathai'], 'Founder of the Green Belt Movement and first African woman to win â€” 1,000m!'),
           a('Rigoberta Menchu', 'deep_cut', ['Menchu']),
           a('Fridtjof Nansen', 'deep_cut', ['Nansen']),
           a('Bertha von Suttner', 'deep_cut', ['Suttner']),
           a('Nadia Murad', 'deep_cut', ['Murad']),
-          a('Henry Kissinger', 'too_clever', ['Kissinger'], 'Everyone goes for the controversial punchline — crowded right near the surface!'),
+          a('Henry Kissinger', 'rare', ['Kissinger']),
           a('Denis Mukwege', 'rare', ['Mukwege']),
           a('Maria Ressa', 'rare', ['Ressa']),
           a('Liu Xiaobo', 'rare'),
@@ -311,14 +311,14 @@ export const PUZZLES = [
         prompt: 'Name a Disney or Pixar animated feature film.',
         hint: 'Classic 2D Disney or 3D Pixar animated movies.',
         answers: [
-          a('Treasure Planet', 'brillion', [], 'Underrated steampunk sci-fi Disney classic — hidden treasure at 1,000m!'),
+          a('Treasure Planet', 'brillion', [], 'Underrated steampunk sci-fi Disney classic â€” hidden treasure at 1,000m!'),
           a('The Great Mouse Detective', 'deep_cut'),
           a('Atlantis: The Lost Empire', 'deep_cut', ['Atlantis']),
           a('The Rescuers', 'deep_cut'),
           a('Soul', 'deep_cut'),
-          a('The Emperor’s New Groove', 'too_clever', ["The Emperor's New Groove", 'Emperors New Groove'], 'Pull the lever, Kronk — every millennial trivia player typed this instantly!'),
+          a('The Emperorâ€™s New Groove', 'rare', ["The Emperor's New Groove", 'Emperors New Groove']),
           a('Ratatouille', 'rare'),
-          a('Wall-E', 'rare', ['WALL·E', 'Walle']),
+          a('Wall-E', 'rare', ['WALLÂ·E', 'Walle']),
           a('Coco', 'rare'),
           a('Hercules', 'rare'),
           a('Mulan', 'rare'),
@@ -342,7 +342,7 @@ export const PUZZLES = [
   },
 
   // =========================================================================
-  // BRILLION #2 — 2026-12-12
+  // BRILLION #2 â€” 2026-12-12
   // =========================================================================
   {
     id: 2,
@@ -355,13 +355,13 @@ export const PUZZLES = [
         hint: 'Over 30 countries around the world contain the letter U.',
         rule: { type: 'contains_letter', value: 'u' },
         answers: [
-          a('Nauru', 'brillion', [], 'World’s smallest island republic, packing TWO U’s — One in a Brillion!'),
+          a('Nauru', 'brillion', [], 'Worldâ€™s smallest island republic, packing TWO Uâ€™s â€” One in a Brillion!'),
           a('Burundi', 'deep_cut'),
           a('Palau', 'deep_cut'),
           a('Vanuatu', 'deep_cut'),
           a('Mauritania', 'deep_cut'),
           a('Suriname', 'deep_cut'),
-          a('Bhutan', 'too_clever', [], 'Everyone thinks Bhutan is their secret Himalayan trump card — crowded!'),
+          a('Bhutan', 'rare'),
           a('Burkina Faso', 'rare'),
           a('Mauritius', 'rare'),
           a('Djibouti', 'rare'),
@@ -397,15 +397,15 @@ export const PUZZLES = [
       {
         category: 'Chemical Element',
         prompt: 'Name a chemical element whose English name has exactly 7 letters.',
-        hint: 'Count carefully — 7 letters total.',
+        hint: 'Count carefully â€” 7 letters total.',
         rule: { type: 'exact_len', value: 7 },
         answers: [
-          a('Holmium', 'brillion', ['Ho'], 'Named after Stockholm with the highest magnetic moment of any element — 1,000m!'),
+          a('Holmium', 'brillion', ['Ho'], 'Named after Stockholm with the highest magnetic moment of any element â€” 1,000m!'),
           a('Thulium', 'deep_cut', ['Tm']),
           a('Terbium', 'deep_cut', ['Tb']),
           a('Niobium', 'deep_cut', ['Nb']),
           a('Hassium', 'deep_cut', ['Hs']),
-          a('Bismuth', 'too_clever', ['Bi'], 'Everyone remembers those iridescent rainbow crystals — super popular pick!'),
+          a('Bismuth', 'rare', ['Bi']),
           a('Rhodium', 'rare', ['Rh']),
           a('Cadmium', 'rare', ['Cd']),
           a('Iridium', 'rare', ['Ir']),
@@ -428,12 +428,12 @@ export const PUZZLES = [
         prompt: 'Name a sport played with a racket, paddle, or bat.',
         hint: 'Any recognized racket, paddle, or bat-and-ball sport.',
         answers: [
-          a('Pelota', 'brillion', ['Basque Pelota', 'Jai Alai'], 'Fastest ball game on Earth from the Basque Country — One in a Brillion!'),
+          a('Pelota', 'brillion', ['Basque Pelota', 'Jai Alai'], 'Fastest ball game on Earth from the Basque Country â€” One in a Brillion!'),
           a('Padel', 'deep_cut'),
           a('Rounders', 'deep_cut'),
           a('Pesapallo', 'deep_cut', ['Finnish Baseball']),
           a('Real Tennis', 'deep_cut', ['Court Tennis']),
-          a('Pickleball', 'too_clever', [], 'Everyone thinks mentioning the fastest-growing trend is clever — packed court!'),
+          a('Pickleball', 'rare'),
           a('Squash', 'rare'),
           a('Racquetball', 'rare', ['Racketball']),
           a('Hurling', 'rare'),
@@ -451,12 +451,12 @@ export const PUZZLES = [
         prompt: 'Name a type of cheese.',
         hint: 'Cheeses from anywhere in the world.',
         answers: [
-          a('Comte', 'brillion', ['Comte Cheese'], 'Aged French Jura mountain masterpiece — nutty, complex, One in a Brillion!'),
+          a('Comte', 'brillion', ['Comte Cheese'], 'Aged French Jura mountain masterpiece â€” nutty, complex, One in a Brillion!'),
           a('Halloumi', 'deep_cut'),
           a('Manchego', 'deep_cut'),
           a('Taleggio', 'deep_cut'),
           a('Roquefort', 'deep_cut'),
-          a('Gorgonzola', 'too_clever', [], 'Every trivia player reaches for the fanciest blue cheese name — crowded!'),
+          a('Gorgonzola', 'rare'),
           a('Gruyere', 'rare'),
           a('Fontina', 'rare'),
           a('Muenster', 'rare'),
@@ -483,12 +483,12 @@ export const PUZZLES = [
         prompt: 'Name a world religion or major spiritual/philosophical tradition.',
         hint: 'Historical or modern religions and spiritual traditions.',
         answers: [
-          a('Zoroastrianism', 'brillion', ['Zoroastrian'], 'One of the world’s oldest monotheistic faiths — ancient fire at 1,000m!'),
+          a('Zoroastrianism', 'brillion', ['Zoroastrian'], 'One of the worldâ€™s oldest monotheistic faiths â€” ancient fire at 1,000m!'),
           a('Tenrikyo', 'deep_cut'),
           a('Cao Dai', 'deep_cut', ['Caodaism']),
           a('Druze', 'deep_cut'),
           a('Yazidism', 'deep_cut', ['Yazidi']),
-          a('Pastafarianism', 'too_clever', ['Flying Spaghetti Monster'], 'Cute joke, pirate — a thousand other players typed the exact same noodle!'),
+          a('Pastafarianism', 'too_clever', ['Flying Spaghetti Monster'], 'Cute joke, pirate â€” a thousand other players typed the exact same noodle!'),
           a('Bahai', 'rare', ["Baha'i", 'Bahai Faith']),
           a('Jainism', 'rare', ['Jain']),
           a('Shinto', 'rare', ['Shintoism']),
@@ -509,12 +509,12 @@ export const PUZZLES = [
         prompt: 'Name a classical music composer.',
         hint: 'Baroque, Classical, Romantic, or 20th-century composers.',
         answers: [
-          a('Hildegard von Bingen', 'brillion', ['Hildegard'], '12th-century polymath and mystic composer — echoing from the abyss!'),
+          a('Hildegard von Bingen', 'brillion', ['Hildegard'], '12th-century polymath and mystic composer â€” echoing from the abyss!'),
           a('Erik Satie', 'deep_cut', ['Satie']),
           a('Clara Schumann', 'deep_cut'),
           a('Gustav Holst', 'deep_cut', ['Holst']),
           a('Sergei Prokofiev', 'deep_cut', ['Prokofiev']),
-          a('Antonio Salieri', 'too_clever', ['Salieri'], 'Everybody who watched Amadeus thinks they’re slick picking Mozart’s rival!'),
+          a('Antonio Salieri', 'rare', ['Salieri']),
           a('Dmitri Shostakovich', 'rare', ['Shostakovich']),
           a('Maurice Ravel', 'rare', ['Ravel']),
           a('Sergei Rachmaninoff', 'rare', ['Rachmaninoff', 'Rachmaninov']),
@@ -540,12 +540,12 @@ export const PUZZLES = [
         prompt: 'Name a movie that won the Academy Award for Best Picture.',
         hint: 'Any Oscar Best Picture winner from 1929 to today.',
         answers: [
-          a('Wings', 'brillion', [], 'The very first Best Picture winner (1927) — silent-era gold at 1,000m!'),
+          a('Wings', 'brillion', [], 'The very first Best Picture winner (1927) â€” silent-era gold at 1,000m!'),
           a('All About Eve', 'deep_cut'),
           a('The Apartment', 'deep_cut'),
           a('Spotlight', 'deep_cut'),
           a('Moonlight', 'deep_cut'),
-          a('Parasite', 'too_clever', [], 'First non-English Best Picture winner — every cinephile’s instant reflex!'),
+          a('Parasite', 'rare'),
           a('CODA', 'rare'),
           a('Nomadland', 'rare'),
           a('Birdman', 'rare'),
@@ -555,7 +555,7 @@ export const PUZZLES = [
           a('Rocky', 'rare'),
           a('Casablanca', 'schooler'),
           a('The Silence of the Lambs', 'schooler', ['Silence of the Lambs']),
-          a('Schindler’s List', 'schooler', ["Schindler's List", 'Schindlers List']),
+          a('Schindlerâ€™s List', 'schooler', ["Schindler's List", 'Schindlers List']),
           a('Gladiator', 'schooler'),
           a('No Country for Old Men', 'schooler'),
           a('Everything Everywhere All at Once', 'schooler'),
@@ -570,7 +570,7 @@ export const PUZZLES = [
   },
 
   // =========================================================================
-  // BRILLION #3 — 2026-12-13
+  // BRILLION #3 â€” 2026-12-13
   // =========================================================================
   {
     id: 3,
@@ -583,12 +583,12 @@ export const PUZZLES = [
         hint: 'There are 30 US states containing the letter I.',
         rule: { type: 'contains_letter', value: 'i' },
         answers: [
-          a('New Hampshire', 'brillion', [], 'Granite State hiding its I right near the end — One in a Brillion!'),
+          a('New Hampshire', 'brillion', [], 'Granite State hiding its I right near the end â€” One in a Brillion!'),
           a('West Virginia', 'deep_cut'),
           a('South Carolina', 'deep_cut'),
           a('North Carolina', 'deep_cut'),
           a('Louisiana', 'deep_cut'),
-          a('Rhode Island', 'too_clever', [], 'Smallest state, biggest trivia reflex — everyone jumped straight to Rhode Island!'),
+          a('Rhode Island', 'rare'),
           a('Missouri', 'rare'),
           a('Mississippi', 'rare'),
           a('Minnesota', 'rare'),
@@ -618,10 +618,10 @@ export const PUZZLES = [
         prompt: 'Name a chemical element whose symbol does NOT start with the first letter of its English name.',
         hint: 'There are 11 classic Latin/German-symbol elements on the table.',
         answers: [
-          a('Antimony', 'brillion', ['Sb', 'Stibium'], 'Symbol Sb from Latin Stibium — pure alchemical trench treasure!'),
+          a('Antimony', 'brillion', ['Sb', 'Stibium'], 'Symbol Sb from Latin Stibium â€” pure alchemical trench treasure!'),
           a('Tin', 'deep_cut', ['Sn', 'Stannum']),
           a('Lead', 'deep_cut', ['Pb', 'Plumbum']),
-          a('Tungsten', 'too_clever', ['W', 'Wolfram'], 'W for Wolfram is every chemistry fan’s favorite party fact — crowded!'),
+          a('Tungsten', 'rare', ['W', 'Wolfram']),
           a('Mercury', 'rare', ['Hg', 'Hydrargyrum']),
           a('Copper', 'rare', ['Cu', 'Cuprum']),
           a('Silver', 'schooler', ['Ag', 'Argentum']),
@@ -636,12 +636,12 @@ export const PUZZLES = [
         prompt: 'Name an NBA team (city or nickname).',
         hint: 'Any of the 30 current NBA franchises.',
         answers: [
-          a('Charlotte Hornets', 'brillion', ['Hornets', 'Charlotte'], 'Buzz City flying way under everyone’s radar — One in a Brillion!'),
+          a('Charlotte Hornets', 'brillion', ['Hornets', 'Charlotte'], 'Buzz City flying way under everyoneâ€™s radar â€” One in a Brillion!'),
           a('Washington Wizards', 'deep_cut', ['Wizards']),
           a('Utah Jazz', 'deep_cut', ['Jazz']),
           a('New Orleans Pelicans', 'deep_cut', ['Pelicans']),
           a('Sacramento Kings', 'deep_cut', ['Kings']),
-          a('Memphis Grizzlies', 'too_clever', ['Grizzlies'], 'Everyone tries to pick a small-market Western team and lands on Memphis!'),
+          a('Memphis Grizzlies', 'rare', ['Grizzlies']),
           a('Orlando Magic', 'rare', ['Magic']),
           a('Portland Trail Blazers', 'rare', ['Trail Blazers', 'Blazers']),
           a('Indiana Pacers', 'rare', ['Pacers']),
@@ -673,12 +673,12 @@ export const PUZZLES = [
         prompt: 'Name a culinary spice or dried herb.',
         hint: 'Common or rare spices and dried herbs found in kitchens worldwide.',
         answers: [
-          a('Sumac', 'brillion', [], 'Tangy ruby-red Levantine berry spice — bright, bold, One in a Brillion!'),
+          a('Sumac', 'brillion', [], 'Tangy ruby-red Levantine berry spice â€” bright, bold, One in a Brillion!'),
           a('Fenugreek', 'deep_cut'),
           a('Asafoetida', 'deep_cut', ['Hing']),
           a('Star Anise', 'deep_cut', ['Anise']),
           a('Cardamom', 'deep_cut'),
-          a('Saffron', 'too_clever', [], 'World’s most expensive spice, world’s most predictable "fancy" answer!'),
+          a('Saffron', 'rare'),
           a('Caraway', 'rare'),
           a('Marjoram', 'rare'),
           a('Tarragon', 'rare'),
@@ -707,10 +707,10 @@ export const PUZZLES = [
         prompt: 'Name a US federal holiday.',
         hint: 'All 11 official United States federal holidays.',
         answers: [
-          a("Washington's Birthday", 'brillion', ['Washingtons Birthday', 'Presidents Day', "Presidents' Day"], 'Officially still titled Washington’s Birthday in federal law — 1,000m!'),
+          a("Washington's Birthday", 'brillion', ['Washingtons Birthday', 'Presidents Day', "Presidents' Day"], 'Officially still titled Washingtonâ€™s Birthday in federal law â€” 1,000m!'),
           a('Juneteenth', 'deep_cut', ['Juneteenth National Independence Day']),
           a('Columbus Day', 'deep_cut', ['Indigenous Peoples Day', "Indigenous Peoples' Day"]),
-          a('Veterans Day', 'too_clever', ['Armistice Day'], 'Everyone skips Christmas and Thanksgiving and crowds into November 11!'),
+          a('Veterans Day', 'rare', ['Armistice Day']),
           a('Martin Luther King Jr. Day', 'rare', ['MLK Day', 'Martin Luther King Day']),
           a('Labor Day', 'schooler'),
           a('Memorial Day', 'schooler'),
@@ -725,12 +725,12 @@ export const PUZZLES = [
         prompt: 'Name a famous film director.',
         hint: 'Iconic filmmakers from any era or country.',
         answers: [
-          a('Agnes Varda', 'brillion', ['Varda'], 'Godmother of the French New Wave — cinema gold at the ocean floor!'),
+          a('Agnes Varda', 'brillion', ['Varda'], 'Godmother of the French New Wave â€” cinema gold at the ocean floor!'),
           a('Wong Kar-wai', 'deep_cut', ['Wong Kar Wai']),
           a('Ingmar Bergman', 'deep_cut', ['Bergman']),
           a('Andrei Tarkovsky', 'deep_cut', ['Tarkovsky']),
           a('Bong Joon-ho', 'deep_cut', ['Bong Joon Ho']),
-          a('Akira Kurosawa', 'too_clever', ['Kurosawa'], 'Every film buff reaches for Kurosawa to look cultured — packed theater!'),
+          a('Akira Kurosawa', 'rare', ['Kurosawa']),
           a('Federico Fellini', 'rare', ['Fellini']),
           a('Denis Villeneuve', 'rare', ['Villeneuve']),
           a('Sofia Coppola', 'rare'),
@@ -756,18 +756,18 @@ export const PUZZLES = [
         prompt: 'Name a live-action TV sitcom.',
         hint: 'Classic or modern television situation comedies.',
         answers: [
-          a('Fawlty Towers', 'brillion', [], 'Only 12 episodes of British comedic perfection — 1,000m!'),
+          a('Fawlty Towers', 'brillion', [], 'Only 12 episodes of British comedic perfection â€” 1,000m!'),
           a('Peep Show', 'deep_cut'),
           a('30 Rock', 'deep_cut'),
           a('Frasier', 'deep_cut'),
           a('Derry Girls', 'deep_cut'),
-          a('Arrested Development', 'too_clever', [], 'There’s always money in the banana stand — and a huge crowd of trivia fans!'),
+          a('Arrested Development', 'rare'),
           a('Community', 'rare'),
           a('Abbott Elementary', 'rare'),
-          a('Schitt’s Creek', 'rare', ["Schitt's Creek", 'Schitts Creek']),
+          a('Schittâ€™s Creek', 'rare', ["Schitt's Creek", 'Schitts Creek']),
           a('Ted Lasso', 'rare'),
           a('The Good Place', 'rare'),
-          a('It’s Always Sunny in Philadelphia', 'rare', ['Always Sunny']),
+          a('Itâ€™s Always Sunny in Philadelphia', 'rare', ['Always Sunny']),
           a('Cheers', 'rare'),
           a('Parks and Recreation', 'schooler', ['Parks and Rec']),
           a('Brooklyn Nine-Nine', 'schooler', ['Brooklyn 99']),
@@ -786,7 +786,7 @@ export const PUZZLES = [
   },
 
   // =========================================================================
-  // BRILLION #4 — 2026-12-14
+  // BRILLION #4 â€” 2026-12-14
   // =========================================================================
   {
     id: 4,
@@ -799,12 +799,12 @@ export const PUZZLES = [
         hint: '26 sovereign nations start with S.',
         rule: { type: 'starts_with', value: 's' },
         answers: [
-          a('Sao Tome and Principe', 'brillion', ['Sao Tome'], 'Twin volcanic islands off Central Africa — undisputed One in a Brillion!'),
+          a('Sao Tome and Principe', 'brillion', ['Sao Tome'], 'Twin volcanic islands off Central Africa â€” undisputed One in a Brillion!'),
           a('Suriname', 'deep_cut'),
           a('Solomon Islands', 'deep_cut'),
           a('Saint Vincent and the Grenadines', 'deep_cut', ['St Vincent', 'Saint Vincent']),
           a('Saint Kitts and Nevis', 'deep_cut', ['St Kitts', 'Saint Kitts']),
-          a('San Marino', 'too_clever', [], 'Everyone remembers the tiny microstate inside Italy — crowded hill!'),
+          a('San Marino', 'rare'),
           a('Saint Lucia', 'rare', ['St Lucia']),
           a('Seychelles', 'rare'),
           a('Sierra Leone', 'rare'),
@@ -833,12 +833,12 @@ export const PUZZLES = [
         hint: 'Think gases, metals like Iron/Gold, halogens, and nonmetals.',
         rule: { type: 'not_ends_with', value: 'ium' },
         answers: [
-          a('Astatine', 'brillion', ['At'], 'Rarest naturally occurring element in Earth’s crust — 1,000m deep!'),
+          a('Astatine', 'brillion', ['At'], 'Rarest naturally occurring element in Earthâ€™s crust â€” 1,000m deep!'),
           a('Oganesson', 'deep_cut', ['Og']),
           a('Tennessine', 'deep_cut', ['Ts']),
           a('Antimony', 'deep_cut', ['Sb']),
           a('Manganese', 'deep_cut', ['Mn']),
-          a('Tungsten', 'too_clever', ['W'], 'Once again, tungsten is every chemistry nerd’s first detour!'),
+          a('Tungsten', 'rare', ['W']),
           a('Bismuth', 'rare', ['Bi']),
           a('Radon', 'rare', ['Rn']),
           a('Xenon', 'rare', ['Xe']),
@@ -874,12 +874,12 @@ export const PUZZLES = [
         prompt: 'Name a Winter Olympics sport or discipline.',
         hint: 'Events held on snow or ice at the Winter Games.',
         answers: [
-          a('Nordic Combined', 'brillion', [], 'Ski jumping meets cross-country skiing — the rarest winter pick!'),
+          a('Nordic Combined', 'brillion', [], 'Ski jumping meets cross-country skiing â€” the rarest winter pick!'),
           a('Skeleton', 'deep_cut'),
           a('Ski Mountaineering', 'deep_cut', ['Skimo']),
           a('Short Track Speed Skating', 'deep_cut', ['Short Track']),
           a('Biathlon', 'deep_cut'),
-          a('Curling', 'too_clever', [], 'Everyone’s favorite Winter Olympics meme sport — crowded sheet of ice!'),
+          a('Curling', 'too_clever', [], 'Everyoneâ€™s favorite Winter Olympics meme sport â€” crowded sheet of ice!'),
           a('Luge', 'rare'),
           a('Bobsleigh', 'rare', ['Bobsled']),
           a('Freestyle Skiing', 'rare', ['Moguls', 'Aerials']),
@@ -897,12 +897,12 @@ export const PUZZLES = [
         prompt: 'Name a type of bread from anywhere in the world.',
         hint: 'Flatbreads, loaves, rolls, and traditional regional breads.',
         answers: [
-          a('Injera', 'brillion', [], 'Spongy Ethiopian teff-flour flatbread — soulful and One in a Brillion!'),
+          a('Injera', 'brillion', [], 'Spongy Ethiopian teff-flour flatbread â€” soulful and One in a Brillion!'),
           a('Lavash', 'deep_cut'),
           a('Arepa', 'deep_cut', ['Arepas']),
           a('Challah', 'deep_cut'),
           a('Panettone', 'deep_cut'),
-          a('Focaccia', 'too_clever', [], 'Every foodie’s automatic Italian bread answer — drenched in olive oil and crowds!'),
+          a('Focaccia', 'rare'),
           a('Ciabatta', 'rare'),
           a('Paratha', 'rare'),
           a('Roti', 'rare', ['Chapati']),
@@ -946,12 +946,12 @@ export const PUZZLES = [
         prompt: 'Name a Renaissance artist, architect, or polymath.',
         hint: 'Masters of the Italian or Northern Renaissance.',
         answers: [
-          a('Artemisia Gentileschi', 'brillion', ['Gentileschi'], 'Trailblazing Baroque/late-Renaissance master of chiaroscuro — 1,000m!'),
+          a('Artemisia Gentileschi', 'brillion', ['Gentileschi'], 'Trailblazing Baroque/late-Renaissance master of chiaroscuro â€” 1,000m!'),
           a('Filippo Brunelleschi', 'deep_cut', ['Brunelleschi']),
           a('Jan van Eyck', 'deep_cut', ['Van Eyck']),
           a('Albrecht Durer', 'deep_cut', ['Durer']),
           a('Hieronymus Bosch', 'deep_cut', ['Bosch']),
-          a('Donatello', 'too_clever', [], 'Everyone remembers the fourth Teenage Mutant Ninja Turtle — crowded sewer!'),
+          a('Donatello', 'rare'),
           a('Titian', 'rare'),
           a('Sandro Botticelli', 'rare', ['Botticelli']),
           a('Pieter Bruegel', 'rare', ['Bruegel']),
@@ -968,12 +968,12 @@ export const PUZZLES = [
         prompt: 'Name a famous science-fiction movie.',
         hint: 'Iconic sci-fi films from any decade.',
         answers: [
-          a('Gattaca', 'brillion', [], 'Sleek 1997 genetic-destiny masterpiece — pure 1,000m sci-fi!'),
+          a('Gattaca', 'brillion', [], 'Sleek 1997 genetic-destiny masterpiece â€” pure 1,000m sci-fi!'),
           a('Solaris', 'deep_cut'),
           a('Metropolis', 'deep_cut'),
           a('Children of Men', 'deep_cut'),
           a('Ex Machina', 'deep_cut'),
-          a('Blade Runner', 'too_clever', ['Blade Runner 2049'], 'Tears in rain — and half the lobby typed Blade Runner in 3 seconds!'),
+          a('Blade Runner', 'rare', ['Blade Runner 2049']),
           a('Arrival', 'rare'),
           a('District 9', 'rare'),
           a('Akira', 'rare'),
@@ -998,7 +998,7 @@ export const PUZZLES = [
   },
 
   // =========================================================================
-  // BRILLION #5 — 2026-12-15
+  // BRILLION #5 â€” 2026-12-15
   // =========================================================================
   {
     id: 5,
@@ -1011,12 +1011,12 @@ export const PUZZLES = [
         hint: 'Single-word sovereign country names with 7 letters.',
         rule: { type: 'exact_len', value: 7 },
         answers: [
-          a('Comoros', 'brillion', [], 'Volcanic archipelago in the Mozambique Channel — 7 letters, 1,000 meters!'),
+          a('Comoros', 'brillion', [], 'Volcanic archipelago in the Mozambique Channel â€” 7 letters, 1,000 meters!'),
           a('Lesotho', 'deep_cut'),
           a('Eritrea', 'deep_cut'),
           a('Vanuatu', 'deep_cut'),
           a('Grenada', 'deep_cut'),
-          a('Andorra', 'too_clever', [], 'Everyone remembers the tiny Pyrenees microstate — crowded mountain pass!'),
+          a('Andorra', 'rare'),
           a('Moldova', 'rare'),
           a('Namibia', 'rare'),
           a('Belarus', 'rare'),
@@ -1059,10 +1059,10 @@ export const PUZZLES = [
         hint: '12 elements on the periodic table start with C.',
         rule: { type: 'starts_with', value: 'c' },
         answers: [
-          a('Cerium', 'brillion', ['Ce'], 'Most abundant rare-earth metal, named after dwarf planet Ceres — 1,000m!'),
+          a('Cerium', 'brillion', ['Ce'], 'Most abundant rare-earth metal, named after dwarf planet Ceres â€” 1,000m!'),
           a('Copernicium', 'deep_cut', ['Cn']),
           a('Curium', 'deep_cut', ['Cm']),
-          a('Californium', 'too_clever', ['Cf'], 'Everyone grabs the California element thinking it’s obscure — crowded lab!'),
+          a('Californium', 'rare', ['Cf']),
           a('Cesium', 'rare', ['Cs', 'Caesium']),
           a('Cadmium', 'rare', ['Cd']),
           a('Chromium', 'rare', ['Cr']),
@@ -1075,15 +1075,15 @@ export const PUZZLES = [
       },
       {
         category: 'Sports',
-        prompt: 'Name a country that has won the FIFA Men’s World Cup OR hosted it.',
-        hint: 'Past FIFA Men’s World Cup champions or host nations.',
+        prompt: 'Name a country that has won the FIFA Menâ€™s World Cup OR hosted it.',
+        hint: 'Past FIFA Menâ€™s World Cup champions or host nations.',
         answers: [
-          a('Switzerland', 'brillion', [], 'Hosted the record-scoring 1954 tournament — alpine gold at 1,000m!'),
+          a('Switzerland', 'brillion', [], 'Hosted the record-scoring 1954 tournament â€” alpine gold at 1,000m!'),
           a('Chile', 'deep_cut'),
           a('Sweden', 'deep_cut'),
           a('South Africa', 'deep_cut'),
           a('South Korea', 'deep_cut', ['Korea']),
-          a('Uruguay', 'too_clever', [], 'Everyone knows the 1930 trivia answer — first host, first winner, packed stadium!'),
+          a('Uruguay', 'rare'),
           a('Qatar', 'rare'),
           a('Japan', 'rare'),
           a('Russia', 'rare'),
@@ -1103,12 +1103,12 @@ export const PUZZLES = [
         prompt: 'Name a fruit that has a single hard pit (stone fruit / drupe).',
         hint: 'Fruits with one central stone or pit inside.',
         answers: [
-          a('Loquat', 'brillion', [], 'Sweet golden-orange Asian stone fruit — pure One in a Brillion!'),
+          a('Loquat', 'brillion', [], 'Sweet golden-orange Asian stone fruit â€” pure One in a Brillion!'),
           a('Damson', 'deep_cut', ['Damson Plum']),
           a('Mirabelle', 'deep_cut'),
           a('Jujube', 'deep_cut'),
           a('Longan', 'deep_cut'),
-          a('Avocado', 'too_clever', [], 'Botanically a single-seeded berry/pit fruit — every smart-aleck typed Avocado!'),
+          a('Avocado', 'too_clever', [], 'Botanically a single-seeded berry/pit fruit â€” every smart-aleck typed Avocado!'),
           a('Olive', 'rare'),
           a('Date', 'rare', ['Dates']),
           a('Lychee', 'rare'),
@@ -1128,12 +1128,12 @@ export const PUZZLES = [
         prompt: 'Name a spring, harvest, or New Year celebration from any culture.',
         hint: 'Lunar New Year, harvest festivals, spring equinoxes, and more.',
         answers: [
-          a('Pongal', 'brillion', [], 'Four-day Tamil harvest thanksgiving in South India — 1,000m!'),
+          a('Pongal', 'brillion', [], 'Four-day Tamil harvest thanksgiving in South India â€” 1,000m!'),
           a('Chuseok', 'deep_cut'),
           a('Nowruz', 'deep_cut', ['Norooz']),
           a('Songkran', 'deep_cut'),
           a('Sukkot', 'deep_cut'),
-          a('Oktoberfest', 'too_clever', [], 'Wait — everyone jumped straight to pretzels and steins!'),
+          a('Oktoberfest', 'rare'),
           a('Mid-Autumn Festival', 'rare', ['Moon Festival', 'Mooncake Festival']),
           a('Vesak', 'rare'),
           a('Tet', 'rare', ['Tet Nguyen Dan']),
@@ -1151,12 +1151,12 @@ export const PUZZLES = [
         prompt: 'Name a famous novelist or author of classic literature.',
         hint: 'Writers from any country or century.',
         answers: [
-          a('Murasaki Shikibu', 'brillion', ['Lady Murasaki'], 'Author of The Tale of Genji, the world’s first novel — 1,000m!'),
+          a('Murasaki Shikibu', 'brillion', ['Lady Murasaki'], 'Author of The Tale of Genji, the worldâ€™s first novel â€” 1,000m!'),
           a('Jorge Luis Borges', 'deep_cut', ['Borges']),
           a('Toni Morrison', 'deep_cut', ['Morrison']),
           a('Gabriel Garcia Marquez', 'deep_cut', ['Marquez']),
           a('Virginia Woolf', 'deep_cut', ['Woolf']),
-          a('Franz Kafka', 'too_clever', ['Kafka'], 'Metamorphosing straight into the most crowded literary hipster trap!'),
+          a('Franz Kafka', 'rare', ['Kafka']),
           a('Fyodor Dostoevsky', 'rare', ['Dostoevsky']),
           a('Leo Tolstoy', 'rare', ['Tolstoy']),
           a('Mary Shelley', 'rare', ['Shelley']),
@@ -1179,12 +1179,12 @@ export const PUZZLES = [
         prompt: 'Name a Marvel or DC superhero.',
         hint: 'Comic-book or movie superheroes from Marvel or DC.',
         answers: [
-          a('Zatanna', 'brillion', [], 'Backward-speaking DC magician — casting a 1,000m spell!'),
+          a('Zatanna', 'brillion', [], 'Backward-speaking DC magician â€” casting a 1,000m spell!'),
           a('Moon Knight', 'deep_cut'),
           a('Booster Gold', 'deep_cut'),
           a('Squirrel Girl', 'deep_cut'),
           a('Silver Surfer', 'deep_cut'),
-          a('Deadpool', 'too_clever', [], 'Breaking the fourth wall straight into the most crowded trivia trap!'),
+          a('Deadpool', 'rare'),
           a('Nightwing', 'rare'),
           a('Martian Manhunter', 'rare'),
           a('Daredevil', 'rare'),
@@ -1213,7 +1213,7 @@ export const PUZZLES = [
   },
 
   // =========================================================================
-  // BRILLION #6 — 2026-12-16
+  // BRILLION #6 â€” 2026-12-16
   // =========================================================================
   {
     id: 6,
@@ -1226,12 +1226,12 @@ export const PUZZLES = [
         hint: 'Over 60 countries around the world end with the letter A.',
         rule: { type: 'ends_with', value: 'a' },
         answers: [
-          a('Dominica', 'brillion', [], 'The Nature Isle of the Caribbean — not the Dominican Republic! 1,000m!'),
+          a('Dominica', 'brillion', [], 'The Nature Isle of the Caribbean â€” not the Dominican Republic! 1,000m!'),
           a('Eritrea', 'deep_cut'),
           a('Mauritania', 'deep_cut'),
           a('Micronesia', 'deep_cut'),
           a('Botswana', 'deep_cut'),
-          a('Andorra', 'too_clever', [], 'Tiny microstate reflex strikes again — crowded valley!'),
+          a('Andorra', 'rare'),
           a('Moldova', 'rare'),
           a('Namibia', 'rare'),
           a('Gambia', 'rare', ['The Gambia']),
@@ -1275,12 +1275,12 @@ export const PUZZLES = [
         hint: 'Can start with B or hide a B in the middle!',
         rule: { type: 'contains_letter', value: 'b' },
         answers: [
-          a('Ytterbium', 'brillion', ['Yb'], 'Hidden B inside one of Ytterby’s four namesake elements — 1,000m!'),
+          a('Ytterbium', 'brillion', ['Yb'], 'Hidden B inside one of Ytterbyâ€™s four namesake elements â€” 1,000m!'),
           a('Seaborgium', 'deep_cut', ['Sg']),
           a('Dubnium', 'deep_cut', ['Db']),
           a('Terbium', 'deep_cut', ['Tb']),
           a('Molybdenum', 'deep_cut', ['Mo']),
-          a('Bismuth', 'too_clever', ['Bi'], 'Rainbow crystals strike again — everyone’s favorite B-element!'),
+          a('Bismuth', 'rare', ['Bi']),
           a('Niobium', 'rare', ['Nb']),
           a('Rubidium', 'rare', ['Rb']),
           a('Bohrium', 'rare', ['Bh']),
@@ -1299,12 +1299,12 @@ export const PUZZLES = [
         prompt: 'Name a combat sport or martial art.',
         hint: 'Striking, grappling, or weapons-based combat disciplines.',
         answers: [
-          a('Sambo', 'brillion', [], 'Soviet-born jacketed grappling & striking art — pure One in a Brillion!'),
+          a('Sambo', 'brillion', [], 'Soviet-born jacketed grappling & striking art â€” pure One in a Brillion!'),
           a('Savate', 'deep_cut'),
           a('Capoeira', 'deep_cut'),
           a('Pankration', 'deep_cut'),
           a('Kendo', 'deep_cut'),
-          a('Krav Maga', 'too_clever', [], 'Every action-movie fan immediately jumps to Krav Maga — crowded dojo!'),
+          a('Krav Maga', 'rare'),
           a('Aikido', 'rare'),
           a('Sumo', 'rare', ['Sumo Wrestling']),
           a('Wing Chun', 'rare'),
@@ -1328,12 +1328,12 @@ export const PUZZLES = [
         prompt: 'Name a classic cocktail or mocktail.',
         hint: 'Well-known mixed drinks (alcoholic or non-alcoholic).',
         answers: [
-          a('Vesper', 'brillion', ['Vesper Martini'], 'Gin, vodka, and Lillet Blanc — shaken, not stirred, at 1,000 meters!'),
+          a('Vesper', 'brillion', ['Vesper Martini'], 'Gin, vodka, and Lillet Blanc â€” shaken, not stirred, at 1,000 meters!'),
           a('Aviation', 'deep_cut'),
           a('Sazerac', 'deep_cut'),
           a('Last Word', 'deep_cut', ['The Last Word']),
           a('Sidecar', 'deep_cut'),
-          a('Negroni', 'too_clever', [], 'Everyone’s go-to "sophisticated cocktail" answer — packed bar!'),
+          a('Negroni', 'rare'),
           a('Paloma', 'rare'),
           a('Caipirinha', 'rare'),
           a('Mai Tai', 'rare'),
@@ -1359,15 +1359,15 @@ export const PUZZLES = [
       },
       {
         category: 'History & Years',
-        prompt: 'Name a landmark historical year from the 20th century (1901–2000).',
+        prompt: 'Name a landmark historical year from the 20th century (1901â€“2000).',
         hint: 'Enter a 4-digit year (e.g. 1969) known for a major world event.',
         answers: [
-          a('1953', 'brillion', [], 'DNA double helix, Mount Everest summited, and Queen Elizabeth II crowned — 1,000m!'),
+          a('1953', 'brillion', [], 'DNA double helix, Mount Everest summited, and Queen Elizabeth II crowned â€” 1,000m!'),
           a('1911', 'deep_cut'),
           a('1928', 'deep_cut'),
           a('1962', 'deep_cut'),
           a('1975', 'deep_cut'),
-          a('1984', 'too_clever', [], 'Orwell’s title makes 1984 the most reflexively "clever" year of the century!'),
+          a('1984', 'rare'),
           a('1903', 'rare'),
           a('1917', 'rare'),
           a('1929', 'rare'),
@@ -1392,12 +1392,12 @@ export const PUZZLES = [
         prompt: 'Name a famous ancient philosopher.',
         hint: 'Thinkers from Ancient Greece, Rome, China, India, or Persia.',
         answers: [
-          a('Hypatia', 'brillion', ['Hypatia of Alexandria'], 'Brilliant Alexandrian philosopher and mathematician — 1,000m!'),
+          a('Hypatia', 'brillion', ['Hypatia of Alexandria'], 'Brilliant Alexandrian philosopher and mathematician â€” 1,000m!'),
           a('Nagarjuna', 'deep_cut'),
           a('Zeno', 'deep_cut', ['Zeno of Citium', 'Zeno of Elea']),
           a('Epictetus', 'deep_cut'),
           a('Zhuangzi', 'deep_cut', ['Chuang Tzu']),
-          a('Diogenes', 'too_clever', ['Diogenes of Sinope'], 'Everyone loves the barrel-dwelling cynic with a lantern — super crowded!'),
+          a('Diogenes', 'rare', ['Diogenes of Sinope']),
           a('Epicurus', 'rare'),
           a('Heraclitus', 'rare'),
           a('Thales', 'rare'),
@@ -1417,12 +1417,12 @@ export const PUZZLES = [
         prompt: 'Name an iconic video game franchise.',
         hint: 'Console, PC, or arcade video game series.',
         answers: [
-          a('Chrono Trigger', 'brillion', [], 'Time-traveling 1995 JRPG masterpiece — pure 1,000m gold!'),
+          a('Chrono Trigger', 'brillion', [], 'Time-traveling 1995 JRPG masterpiece â€” pure 1,000m gold!'),
           a('Hollow Knight', 'deep_cut'),
           a('Persona', 'deep_cut'),
           a('Bioshock', 'deep_cut'),
           a('Metroid', 'deep_cut'),
-          a('Portal', 'too_clever', ['Portal 2'], 'The cake is a lie — and half the gamers typed Portal immediately!'),
+          a('Portal', 'rare', ['Portal 2']),
           a('Mass Effect', 'rare'),
           a('Metal Gear Solid', 'rare', ['Metal Gear']),
           a('Dark Souls', 'rare', ['Elden Ring']),
@@ -1436,7 +1436,7 @@ export const PUZZLES = [
           a('The Legend of Zelda', 'schooler', ['Zelda']),
           a('Grand Theft Auto', 'schooler', ['GTA']),
           a('Call of Duty', 'schooler', ['COD']),
-          a('Pokemon', 'schooler', ['Pokémon']),
+          a('Pokemon', 'schooler', ['PokÃ©mon']),
           a('Tetris', 'schooler'),
           a('Fortnite', 'plankton'),
           a('Minecraft', 'plankton'),
@@ -1447,7 +1447,7 @@ export const PUZZLES = [
   },
 
   // =========================================================================
-  // BRILLION #7 — 2026-12-17
+  // BRILLION #7 â€” 2026-12-17
   // =========================================================================
   {
     id: 7,
@@ -1460,12 +1460,12 @@ export const PUZZLES = [
         hint: 'Over 35 national capitals have 6 or fewer letters.',
         rule: { type: 'max_len', value: 6 },
         answers: [
-          a('Apia', 'brillion', [], 'Capital of Samoa — four letters, South Pacific jewel, One in a Brillion!'),
+          a('Apia', 'brillion', [], 'Capital of Samoa â€” four letters, South Pacific jewel, One in a Brillion!'),
           a('Suva', 'deep_cut'),
           a('Lome', 'deep_cut'),
           a('Male', 'deep_cut'),
           a('Juba', 'deep_cut'),
-          a('Vaduz', 'too_clever', [], 'Liechtenstein’s tiny capital is every geography nerd’s favorite flex!'),
+          a('Vaduz', 'rare'),
           a('Baku', 'rare'),
           a('Bern', 'rare'),
           a('Doha', 'rare'),
@@ -1513,12 +1513,12 @@ export const PUZZLES = [
         prompt: 'Name a chemical element named after a place (country, city, continent, or celestial body).',
         hint: 'From Earthly cities and countries to planets and moons.',
         answers: [
-          a('Hafnium', 'brillion', ['Hf'], 'Named after Hafnia, the Latin name for Copenhagen — 1,000m!'),
+          a('Hafnium', 'brillion', ['Hf'], 'Named after Hafnia, the Latin name for Copenhagen â€” 1,000m!'),
           a('Lutetium', 'deep_cut', ['Lu']),
           a('Rhenium', 'deep_cut', ['Re']),
           a('Strontium', 'deep_cut', ['Sr']),
           a('Ruthenium', 'deep_cut', ['Ru']),
-          a('Californium', 'too_clever', ['Cf'], 'Everyone’s first thought for a place-named element — Golden State traffic jam!'),
+          a('Californium', 'rare', ['Cf']),
           a('Nihonium', 'rare', ['Nh']),
           a('Moscovium', 'rare', ['Mc']),
           a('Tennessine', 'rare', ['Ts']),
@@ -1549,15 +1549,15 @@ export const PUZZLES = [
       },
       {
         category: 'Sports',
-        prompt: 'Name a Grand Slam tennis champion (Men’s or Women’s singles).',
+        prompt: 'Name a Grand Slam tennis champion (Menâ€™s or Womenâ€™s singles).',
         hint: 'Any Open Era or historic singles Grand Slam winner.',
         answers: [
-          a('Ashleigh Barty', 'brillion', ['Barty', 'Ash Barty'], 'Retired at World No. 1 with three Slams on three surfaces — 1,000m!'),
+          a('Ashleigh Barty', 'brillion', ['Barty', 'Ash Barty'], 'Retired at World No. 1 with three Slams on three surfaces â€” 1,000m!'),
           a('Justine Henin', 'deep_cut', ['Henin']),
           a('Stan Wawrinka', 'deep_cut', ['Wawrinka']),
           a('Martina Hingis', 'deep_cut', ['Hingis']),
           a('Arthur Ashe', 'deep_cut', ['Ashe']),
-          a('Andy Murray', 'too_clever', ['Murray'], 'Everyone skips the Big 3 and piles straight onto Sir Andy!'),
+          a('Andy Murray', 'rare', ['Murray']),
           a('Iga Swiatek', 'rare', ['Swiatek']),
           a('Jannik Sinner', 'rare', ['Sinner']),
           a('Carlos Alcaraz', 'rare', ['Alcaraz']),
@@ -1584,12 +1584,12 @@ export const PUZZLES = [
         prompt: 'Name a root vegetable.',
         hint: 'Edible roots, tubers, bulbs, and rhizomes grown underground.',
         answers: [
-          a('Salsify', 'brillion', [], 'Also called the oyster plant — delicate, obscure, One in a Brillion!'),
+          a('Salsify', 'brillion', [], 'Also called the oyster plant â€” delicate, obscure, One in a Brillion!'),
           a('Celeriac', 'deep_cut', ['Celery Root']),
           a('Kohlrabi', 'deep_cut'),
           a('Jicama', 'deep_cut'),
           a('Rutabaga', 'deep_cut', ['Swede']),
-          a('Daikon', 'too_clever', ['Daikon Radish'], 'Every foodie reaches for the Japanese radish — crowded soil!'),
+          a('Daikon', 'rare', ['Daikon Radish']),
           a('Taro', 'rare'),
           a('Cassava', 'rare', ['Yuca']),
           a('Parsnip', 'rare'),
@@ -1613,12 +1613,12 @@ export const PUZZLES = [
         prompt: 'Name a holiday or observance celebrated in October, November, or December.',
         hint: 'Religious, cultural, or national days in the final quarter of the year.',
         answers: [
-          a('Bodhi Day', 'brillion', [], 'December 8 Buddhist celebration of the Buddha’s enlightenment — 1,000m!'),
+          a('Bodhi Day', 'brillion', [], 'December 8 Buddhist celebration of the Buddhaâ€™s enlightenment â€” 1,000m!'),
           a('All Souls Day', 'deep_cut', ["All Souls' Day"]),
           a('St. Nicholas Day', 'deep_cut', ['Saint Nicholas Day']),
-          a('Single’s Day', 'deep_cut', ['Singles Day', "Singles' Day"]),
+          a('Singleâ€™s Day', 'deep_cut', ['Singles Day', "Singles' Day"]),
           a('Remembrance Day', 'deep_cut'),
-          a('Boxing Day', 'too_clever', [], 'Everyone outside the UK loves dropping December 26 to sound worldly — packed!'),
+          a('Boxing Day', 'rare'),
           a('Day of the Dead', 'rare', ['Dia de los Muertos', 'Dia de Muertos']),
           a('All Saints Day', 'rare', ["All Saints' Day"]),
           a('Winter Solstice', 'rare'),
@@ -1638,12 +1638,12 @@ export const PUZZLES = [
         prompt: 'Name a famous inventor (NOT a periodic-table element namesake).',
         hint: 'Pioneers of technology, engineering, and everyday inventions.',
         answers: [
-          a('Hedy Lamarr', 'brillion', ['Lamarr'], 'Hollywood star who co-invented frequency-hopping spread spectrum — 1,000m!'),
+          a('Hedy Lamarr', 'brillion', ['Lamarr'], 'Hollywood star who co-invented frequency-hopping spread spectrum â€” 1,000m!'),
           a('Garrett Morgan', 'deep_cut', ['Morgan']),
           a('Stephanie Kwolek', 'deep_cut', ['Kwolek']),
           a('Granville Woods', 'deep_cut'),
           a('Tim Berners-Lee', 'deep_cut', ['Berners-Lee']),
-          a('Nikola Tesla', 'too_clever', ['Tesla'], 'Internet’s favorite rival to Edison — half the lobby sparked right here!'),
+          a('Nikola Tesla', 'rare', ['Tesla']),
           a('Johannes Gutenberg', 'rare', ['Gutenberg']),
           a('Grace Hopper', 'rare', ['Hopper']),
           a('Ada Lovelace', 'rare', ['Lovelace']),
@@ -1663,12 +1663,12 @@ export const PUZZLES = [
         prompt: 'Name a famous Broadway musical.',
         hint: 'Stage musicals (many also adapted into hit movies).',
         answers: [
-          a('Hadestown', 'brillion', [], 'Tony-winning folk-opera descent into the underworld — literally 1,000m down!'),
+          a('Hadestown', 'brillion', [], 'Tony-winning folk-opera descent into the underworld â€” literally 1,000m down!'),
           a('Sweeney Todd', 'deep_cut'),
           a('Come From Away', 'deep_cut'),
           a('Into the Woods', 'deep_cut'),
           a('Cabaret', 'deep_cut'),
-          a('Dear Evan Hansen', 'too_clever', [], 'Waving through a window at a huge crowd of theater kids!'),
+          a('Dear Evan Hansen', 'rare'),
           a('Rent', 'rare'),
           a('Hairspray', 'rare'),
           a('Book of Mormon', 'rare', ['The Book of Mormon']),
@@ -1691,7 +1691,7 @@ export const PUZZLES = [
   },
 
   // =========================================================================
-  // BRILLION #8 — 2026-12-18
+  // BRILLION #8 â€” 2026-12-18
   // =========================================================================
   {
     id: 8,
@@ -1704,12 +1704,12 @@ export const PUZZLES = [
         hint: 'Over 40 countries contain the letter M.',
         rule: { type: 'contains_letter', value: 'm' },
         answers: [
-          a('Comoros', 'brillion', [], 'Perfume Islands of the Indian Ocean — One in a Brillion!'),
+          a('Comoros', 'brillion', [], 'Perfume Islands of the Indian Ocean â€” One in a Brillion!'),
           a('Marshall Islands', 'deep_cut'),
           a('Mauritania', 'deep_cut'),
           a('Micronesia', 'deep_cut'),
           a('Turkmenistan', 'deep_cut'),
-          a('Mozambique', 'too_clever', [], 'Everyone loves Mozambique for Scrabble points — crowded harbor!'),
+          a('Mozambique', 'rare'),
           a('Mauritius', 'rare'),
           a('Malawi', 'rare'),
           a('Maldives', 'rare'),
@@ -1753,15 +1753,15 @@ export const PUZZLES = [
       {
         category: 'Chemical Element',
         prompt: 'Name a chemical element whose English name has 6 or fewer letters.',
-        hint: 'Short and sweet — 6 letters or fewer.',
+        hint: 'Short and sweet â€” 6 letters or fewer.',
         rule: { type: 'max_len', value: 6 },
         answers: [
-          a('Osmium', 'brillion', ['Os'], 'Densest naturally occurring element on Earth — sinks straight to 1,000m!'),
+          a('Osmium', 'brillion', ['Os'], 'Densest naturally occurring element on Earth â€” sinks straight to 1,000m!'),
           a('Erbium', 'deep_cut', ['Er']),
           a('Indium', 'deep_cut', ['In']),
           a('Cerium', 'deep_cut', ['Ce']),
           a('Curium', 'deep_cut', ['Cm']),
-          a('Xenon', 'too_clever', ['Xe'], 'Starts with X, 5 letters — every trivia player grabs Xenon immediately!'),
+          a('Xenon', 'rare', ['Xe']),
           a('Cesium', 'rare', ['Cs']),
           a('Barium', 'rare', ['Ba']),
           a('Radium', 'rare', ['Ra']),
@@ -1796,7 +1796,7 @@ export const PUZZLES = [
           a('Miami Marlins', 'deep_cut', ['Marlins']),
           a('Milwaukee Brewers', 'deep_cut', ['Brewers']),
           a('Cincinnati Reds', 'deep_cut', ['Reds']),
-          a('Tampa Bay Rays', 'too_clever', ['Rays', 'Devil Rays'], 'Everyone reaches for the analytics darling — crowded Tropicana!'),
+          a('Tampa Bay Rays', 'rare', ['Rays', 'Devil Rays']),
           a('Pittsburgh Pirates', 'rare', ['Pirates']),
           a('Minnesota Twins', 'rare', ['Twins']),
           a('Arizona Diamondbacks', 'rare', ['Diamondbacks', 'D-backs']),
@@ -1828,12 +1828,12 @@ export const PUZZLES = [
         prompt: 'Name a traditional non-alcoholic beverage from around the world.',
         hint: 'Teas, coffees, juices, fermented drinks, and regional refreshers.',
         answers: [
-          a('Yerba Mate', 'brillion', ['Mate'], 'South American gourd-sipped infusion — energizing at 1,000m!'),
+          a('Yerba Mate', 'brillion', ['Mate'], 'South American gourd-sipped infusion â€” energizing at 1,000m!'),
           a('Kombucha', 'deep_cut'),
           a('Kvass', 'deep_cut'),
           a('Agua Fresca', 'deep_cut', ['Jamaica', 'Tamarindo']),
           a('Lassi', 'deep_cut', ['Mango Lassi']),
-          a('Horchata', 'too_clever', [], 'Everyone’s favorite "I know a cool drink" answer — crowded cantina!'),
+          a('Horchata', 'rare'),
           a('Matcha', 'rare'),
           a('Chai', 'rare', ['Masala Chai']),
           a('Boba', 'rare', ['Bubble Tea', 'Milk Tea']),
@@ -1859,12 +1859,12 @@ export const PUZZLES = [
         prompt: 'Name a sacred text, scripture, or religious book.',
         hint: 'Foundational texts of world religions and traditions.',
         answers: [
-          a('Avesta', 'brillion', ['Zend Avesta'], 'Primary sacred scripture of Zoroastrianism — glowing at 1,000m!'),
+          a('Avesta', 'brillion', ['Zend Avesta'], 'Primary sacred scripture of Zoroastrianism â€” glowing at 1,000m!'),
           a('Guru Granth Sahib', 'deep_cut'),
           a('Popol Vuh', 'deep_cut'),
           a('Tripitaka', 'deep_cut', ['Pali Canon', 'Tipitaka']),
           a('Upanishads', 'deep_cut'),
-          a('Tao Te Ching', 'too_clever', ['Dao De Jing'], 'Every philosophy major’s instant answer — crowded bamboo scroll!'),
+          a('Tao Te Ching', 'rare', ['Dao De Jing']),
           a('Bhagavad Gita', 'rare', ['Gita']),
           a('Vedas', 'rare', ['Rigveda']),
           a('Talmud', 'rare'),
@@ -1882,12 +1882,12 @@ export const PUZZLES = [
         prompt: 'Name a famous world explorer or navigator.',
         hint: 'Historic explorers of oceans, poles, continents, or space.',
         answers: [
-          a('Ibn Battuta', 'brillion', ['Battuta'], 'Traveled 75,000 miles across Africa, Asia, and Europe in the 14th century — 1,000m!'),
+          a('Ibn Battuta', 'brillion', ['Battuta'], 'Traveled 75,000 miles across Africa, Asia, and Europe in the 14th century â€” 1,000m!'),
           a('Zheng He', 'deep_cut'),
           a('Roald Amundsen', 'deep_cut', ['Amundsen']),
           a('Ernest Shackleton', 'deep_cut', ['Shackleton']),
           a('Nellie Bly', 'deep_cut', ['Bly']),
-          a('Leif Erikson', 'too_clever', ['Leif Ericson', 'Erikson'], 'Everyone drops Leif Erikson to one-up Columbus — crowded longship!'),
+          a('Leif Erikson', 'rare', ['Leif Ericson', 'Erikson']),
           a('Vasco da Gama', 'rare', ['Da Gama']),
           a('James Cook', 'rare', ['Captain Cook', 'Cook']),
           a('Amerigo Vespucci', 'rare', ['Vespucci']),
@@ -1907,16 +1907,16 @@ export const PUZZLES = [
         prompt: 'Name a famous animated TV series.',
         hint: 'Cartoons, adult animation, or iconic anime series.',
         answers: [
-          a('Over the Garden Wall', 'brillion', [], 'Ten-episode autumn folklore miniseries — pure cult-classic 1,000m!'),
+          a('Over the Garden Wall', 'brillion', [], 'Ten-episode autumn folklore miniseries â€” pure cult-classic 1,000m!'),
           a('Cowboy Bebop', 'deep_cut'),
           a('Samurai Jack', 'deep_cut'),
           a('BoJack Horseman', 'deep_cut', ['Bojack']),
           a('Batman: The Animated Series', 'deep_cut'),
-          a('Gravity Falls', 'too_clever', [], 'Every animation fan thinks Gravity Falls is their secret code — crowded shack!'),
+          a('Gravity Falls', 'rare'),
           a('Adventure Time', 'rare'),
           a('Bluey', 'rare'),
           a('Futurama', 'rare'),
-          a('Bob’s Burgers', 'rare', ["Bob's Burgers", 'Bobs Burgers']),
+          a('Bobâ€™s Burgers', 'rare', ["Bob's Burgers", 'Bobs Burgers']),
           a('Attack on Titan', 'rare'),
           a('Dragon Ball Z', 'rare', ['Dragon Ball']),
           a('Naruto', 'rare'),
@@ -1927,7 +1927,7 @@ export const PUZZLES = [
           a('Scooby-Doo', 'schooler', ['Scooby Doo']),
           a('Tom and Jerry', 'schooler'),
           a('Looney Tunes', 'schooler'),
-          a('Pokemon', 'schooler', ['Pokémon']),
+          a('Pokemon', 'schooler', ['PokÃ©mon']),
           a('SpongeBob SquarePants', 'plankton', ['SpongeBob', 'Spongebob']),
           a('The Simpsons', 'plankton', ['Simpsons'])
         ]
@@ -1936,7 +1936,7 @@ export const PUZZLES = [
   },
 
   // =========================================================================
-  // BRILLION #9 — 2026-12-19
+  // BRILLION #9 â€” 2026-12-19
   // =========================================================================
   {
     id: 9,
@@ -1949,12 +1949,12 @@ export const PUZZLES = [
         hint: '30 US states have at least 8 letters.',
         rule: { type: 'min_len_nospace', value: 8 },
         answers: [
-          a('Delaware', 'brillion', [], 'First State, sneaking right in at 8 letters — One in a Brillion!'),
+          a('Delaware', 'brillion', [], 'First State, sneaking right in at 8 letters â€” One in a Brillion!'),
           a('Nebraska', 'deep_cut'),
           a('Oklahoma', 'deep_cut'),
           a('Maryland', 'deep_cut'),
           a('Kentucky', 'deep_cut'),
-          a('Massachusetts', 'too_clever', [], 'Everyone grabs the longest tricky-to-spell state — crowded harbor!'),
+          a('Massachusetts', 'rare'),
           a('Connecticut', 'rare'),
           a('Rhode Island', 'rare'),
           a('New Hampshire', 'rare'),
@@ -1986,11 +1986,11 @@ export const PUZZLES = [
         hint: 'Noble gases, halogens, and classic nonmetals (19 elements qualify).',
         rule: { type: 'ends_with_any', value: ['gen', 'on', 'ine'] },
         answers: [
-          a('Astatine', 'brillion', ['At'], 'Radioactive halogen vanishingly rare in nature — 1,000m!'),
+          a('Astatine', 'brillion', ['At'], 'Radioactive halogen vanishingly rare in nature â€” 1,000m!'),
           a('Tennessine', 'deep_cut', ['Ts']),
           a('Oganesson', 'deep_cut', ['Og']),
           a('Radon', 'deep_cut', ['Rn']),
-          a('Krypton', 'too_clever', ['Kr'], 'Superman’s homeworld guarantees a packed phone booth!'),
+          a('Krypton', 'rare', ['Kr']),
           a('Xenon', 'rare', ['Xe']),
           a('Bromine', 'rare', ['Br']),
           a('Iodine', 'rare', ['I']),
@@ -2012,12 +2012,12 @@ export const PUZZLES = [
         prompt: 'Name a sport played primarily on grass or turf.',
         hint: 'Field sports around the world.',
         answers: [
-          a('Gaelic Football', 'brillion', [], 'Ireland’s electrifying national field sport — 1,000m!'),
+          a('Gaelic Football', 'brillion', [], 'Irelandâ€™s electrifying national field sport â€” 1,000m!'),
           a('Camogie', 'deep_cut'),
           a('Hurling', 'deep_cut'),
           a('Polo', 'deep_cut'),
           a('Australian Rules Football', 'deep_cut', ['AFL', 'Aussie Rules']),
-          a('Ultimate Frisbee', 'too_clever', ['Ultimate'], 'Every college campus frisbee player sprinted straight into this trap!'),
+          a('Ultimate Frisbee', 'rare', ['Ultimate']),
           a('Croquet', 'rare'),
           a('Lawn Bowls', 'rare', ['Bowls']),
           a('Field Hockey', 'rare'),
@@ -2035,16 +2035,16 @@ export const PUZZLES = [
         prompt: 'Name a famous dessert from anywhere in the world.',
         hint: 'Cakes, pastries, puddings, and sweet specialties.',
         answers: [
-          a('Knafeh', 'brillion', ['Kunafa', 'Kanafeh'], 'Crisp spun-pastry Levantine cheese dessert soaked in syrup — 1,000m!'),
+          a('Knafeh', 'brillion', ['Kunafa', 'Kanafeh'], 'Crisp spun-pastry Levantine cheese dessert soaked in syrup â€” 1,000m!'),
           a('Pavlova', 'deep_cut'),
           a('Alfajores', 'deep_cut', ['Alfajor']),
           a('Gulab Jamun', 'deep_cut'),
           a('Mille-Feuille', 'deep_cut', ['Napoleon']),
-          a('Tiramisu', 'too_clever', [], 'Everyone thinks Tiramisu is fancy — it’s basically the Margherita pizza of desserts!'),
+          a('Tiramisu', 'rare'),
           a('Baklava', 'rare'),
           a('Cannoli', 'rare'),
           a('Panna Cotta', 'rare'),
-          a('Creme Brulee', 'rare', ['Crème Brûlée']),
+          a('Creme Brulee', 'rare', ['CrÃ¨me BrÃ»lÃ©e']),
           a('Tres Leches', 'rare', ['Tres Leches Cake']),
           a('Mochi', 'rare'),
           a('Flan', 'rare'),
@@ -2066,12 +2066,12 @@ export const PUZZLES = [
         prompt: 'Name an international awareness day, fun holiday, or cultural day (not a major religious holiday).',
         hint: 'Think Earth Day, Pi Day, April Fools, May Day, etc.',
         answers: [
-          a('Towel Day', 'brillion', [], 'May 25 tribute to Douglas Adams — don’t panic, you hit 1,000m!'),
+          a('Towel Day', 'brillion', [], 'May 25 tribute to Douglas Adams â€” donâ€™t panic, you hit 1,000m!'),
           a('Bloomsday', 'deep_cut'),
           a('Mole Day', 'deep_cut'),
           a('Bastille Day', 'deep_cut'),
           a('Anzac Day', 'deep_cut'),
-          a('Pi Day', 'too_clever', ['3.14'], 'March 14 is every nerd’s instant reflex — crowded math club!'),
+          a('Pi Day', 'rare', ['3.14']),
           a('May the Fourth', 'rare', ['Star Wars Day', 'May the 4th']),
           a('Groundhog Day', 'rare'),
           a('Arbor Day', 'rare'),
@@ -2093,12 +2093,12 @@ export const PUZZLES = [
         prompt: 'Name a famous monarch, emperor, or queen from history.',
         hint: 'Historical rulers from any empire or kingdom.',
         answers: [
-          a('Hatshepsut', 'brillion', [], 'One of ancient Egypt’s greatest female pharaohs — reigning at 1,000m!'),
+          a('Hatshepsut', 'brillion', [], 'One of ancient Egyptâ€™s greatest female pharaohs â€” reigning at 1,000m!'),
           a('Mansa Musa', 'deep_cut'),
           a('Cyrus the Great', 'deep_cut', ['Cyrus']),
           a('Ashoka', 'deep_cut', ['Ashoka the Great']),
           a('Wu Zetian', 'deep_cut'),
-          a('Caligula', 'too_clever', [], 'Everyone grabs the wild Roman emperor — crowded Colosseum!'),
+          a('Caligula', 'rare'),
           a('Suleiman the Magnificent', 'rare', ['Suleiman']),
           a('Charlemagne', 'rare'),
           a('Catherine the Great', 'rare'),
@@ -2121,12 +2121,12 @@ export const PUZZLES = [
         prompt: 'Name a famous horror or thriller movie.',
         hint: 'Classic or modern horror, slasher, and psychological thrillers.',
         answers: [
-          a('Suspiria', 'brillion', [], 'Dario Argento’s neon-lit Italian horror fever dream — 1,000m!'),
+          a('Suspiria', 'brillion', [], 'Dario Argentoâ€™s neon-lit Italian horror fever dream â€” 1,000m!'),
           a('The Lighthouse', 'deep_cut'),
-          a('Rosemary’s Baby', 'deep_cut', ["Rosemary's Baby"]),
+          a('Rosemaryâ€™s Baby', 'deep_cut', ["Rosemary's Baby"]),
           a('Hereditary', 'deep_cut'),
           a('The Thing', 'deep_cut'),
-          a('Midsommar', 'too_clever', [], 'Every A24 fan thinks daylight horror is a deep cut — flower-crowned crowd!'),
+          a('Midsommar', 'rare'),
           a('Get Out', 'rare'),
           a('A Quiet Place', 'rare'),
           a('The Blair Witch Project', 'rare', ['Blair Witch']),
@@ -2149,7 +2149,7 @@ export const PUZZLES = [
   },
 
   // =========================================================================
-  // BRILLION #10 — 2026-12-20 (TODAY'S DAILY BRILLION)
+  // BRILLION #10 â€” 2026-12-20 (TODAY'S DAILY BRILLION)
   // =========================================================================
   {
     id: 10,
@@ -2159,15 +2159,15 @@ export const PUZZLES = [
       {
         category: 'Geography',
         prompt: 'Name a country whose English name has exactly 3 vowels (A, E, I, O, U).',
-        hint: 'Count only A, E, I, O, U — at least 30 countries qualify!',
+        hint: 'Count only A, E, I, O, U â€” at least 30 countries qualify!',
         rule: { type: 'exact_vowels', value: 3 },
         answers: [
-          a('Lesotho', 'brillion', [], 'Mountain kingdom completely enclaved by South Africa — E-O-O, 1,000m!'),
+          a('Lesotho', 'brillion', [], 'Mountain kingdom completely enclaved by South Africa â€” E-O-O, 1,000m!'),
           a('Andorra', 'deep_cut'),
           a('Bahrain', 'deep_cut'),
           a('Belarus', 'deep_cut'),
           a('Grenada', 'deep_cut'),
-          a('Belize', 'too_clever', [], 'Three vowels, small Central American gem — everyone tried to sneak Belize in!'),
+          a('Belize', 'rare'),
           a('Brunei', 'rare'),
           a('Angola', 'rare'),
           a('Malawi', 'rare'),
@@ -2205,15 +2205,15 @@ export const PUZZLES = [
       {
         category: 'Chemical Element',
         prompt: 'Name a chemical element whose English name contains the letter "R".',
-        hint: 'From everyday gases to rare-earth metals — over 40 elements contain R.',
+        hint: 'From everyday gases to rare-earth metals â€” over 40 elements contain R.',
         rule: { type: 'contains_letter', value: 'r' },
         answers: [
-          a('Praseodymium', 'brillion', ['Pr'], 'Green-glass rare earth with a tongue-twister name — pure Hadal Trench!'),
+          a('Praseodymium', 'brillion', ['Pr'], 'Green-glass rare earth with a tongue-twister name â€” pure Hadal Trench!'),
           a('Rhenium', 'deep_cut', ['Re']),
           a('Ruthenium', 'deep_cut', ['Ru']),
           a('Strontium', 'deep_cut', ['Sr']),
           a('Zirconium', 'deep_cut', ['Zr']),
-          a('Francium', 'too_clever', ['Fr'], 'Every chemistry buff loves the explosive alkali metal at the bottom left!'),
+          a('Francium', 'rare', ['Fr']),
           a('Rhodium', 'rare', ['Rh']),
           a('Iridium', 'rare', ['Ir']),
           a('Erbium', 'rare', ['Er']),
@@ -2249,12 +2249,12 @@ export const PUZZLES = [
         prompt: 'Name a water sport.',
         hint: 'Played in a pool, river, lake, or open ocean.',
         answers: [
-          a('Underwater Hockey', 'brillion', ['Octopush'], 'Puck on the pool floor with snorkels and mini-sticks — fittingly 1,000m!'),
+          a('Underwater Hockey', 'brillion', ['Octopush'], 'Puck on the pool floor with snorkels and mini-sticks â€” fittingly 1,000m!'),
           a('Kitesurfing', 'deep_cut', ['Kiteboarding']),
           a('Dragon Boat Racing', 'deep_cut', ['Dragon Boating']),
           a('Stand-Up Paddleboarding', 'deep_cut', ['Paddleboarding', 'SUP']),
           a('Wakeboarding', 'deep_cut'),
-          a('Synchronized Swimming', 'too_clever', ['Artistic Swimming'], 'Everyone tries to dodge plain "Swimming" and dives straight here!'),
+          a('Synchronized Swimming', 'rare', ['Artistic Swimming']),
           a('Windsurfing', 'rare'),
           a('Water Skiing', 'rare', ['Waterskiing']),
           a('Bodyboarding', 'rare'),
@@ -2275,12 +2275,12 @@ export const PUZZLES = [
         prompt: 'Name a famous soup or stew from anywhere in the world.',
         hint: 'Broths, chowders, bisques, curries, and traditional stews.',
         answers: [
-          a('Laksa', 'brillion', [], 'Spicy coconut-noodle soup from Southeast Asia — rich, aromatic, 1,000m!'),
+          a('Laksa', 'brillion', [], 'Spicy coconut-noodle soup from Southeast Asia â€” rich, aromatic, 1,000m!'),
           a('Sinigang', 'deep_cut'),
           a('Pozole', 'deep_cut'),
           a('Mulligatawny', 'deep_cut'),
           a('Bouillabaisse', 'deep_cut'),
-          a('Gazpacho', 'too_clever', [], 'Cold soup is every trivia player’s favorite "clever" twist — crowded bowl!'),
+          a('Gazpacho', 'rare'),
           a('Tom Yum', 'rare', ['Tom Kha']),
           a('Borscht', 'rare'),
           a('Goulash', 'rare'),
@@ -2304,12 +2304,12 @@ export const PUZZLES = [
         prompt: 'Name a calendar system (historic or modern) OR a zodiac animal.',
         hint: 'E.g. Gregorian, Hijri, Mayan, or any of the 12 Chinese zodiac animals.',
         answers: [
-          a('Ethiopian Calendar', 'brillion', ['Ge’ez Calendar', 'Ethiopian'], '13 months and ~7–8 years behind Gregorian — timeless 1,000m pick!'),
+          a('Ethiopian Calendar', 'brillion', ['Geâ€™ez Calendar', 'Ethiopian'], '13 months and ~7â€“8 years behind Gregorian â€” timeless 1,000m pick!'),
           a('Coptic Calendar', 'deep_cut', ['Coptic']),
-          a('Baha’i Calendar', 'deep_cut', ['Bahai Calendar', 'Badi Calendar']),
+          a('Bahaâ€™i Calendar', 'deep_cut', ['Bahai Calendar', 'Badi Calendar']),
           a('Balinese Pawukon', 'deep_cut', ['Pawukon']),
           a('Hebrew Calendar', 'deep_cut', ['Jewish Calendar']),
-          a('Mayan Calendar', 'too_clever', ['Maya Calendar'], 'Remember 2012? Half the planet typed Mayan Calendar immediately!'),
+          a('Mayan Calendar', 'rare', ['Maya Calendar']),
           a('Islamic Calendar', 'rare', ['Hijri Calendar', 'Hijri']),
           a('Hindu Calendar', 'rare'),
           a('Persian Calendar', 'rare', ['Solar Hijri', 'Iranian Calendar']),
@@ -2335,15 +2335,15 @@ export const PUZZLES = [
         prompt: 'Name a famous painter or visual artist (outside the Renaissance).',
         hint: 'Impressionists, Surrealists, Modernists, Ukiyo-e masters, and more.',
         answers: [
-          a('Katsushika Hokusai', 'brillion', ['Hokusai'], 'Creator of The Great Wave off Kanagawa — literally riding the ocean to 1,000m!'),
+          a('Katsushika Hokusai', 'brillion', ['Hokusai'], 'Creator of The Great Wave off Kanagawa â€” literally riding the ocean to 1,000m!'),
           a('Hilma af Klint', 'deep_cut', ['Af Klint']),
           a('Egon Schiele', 'deep_cut', ['Schiele']),
           a('Rene Magritte', 'deep_cut', ['Magritte']),
           a('Jean-Michel Basquiat', 'deep_cut', ['Basquiat']),
-          a('Banksy', 'too_clever', [], 'Everyone thinks dropping an anonymous street artist is edgy — crowded wall!'),
+          a('Banksy', 'rare'),
           a('Gustav Klimt', 'rare', ['Klimt']),
           a('Edward Hopper', 'rare', ['Hopper']),
-          a('Georgia O’Keeffe', 'rare', ["Georgia O'Keeffe", 'O Keeffe', 'OKeeffe']),
+          a('Georgia Oâ€™Keeffe', 'rare', ["Georgia O'Keeffe", 'O Keeffe', 'OKeeffe']),
           a('Edvard Munch', 'rare', ['Munch']),
           a('Johannes Vermeer', 'rare', ['Vermeer']),
           a('Francisco Goya', 'rare', ['Goya']),
@@ -2364,14 +2364,14 @@ export const PUZZLES = [
         prompt: 'Name a blockbuster movie franchise with at least 3 films.',
         hint: 'Major film series across action, fantasy, sci-fi, or animation.',
         answers: [
-          a('Before Trilogy', 'brillion', ['Before Sunrise'], 'Richard Linklater’s poetic trio of conversations — cinephile 1,000m!'),
+          a('Before Trilogy', 'brillion', ['Before Sunrise'], 'Richard Linklaterâ€™s poetic trio of conversations â€” cinephile 1,000m!'),
           a('Mad Max', 'deep_cut'),
           a('Planet of the Apes', 'deep_cut'),
           a('Evil Dead', 'deep_cut'),
           a('John Wick', 'deep_cut'),
-          a('Shrek', 'too_clever', [], 'Somebody once told me half the internet typed Shrek in 1.5 seconds!'),
+          a('Shrek', 'rare'),
           a('Bourne', 'rare', ['Jason Bourne']),
-          a('Ocean’s Eleven', 'rare', ["Ocean's", 'Oceans Eleven']),
+          a('Oceanâ€™s Eleven', 'rare', ["Ocean's", 'Oceans Eleven']),
           a('The Matrix', 'rare', ['Matrix']),
           a('Despicable Me', 'rare', ['Minions']),
           a('Back to the Future', 'rare'),
@@ -2394,3 +2394,4 @@ export const PUZZLES = [
     ]
   }
 ];
+
