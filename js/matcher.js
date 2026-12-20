@@ -270,9 +270,12 @@ function hashSeed(str) {
 }
 
 // Deterministically pick a fair, verified Brillion Twist for any question
+// Note: Questions that already have a built-in spelling/letter/vowel/length rule (like Q1 Geography & Q2 Elements)
+// don't get a second conflicting letter rule — so EVERY valid country/element (like Boron, Carbon, Nauru, Palau) is included!
 export function getBrillionTwist(question, puzzleId = 1, qIndex = 0) {
+  if (inferRuleFromPrompt(question)) return null;
+
   const promptLower = (question.prompt || '').toLowerCase();
-  // Pure numeric year questions get a clean numeric twist
   if (promptLower.includes('4-digit') || promptLower.includes('leap year') || promptLower.includes('20th century')) {
     return {
       id: 'after_1920',

@@ -900,6 +900,11 @@ html, body {
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
+.catch-twist-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
 .breakdown-ans { font-size: 16px; font-weight: 800; color: #ffffff; }
 
 .breakdown-right {
