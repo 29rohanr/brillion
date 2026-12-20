@@ -580,7 +580,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
   const record = {
     questionIndex: state.qIndex,
-    userInput: trimmed || 'nothing',
+    userInput: trimmed,
     matchedName: matched ? matched.name : null,
     tierId,
     points: tier.points,
@@ -634,7 +634,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
     els.revealFinalAnswer.textContent = matched
       ? `"${matched.name}"`
-      : (trimmed ? `"${trimmed}"` : '"nothing"');
+      : `"${trimmed}"`;
 
     els.revealPoints.textContent = `+${tier.points} PTS · sink ${tier.depth.toLocaleString()}m`;
     els.revealPoints.style.color = tier.color;
@@ -800,7 +800,8 @@ async function renderSummary() {
 
     const header = document.createElement('div');
     header.className = 'breakdown-summary';
-    const displayAns = r.matchedName ? `"${r.matchedName}"` : `"${r.userInput}"`;
+    const cleanRaw = (r.userInput === '(Time Up)' || r.userInput === '(Skipped)' || r.userInput === 'nothing') ? '' : (r.userInput || '');
+    const displayAns = r.matchedName ? `"${r.matchedName}"` : `"${cleanRaw}"`;
     const twistLine = twist ? `<span class="catch-twist-badge">⚡ ${escapeHtml(twist.label)}</span>` : '';
     header.innerHTML = `
       <div class="catch-row-left">
