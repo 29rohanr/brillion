@@ -32,6 +32,25 @@ export function inferWikiBankKey(question) {
   if (question.wikiBank) return question.wikiBank;
   const p = (question.prompt || '').toLowerCase();
 
+  if (p.includes('indian dish')) return 'indian_dishes';
+  if (p.includes('japanese dish')) return 'japanese_dishes';
+  if (p.includes('mexican dish')) return 'mexican_dishes';
+  if (p.includes('french pastry')) return 'french_pastries';
+  if (p.includes('sandwich')) return 'sandwiches';
+  if (p.includes('currency')) return 'currencies';
+  if (p.includes('style of dance')) return 'dances';
+  if (p.includes('museum')) return 'museums';
+  if (p.includes('dinosaur')) return 'dinosaurs';
+  if (p.includes('famous river')) return 'rivers';
+  if (p.includes('mountain')) return 'mountains';
+  if (p.includes('desert')) return 'deserts';
+  if (p.includes('famous lake')) return 'lakes';
+  if (p.includes('famous island')) return 'islands';
+  if (p.includes('astronaut')) return 'astronauts';
+  if (p.includes('comedian')) return 'comedians';
+  if (p.includes('jazz')) return 'jazz_musicians';
+  if (p.includes('hip-hop') || p.includes('rap artist')) return 'hiphop_artists';
+
   if (p.includes('soup') || p.includes('stew')) return 'soups';
   if (p.includes('cheese')) return 'cheeses';
   if (p.includes('pasta')) return 'pastas';
