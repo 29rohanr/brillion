@@ -752,7 +752,8 @@ function finishPuzzle() {
 // SUMMARY & ARCHIVE & STATS
 // ============================================================================
 
-function renderSummary() {
+async function renderSummary() {
+  await loadWikiBanks();
   switchView('summary');
   updateOceanDepth(state.score);
 
