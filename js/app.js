@@ -178,6 +178,8 @@ const els = {
   btnSkip: document.getElementById('btn-skip'),
 
   revealPanel: document.getElementById('reveal-panel'),
+  descentLadder: document.getElementById('descent-ladder'),
+  revealResultBox: document.getElementById('reveal-result-box'),
   revealTierBadge: document.getElementById('reveal-tier-badge'),
   revealPoints: document.getElementById('reveal-points'),
   revealUserAnswer: document.getElementById('reveal-user-answer'),
@@ -395,6 +397,8 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   const tierId = matched ? matched.tier : 'miss';
   const tier = TIERS[tierId];
 
+  const prevScore = state.score;
+  const prevDepth = state.depth;
   state.score += tier.points;
   state.depth += tier.depth;
 
@@ -410,45 +414,96 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   };
   state.results.push(record);
 
-  // Update HUD & ocean depth
-  els.hudScore.textContent = String(state.score);
-  els.hudDepth.textContent = `${state.depth.toLocaleString()}m`;
-  updateOceanDepth(state.score);
-  renderDiveDots();
-  sound.playTier(tierId);
-
-  // Render Reveal Panel (NO spoilers for other tiers until end of dive!)
+  // Render Reveal Panel & run animated Krillion-style Tier Descent!
   els.answerForm.classList.add('hidden');
   els.revealPanel.classList.remove('hidden');
+  els.revealResultBox.classList.add('hidden');
 
-  els.revealTierBadge.textContent = `${tier.emoji} ${tier.label}`;
-  els.revealTierBadge.style.color = tier.color;
-  els.revealTierBadge.style.background = tier.bg;
-  els.revealTierBadge.style.borderColor = tier.border;
-  els.revealTierBadge.classList.toggle('brillion-glow', tierId === 'brillion');
-
-  els.revealPoints.textContent = `+${tier.points} pts · +${tier.depth.toLocaleString()}m`;
   els.revealUserAnswer.textContent = matched
     ? (matched.name.toLowerCase() === trimmed.toLowerCase() ? matched.name : `${matched.name} (autocorrected from "${trimmed}")`)
     : record.userInput;
 
-  // Quip
-  if (record.quip) {
-    els.revealQuip.textContent = record.quip;
-    els.revealQuip.classList.remove('hidden');
-    els.revealQuip.classList.toggle('clever-quip', tierId === 'too_clever');
-  } else if (tierId === 'miss') {
-    els.revealQuip.textContent = timedOut
-      ? 'Time ran out! You floated back to the surface for 0 points.'
-      : 'Skipped — 0 points for this round.';
-    els.revealQuip.classList.remove('hidden');
-    els.revealQuip.classList.add('clever-quip');
-  } else {
-    els.revealQuip.classList.add('hidden');
+  const finalizeReveal = () => {
+    els.hudScore.textContent = String(state.score);
+    els.hudDepth.textContent = `${state.depth.toLocaleString()}m`;
+    updateOceanDepth(state.score);
+    renderDiveDots();
+    sound.playTier(tierId);
+
+    els.revealTierBadge.textContent = `${tier.emoji} ${tier.label}`;
+    els.revealTierBadge.style.color = tier.color;
+    els.revealTierBadge.style.background = tier.bg;
+    els.revealTierBadge.style.borderColor = tier.border;
+    els.revealTierBadge.classList.toggle('brillion-glow', tierId === 'brillion');
+
+    els.revealPoints.textContent = `+${tier.points} pts · +${tier.depth.toLocaleString()}m`;
+
+    if (record.quip) {
+      els.revealQuip.textContent = record.quip;
+      els.revealQuip.classList.remove('hidden');
+      els.revealQuip.classList.toggle('clever-quip', tierId === 'too_clever');
+    } else if (tierId === 'miss') {
+      els.revealQuip.textContent = timedOut
+        ? 'Time ran out! You floated back to the surface for 0 points.'
+        : 'Skipped — 0 points for this round.';
+      els.revealQuip.classList.remove('hidden');
+      els.revealQuip.classList.add('clever-quip');
+    } else {
+      els.revealQuip.classList.add('hidden');
+    }
+
+    els.btnNext.textContent = state.qIndex === 6 ? 'View Dive Summary →' : 'Next Question →';
+    els.revealResultBox.classList.remove('hidden');
+    setTimeout(() => els.btnNext.focus(), 60);
+  };
+
+  // Reset ladder classes
+  const ladderOrder = ['plankton', 'too_clever', 'schooler', 'rare', 'deep_cut', 'brillion'];
+  const stepEls = Array.from(els.descentLadder.querySelectorAll('.ladder-step'));
+  stepEls.forEach(el => el.classList.remove('passed', 'active-tick', 'landed'));
+
+  if (tierId === 'miss') {
+    els.descentLadder.classList.add('hidden');
+    finalizeReveal();
+    return;
   }
 
-  els.btnNext.textContent = state.qIndex === 6 ? 'View Dive Summary →' : 'Next Question →';
-  setTimeout(() => els.btnNext.focus(), 60);
+  els.descentLadder.classList.remove('hidden');
+  const targetIdx = ladderOrder.indexOf(tierId);
+  let currentStep = 0;
+
+  const tickNext = () => {
+    // Mark previous step as passed
+    if (currentStep > 0) {
+      stepEls[currentStep - 1].classList.remove('active-tick');
+      stepEls[currentStep - 1].classList.add('passed');
+    }
+
+    const stepTierId = ladderOrder[currentStep];
+    const stepPts = TIERS[stepTierId].points;
+    const stepEl = stepEls[currentStep];
+
+    // Live-animate HUD depth/score descending with each tick!
+    els.hudScore.textContent = String(prevScore + stepPts);
+    els.hudDepth.textContent = `${(prevDepth + stepPts * 10).toLocaleString()}m`;
+    updateOceanDepth(prevScore + stepPts);
+
+    if (currentStep === targetIdx) {
+      stepEl.classList.add('landed');
+      sound.playDescentTick(currentStep);
+      setTimeout(finalizeReveal, 220);
+      return;
+    }
+
+    stepEl.classList.add('active-tick');
+    sound.playDescentTick(currentStep);
+    currentStep += 1;
+    // Slight suspense slowdown as you dive deeper!
+    const delay = 210 + currentStep * 45;
+    setTimeout(tickNext, delay);
+  };
+
+  setTimeout(tickNext, 120);
 }
 
 function advanceQuestion() {

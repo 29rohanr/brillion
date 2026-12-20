@@ -724,6 +724,62 @@ html, body {
   margin-bottom: 18px;
 }
 
+/* Animated Tier Descent Ladder */
+.descent-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 14px 0 18px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(2, 10, 24, 0.62);
+  border: 1px solid rgba(148, 210, 255, 0.14);
+}
+
+.ladder-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(148, 163, 184, 0.55);
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid transparent;
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
+}
+
+.ladder-step.passed {
+  color: rgba(203, 213, 225, 0.72);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.ladder-step.active-tick {
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.24);
+  border-color: rgba(125, 211, 252, 0.65);
+  transform: scale(1.02) translateX(4px);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
+.ladder-step.landed {
+  color: #ffffff;
+  transform: scale(1.03);
+  font-weight: 800;
+}
+
+.ladder-step.landed[data-tier="plankton"]   { background: rgba(148, 163, 184, 0.25); border-color: #94a3b8; box-shadow: 0 0 18px rgba(148, 163, 184, 0.35); }
+.ladder-step.landed[data-tier="too_clever"] { background: rgba(251, 146, 60, 0.24);  border-color: #fb923c; box-shadow: 0 0 20px rgba(251, 146, 60, 0.4); }
+.ladder-step.landed[data-tier="schooler"]   { background: rgba(56, 189, 248, 0.24);  border-color: #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, 0.45); }
+.ladder-step.landed[data-tier="rare"]       { background: rgba(52, 211, 153, 0.24);  border-color: #34d399; box-shadow: 0 0 22px rgba(52, 211, 153, 0.45); }
+.ladder-step.landed[data-tier="deep_cut"]   { background: rgba(192, 132, 252, 0.25); border-color: #c084fc; box-shadow: 0 0 24px rgba(192, 132, 252, 0.5); }
+.ladder-step.landed[data-tier="brillion"]   { background: rgba(251, 191, 36, 0.26);  border-color: #fbbf24; box-shadow: 0 0 30px rgba(251, 191, 36, 0.65); }
+
+.reveal-result-box {
+  animation: fadeSlideUp 0.25s ease;
+}
+
 .breakdown-top-row {
   display: flex;
   align-items: center;

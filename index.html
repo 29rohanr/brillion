@@ -168,25 +168,37 @@
           </div>
         </form>
 
-        <!-- Reveal state (no spoilers until end of dive!) -->
+        <!-- Reveal state (animated tier descent — no spoilers until end of dive!) -->
         <div id="reveal-panel" class="reveal-panel hidden">
-          <div class="reveal-badge-row">
-            <span id="reveal-tier-badge" class="tier-badge">🌟 One in a Brillion</span>
-            <span id="reveal-points" class="reveal-points mono">+100 pts · +1,000m</span>
-          </div>
-
           <div class="reveal-answer-line">
             <span class="reveal-submitted-label">Your answer:</span>
             <strong id="reveal-user-answer" class="reveal-user-answer">—</strong>
           </div>
 
-          <p id="reveal-quip" class="reveal-quip hidden"></p>
+          <!-- Animated Krillion-style Tier Descent Ladder -->
+          <div id="descent-ladder" class="descent-ladder" aria-label="Tier Descent">
+            <div class="ladder-step" data-tier="plankton"><span>⚪ Plankton</span><span class="mono">+10</span></div>
+            <div class="ladder-step" data-tier="too_clever"><span>🟠 Too Clever</span><span class="mono">+15</span></div>
+            <div class="ladder-step" data-tier="schooler"><span>🔵 Schooler</span><span class="mono">+30</span></div>
+            <div class="ladder-step" data-tier="rare"><span>🟢 Rare</span><span class="mono">+60</span></div>
+            <div class="ladder-step" data-tier="deep_cut"><span>🟣 Deep Cut</span><span class="mono">+85</span></div>
+            <div class="ladder-step" data-tier="brillion"><span>🌟 One in a Brillion</span><span class="mono">+100</span></div>
+          </div>
 
-          <p class="reveal-spoiler-note">All tiers (Brillion, Deep Cuts, Rare, Schooler, Too Clever &amp; Plankton) unlock at the end of your dive.</p>
+          <div id="reveal-result-box" class="reveal-result-box hidden">
+            <div class="reveal-badge-row">
+              <span id="reveal-tier-badge" class="tier-badge">🌟 One in a Brillion</span>
+              <span id="reveal-points" class="reveal-points mono">+100 pts · +1,000m</span>
+            </div>
 
-          <button id="btn-next" class="btn-primary btn-lg full-width">
-            Next Question →
-          </button>
+            <p id="reveal-quip" class="reveal-quip hidden"></p>
+
+            <p class="reveal-spoiler-note">All tiers (Brillion, Deep Cuts, Rare, Schooler, Too Clever &amp; Plankton) unlock at the end of your dive.</p>
+
+            <button id="btn-next" class="btn-primary btn-lg full-width">
+              Next Question →
+            </button>
+          </div>
         </div>
       </div>
     </section>

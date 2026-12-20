@@ -157,6 +157,13 @@ class SoundEngine {
     this.tone(urgent ? 940 : 620, 0.08, 'sine', urgent ? 0.065 : 0.03);
   }
 
+  playDescentTick(stepIndex) {
+    // Crisp rising sonar/water-drop tick as the diver descends through each tier
+    const freqs = [293.66, 329.63, 392.00, 440.00, 523.25, 659.25];
+    const f = freqs[Math.min(stepIndex, freqs.length - 1)];
+    this.tone(f, 0.11, 'triangle', 0.085, 0);
+  }
+
   playTier(tierId) {
     switch (tierId) {
       case 'brillion':
