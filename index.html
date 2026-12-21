@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=55" />
+  <link rel="stylesheet" href="styles.css?v=56" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
@@ -169,7 +169,7 @@
           <div class="input-footer">
             <span class="sink-caption">▼ rarer answers sink deeper ▼</span>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
-              <button type="button" id="btn-pressure-bet" class="btn-pressure-bet" title="Once per dive: Double points & depth if you hit Rare, Deep Cut, or Brillion — or get 0 if shallower!">⚓ Pressure Bet (2×)</button>
+              <button type="button" id="btn-pressure-bet" class="btn-pressure-bet" title="Once per dive: Double points & depth ONLY if you hit Deep Cut or Brillion — Rare, Schooler, Too Clever & Plankton crush to 0!">⚓ Pressure Bet (2× · Deep Cut+)</button>
               <button type="button" id="btn-sonar-hint" class="btn-sonar-hint hidden" title="Supporter Perk: 1 free Sonar Hint per dive">📡 Sonar Hint (1)</button>
               <button type="button" id="btn-skip" class="btn-ghost-sm">Skip</button>
             </div>
@@ -500,12 +500,13 @@
           <div class="help-tier-row"><span>🟠 Too Clever (trivia trap!)</span><span class="mono orange-text">15 pts · 150m</span></div>
           <div class="help-tier-row"><span>⚪ Plankton</span><span class="mono gray-text">10 pts · 100m</span></div>
         </div>
+        <p class="help-footnote" style="margin-bottom:8px;color:#fcd34d"><strong>⚓ Pressure Bet (Once per Dive):</strong> Arm before submitting for <strong>2× points &amp; depth</strong> — ONLY works on <strong>Deep Cut</strong> or <strong>One in a Brillion</strong>! Anything shallower (<strong>Rare, Schooler, Too Clever, or Plankton</strong>) crushes your bet to <strong>0 pts</strong>.</p>
         <p class="help-footnote">Resets daily at <strong>9:00 PM PT</strong>. Play past puzzles anytime in the <strong>Archive</strong>.</p>
       </div>
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=55"></script>
+  <script type="module" src="js/app.js?v=56"></script>
   <script data-goatcounter="https://hilolaitn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

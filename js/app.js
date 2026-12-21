@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=55';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=55';
-import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=55';
-import { BluffingBlightGame } from './blight.js?v=55';
-import { sound } from './sound.js?v=55';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=56';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=56';
+import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=56';
+import { BluffingBlightGame } from './blight.js?v=56';
+import { sound } from './sound.js?v=56';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=55')
+  return fetch('./data/packs.json?v=56')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -524,7 +524,7 @@ function loadQuestion(idx) {
   if (els.btnPressureBet) {
     els.btnPressureBet.classList.remove('armed');
     els.btnPressureBet.disabled = Boolean(state.pressureBetUsed);
-    els.btnPressureBet.textContent = state.pressureBetUsed ? '⚓ Bet Used' : '⚓ Pressure Bet (2×)';
+    els.btnPressureBet.textContent = state.pressureBetUsed ? '⚓ Bet Used' : '⚓ Pressure Bet (2× · Deep Cut+)';
   }
   els.cardKicker.textContent = `PROMPT ${idx + 1} OF 7 · ${q.category.toUpperCase()}`;
   els.hudDepth.textContent = `${state.depth.toLocaleString()}m`;
@@ -551,7 +551,14 @@ function loadQuestion(idx) {
       if (state.pressureBetUsed || state.awaitingNext) return;
       state.pressureBetArmed = !state.pressureBetArmed;
       els.btnPressureBet.classList.toggle('armed', state.pressureBetArmed);
-      els.btnPressureBet.textContent = state.pressureBetArmed ? '⚓ ARMED · 2× OR 0!' : '⚓ Pressure Bet (2×)';
+      els.btnPressureBet.textContent = state.pressureBetArmed ? '⚓ ARMED · DEEP CUT+ = 2×!' : '⚓ Pressure Bet (2× · Deep Cut+)';
+      if (state.pressureBetArmed) {
+        els.retryFeedback.style.color = '#fcd34d';
+        els.retryFeedback.textContent = '⚓ Pressure Bet armed: Deep Cut or Brillion = 2× points! Rare, Schooler, Too Clever, or Plankton = 0 pts.';
+        els.retryFeedback.classList.remove('hidden');
+      } else {
+        els.retryFeedback.classList.add('hidden');
+      }
       sound.playKeyClick();
       els.answerInput.focus();
     });
@@ -695,14 +702,15 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   else state.deepCombo = 0;
   const comboBonus = state.deepCombo >= 2 ? (state.deepCombo - 1) * 10 : 0;
 
-  // Original Brillion Pressure Bet (2x Risk/Reward once per dive!)
+  // Original Brillion Pressure Bet (2x Risk/Reward once per dive — requires Deep Cut or Brillion!)
+  const isBetWin = tierId === 'deep_cut' || tierId === 'brillion';
   let earnedPoints = tier.points;
   let earnedDepth = tier.depth;
   let betOutcome = null; // 'won' | 'crushed' | null
   if (state.pressureBetArmed) {
     state.pressureBetUsed = true;
     state.pressureBetArmed = false;
-    if (isDeepHit) {
+    if (isBetWin) {
       earnedPoints = tier.points * 2;
       earnedDepth = tier.depth * 2;
       betOutcome = 'won';
@@ -787,7 +795,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
     let ptsLine = `+${earnedPoints} PTS · sink ${earnedDepth.toLocaleString()}m`;
     if (betOutcome === 'won') ptsLine = `⚓ PRESSURE BET 2×! +${earnedPoints} PTS · ${earnedDepth.toLocaleString()}m`;
-    else if (betOutcome === 'crushed') ptsLine = `💥 PRESSURE CRUSHED! 0 PTS (needed Rare+)`;
+    else if (betOutcome === 'crushed') ptsLine = `💥 PRESSURE CRUSHED! 0 PTS (needed Deep Cut or Brillion)`;
     if (comboBonus > 0) ptsLine += ` · 🔥 ${state.deepCombo}× COMBO (+${comboBonus})`;
 
     els.revealPoints.textContent = ptsLine;
@@ -1478,7 +1486,14 @@ function boot() {
       if (state.pressureBetUsed || state.awaitingNext) return;
       state.pressureBetArmed = !state.pressureBetArmed;
       els.btnPressureBet.classList.toggle('armed', state.pressureBetArmed);
-      els.btnPressureBet.textContent = state.pressureBetArmed ? '⚓ ARMED · 2× OR 0!' : '⚓ Pressure Bet (2×)';
+      els.btnPressureBet.textContent = state.pressureBetArmed ? '⚓ ARMED · DEEP CUT+ = 2×!' : '⚓ Pressure Bet (2× · Deep Cut+)';
+      if (state.pressureBetArmed) {
+        els.retryFeedback.style.color = '#fcd34d';
+        els.retryFeedback.textContent = '⚓ Pressure Bet armed: Deep Cut or Brillion = 2× points! Rare, Schooler, Too Clever, or Plankton = 0 pts.';
+        els.retryFeedback.classList.remove('hidden');
+      } else {
+        els.retryFeedback.classList.add('hidden');
+      }
       sound.playKeyClick();
       els.answerInput.focus();
     });
