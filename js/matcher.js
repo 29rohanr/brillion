@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=38';
-import { getWikiEntriesForQuestion } from './wiki.js?v=38';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=39';
+import { getWikiEntriesForQuestion } from './wiki.js?v=39';
 
 export function normalize(str) {
   if (!str) return '';
@@ -301,15 +301,6 @@ function hashSeed(str) {
 export function getBrillionTwist(question, puzzleId = 1, qIndex = 0) {
   if (inferRuleFromPrompt(question)) return null;
 
-  const promptLower = (question.prompt || '').toLowerCase();
-  if (promptLower.includes('4-digit') || promptLower.includes('leap year') || promptLower.includes('20th century')) {
-    return {
-      id: 'after_1920',
-      label: 'Must be after the year 1920',
-      test: (s) => Number(String(s).replace(/\D/g, '')) > 1920
-    };
-  }
-
   const allRaw = getAllTieredAnswersRaw(question);
   const allNames = [
     ...allRaw.brillion,
@@ -319,7 +310,28 @@ export function getBrillionTwist(question, puzzleId = 1, qIndex = 0) {
     ...allRaw.too_clever,
     ...allRaw.plankton
   ];
-  if (allNames.length < 6) return TWIST_CANDIDATES[TWIST_CANDIDATES.length - 1];
+  if (allNames.length < 6) return null;
+
+  const preservesAll5Tiers = (tw) =>
+    allRaw.brillion.some(n => tw.test(n)) &&
+    allRaw.deep_cut.some(n => tw.test(n)) &&
+    allRaw.rare.some(n => tw.test(n)) &&
+    allRaw.schooler.some(n => tw.test(n)) &&
+    allRaw.plankton.some(n => tw.test(n));
+
+  const promptLower = (question.prompt || '').toLowerCase();
+  if (promptLower.includes('4-digit') || promptLower.includes('leap year') || promptLower.includes('20th century')) {
+    const yearTwists = [
+      { id: 'after_1920', label: 'Must be after the year 1920', test: (s) => Number(String(s).replace(/\D/g, '')) > 1920 },
+      { id: 'no_zero_end', label: 'Year must NOT end in 0', test: (s) => !String(s).trim().endsWith('0') },
+      { id: 'after_1500', label: 'Must be after the year 1500', test: (s) => Number(String(s).replace(/\D/g, '')) > 1500 },
+      { id: 'before_2025', label: 'Must be before the year 2025', test: (s) => Number(String(s).replace(/\D/g, '')) < 2025 }
+    ];
+    const validYearTwists = yearTwists.filter(tw => preservesAll5Tiers(tw) && allNames.filter(n => tw.test(n)).length >= 8);
+    if (!validYearTwists.length) return null;
+    const seed = hashSeed(`${puzzleId}:${qIndex}:${question.prompt}`);
+    return validYearTwists[seed % validYearTwists.length];
+  }
 
   // Filter out twists redundant with the prompt itself & require >= 8 valid answers (and >= 35% of pool)
   const viable = TWIST_CANDIDATES.filter(tw => {
@@ -331,13 +343,7 @@ export function getBrillionTwist(question, puzzleId = 1, qIndex = 0) {
     if (tw.id === 'min_2_vowels' && promptLower.includes('vowels')) return false;
     if (tw.id === 'min_4_consonants' && promptLower.includes('consonants')) return false;
 
-    const hasAll5Tiers =
-      allRaw.brillion.some(n => tw.test(n)) &&
-      allRaw.deep_cut.some(n => tw.test(n)) &&
-      allRaw.rare.some(n => tw.test(n)) &&
-      allRaw.schooler.some(n => tw.test(n)) &&
-      allRaw.plankton.some(n => tw.test(n));
-    if (!hasAll5Tiers) return false;
+    if (!preservesAll5Tiers(tw)) return false;
 
     const passCount = allNames.filter(n => tw.test(n)).length;
     return passCount >= Math.min(8, Math.floor(allNames.length * 0.5)) && passCount >= allNames.length * 0.35;
