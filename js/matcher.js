@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=45';
-import { getWikiEntriesForQuestion } from './wiki.js?v=45';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=46';
+import { getWikiEntriesForQuestion } from './wiki.js?v=46';
 
 export function normalize(str) {
   if (!str) return '';
@@ -100,8 +100,22 @@ function stripLeadingArticle(normStr) {
   return normStr.replace(/^(?:the|a|an)\s+/, '').trim();
 }
 
+const SMALL_PREPOSITIONS = new Set([
+  'the', 'a', 'an', 'of', 'and', 'in', 'on', 'at', 'to', 'for', 'by', 'with', 'from', 'de', 'la', 'le', 'di', 'da', 'del', 'du'
+]);
+
+// Strip leading/trailing 4-digit years (e.g. "2024 Masters Tournament" -> "masters tournament")
+// and small prepositions/articles ("the", "of", "and", etc.) for smart event/title autocorrect!
+function stripYearsAndPrepositions(normStr) {
+  if (/^\d+$/.test(normStr)) return normStr;
+  const noYears = normStr.replace(/^(?:1[89]\d{2}|20\d{2})\s+/, '').replace(/\s+(?:1[89]\d{2}|20\d{2})$/, '');
+  const words = noYears.split(' ').filter(w => w && !SMALL_PREPOSITIONS.has(w));
+  return words.join(' ').trim();
+}
+
 function findInList(normInput, list, getName, getAliases, allowShortForm = true) {
   const normInputNoArt = stripLeadingArticle(normInput);
+  const normInputCore = stripYearsAndPrepositions(normInput);
 
   // Pass 1: exact normalized match (also matches ignoring leading "the "/"a "/"an ", e.g. "grinch" -> "The Grinch")
   for (const item of list) {
@@ -122,14 +136,18 @@ function findInList(normInput, list, getName, getAliases, allowShortForm = true)
     }
   }
 
-  // Pass 1.5: smart category short-form & 3+ word prefix autocorrect
-  // For 3+ word answers: if the last word is missing OR different (e.g. "mint chocolate" or "mint chocolate crunch" -> "Mint Chocolate Chip"), autocorrect!
+  // Pass 1.5: smart event year stripping, missing small prepositions ("the", "of", "and", etc.),
+  // category short-form & 3+ word prefix autocorrect!
   if (allowShortForm && normInput.length >= 3 && !/^\d+$/.test(normInput)) {
     const inWords = normInput.split(' ');
     for (const item of list) {
       const normName = normalize(getName(item));
       const stripped = stripCategoryNoise(normName);
       if (stripped && stripped === normInput) {
+        return { item, matchedText: getName(item) };
+      }
+      const coreName = stripYearsAndPrepositions(normName);
+      if (coreName && normInputCore.length >= 4 && coreName === normInputCore) {
         return { item, matchedText: getName(item) };
       }
       const candWords = normName.split(' ');
@@ -142,17 +160,25 @@ function findInList(normInput, list, getName, getAliases, allowShortForm = true)
     }
   }
 
-  // Pass 2: fuzzy Levenshtein autocorrect match (checks full name, aliases, AND stripped short forms!)
+  // Pass 2: fuzzy Levenshtein autocorrect match (checks full name, aliases, stripped short forms, AND year/preposition-stripped core!)
   let best = null;
   let bestDist = Infinity;
   const normInputSingular = normInput.length > 4 && normInput.endsWith('s') ? normInput.slice(0, -1) : normInput;
+  const testInputs = [normInput];
+  if (normInputSingular !== normInput) testInputs.push(normInputSingular);
+  if (allowShortForm && normInputCore && normInputCore.length >= 4 && !testInputs.includes(normInputCore)) {
+    testInputs.push(normInputCore);
+  }
 
   for (const item of list) {
     const baseName = getName(item);
     const candidates = [baseName, ...(getAliases(item) || [])];
     if (allowShortForm) {
-      const stripped = stripCategoryNoise(normalize(baseName));
+      const normBase = normalize(baseName);
+      const stripped = stripCategoryNoise(normBase);
       if (stripped && stripped.length >= 4) candidates.push(stripped);
+      const core = stripYearsAndPrepositions(normBase);
+      if (core && core.length >= 4) candidates.push(core);
     }
 
     for (const cand of candidates) {
@@ -160,7 +186,7 @@ function findInList(normInput, list, getName, getAliases, allowShortForm = true)
       const limit = maxAllowedDistance(normCand);
       if (limit === 0) continue;
 
-      for (const testIn of (normInputSingular !== normInput ? [normInput, normInputSingular] : [normInput])) {
+      for (const testIn of testInputs) {
         if (Math.abs(normCand.length - testIn.length) > limit) continue;
         const dist = levenshtein(testIn, normCand);
         if (dist <= limit && dist < bestDist) {
