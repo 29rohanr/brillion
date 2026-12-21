@@ -772,7 +772,14 @@ html, body {
   white-space: nowrap;
   max-width: 92%;
   transition: top 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  animation: sinkSway 1.5s ease-in-out infinite;
   z-index: 4;
+}
+
+@keyframes sinkSway {
+  0%   { transform: translate(-50%, -50%) rotate(-4deg) translateX(-4px); }
+  50%  { transform: translate(-50%, -50%) rotate(4deg) translateX(4px); }
+  100% { transform: translate(-50%, -50%) rotate(-4deg) translateX(-4px); }
 }
 
 .sink-bubble {
