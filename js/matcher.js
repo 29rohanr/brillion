@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=37';
-import { getWikiEntriesForQuestion } from './wiki.js?v=37';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=38';
+import { getWikiEntriesForQuestion } from './wiki.js?v=38';
 
 export function normalize(str) {
   if (!str) return '';
@@ -98,14 +98,28 @@ function stripCategoryNoise(normStr) {
   return words.join(' ').trim();
 }
 
+function stripLeadingArticle(normStr) {
+  return normStr.replace(/^(?:the|a|an)\s+/, '').trim();
+}
+
 function findInList(normInput, list, getName, getAliases, allowShortForm = true) {
-  // Pass 1: exact normalized match
+  const normInputNoArt = stripLeadingArticle(normInput);
+
+  // Pass 1: exact normalized match (also matches ignoring leading "the "/"a "/"an ", e.g. "grinch" -> "The Grinch")
   for (const item of list) {
-    if (normalize(getName(item)) === normInput) return { item, matchedText: getName(item) };
+    const normCanon = normalize(getName(item));
+    if (normCanon === normInput) return { item, matchedText: getName(item) };
+    if (allowShortForm && stripLeadingArticle(normCanon) === normInputNoArt && normInputNoArt.length >= 2) {
+      return { item, matchedText: getName(item) };
+    }
     const aliases = getAliases(item);
     if (aliases) {
       for (const alias of aliases) {
-        if (normalize(alias) === normInput) return { item, matchedText: alias };
+        const normAl = normalize(alias);
+        if (normAl === normInput) return { item, matchedText: alias };
+        if (allowShortForm && stripLeadingArticle(normAl) === normInputNoArt && normInputNoArt.length >= 2) {
+          return { item, matchedText: alias };
+        }
       }
     }
   }
