@@ -6,13 +6,18 @@ let banksCache = null;
 let loadPromise = null;
 
 export function loadWikiBanks() {
+  if (window.__BRILLION_WIKI_BANKS__) {
+    banksCache = window.__BRILLION_WIKI_BANKS__;
+    return Promise.resolve(banksCache);
+  }
   if (banksCache) return Promise.resolve(banksCache);
   if (loadPromise) return loadPromise;
 
-  loadPromise = fetch('./data/wiki_banks.json?v=22')
+  loadPromise = fetch('./data/wiki_banks.json?v=27')
     .then(res => (res.ok ? res.json() : {}))
     .then(data => {
       banksCache = data || {};
+      window.__BRILLION_WIKI_BANKS__ = banksCache;
       return banksCache;
     })
     .catch(() => {
@@ -24,7 +29,7 @@ export function loadWikiBanks() {
 }
 
 export function getWikiBanksSync() {
-  return banksCache || {};
+  return banksCache || window.__BRILLION_WIKI_BANKS__ || {};
 }
 
 // Map a question prompt to its corresponding Wikidata bank key
@@ -110,9 +115,10 @@ function formatLabel(str) {
 // Format in wiki_banks.json is compact flat pairs: [name, sitelinks, name, sitelinks, ...]
 export function getWikiEntriesForQuestion(question) {
   const key = inferWikiBankKey(question);
-  if (!key || !banksCache || !Array.isArray(banksCache[key])) return [];
+  const store = banksCache || window.__BRILLION_WIKI_BANKS__;
+  if (!key || !store || !Array.isArray(store[key])) return [];
 
-  const raw = banksCache[key];
+  const raw = store[key];
   const pairCount = Math.floor(raw.length / 2);
   if (!pairCount) return [];
 
