@@ -1,15 +1,51 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=30';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=30';
-import { loadWikiBanks } from './wiki.js?v=30';
-import { BluffingBlightGame } from './blight.js?v=30';
-import { sound } from './sound.js?v=30';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=31';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=31';
+import { loadWikiBanks } from './wiki.js?v=31';
+import { BluffingBlightGame } from './blight.js?v=31';
+import { sound } from './sound.js?v=31';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
 const SUPPORTER_KEY = 'brillion_supporter_unlocked';
 const VALID_SUPPORTER_CODES = ['BRILLION-DEEP', 'BRILLION-PRO', 'BRILLION-30'];
 const LAUNCH_DATE_ET = '2026-12-11';
+
+const DIVER_LEVELS = [
+  { level: 1,  minPts: 0,     title: 'Tidepool Rookie',   emoji: '🐚' },
+  { level: 2,  minPts: 250,   title: 'Coral Snorkeler',   emoji: '🤿' },
+  { level: 3,  minPts: 600,   title: 'Reef Scout',        emoji: '🐠' },
+  { level: 4,  minPts: 1100,  title: 'Kelp Navigator',    emoji: '🌿' },
+  { level: 5,  minPts: 1800,  title: 'Twilight Explorer', emoji: '🐟' },
+  { level: 6,  minPts: 2700,  title: 'Sonar Specialist',  emoji: '📡' },
+  { level: 7,  minPts: 3800,  title: 'Midnight Hunter',   emoji: '🦑' },
+  { level: 8,  minPts: 5200,  title: 'Trench Captain',    emoji: '⚓' },
+  { level: 9,  minPts: 7000,  title: 'Abyssal Legend',    emoji: '🪼' },
+  { level: 10, minPts: 9500,  title: 'Bathyscaphe Ace',   emoji: '🚢' },
+  { level: 11, minPts: 12500, title: 'Mariana Master',    emoji: '🔱' },
+  { level: 12, minPts: 16000, title: 'One in a Brillion', emoji: '🌟' }
+];
+
+function getLifetimeScore(save) {
+  const st = save?.stats || {};
+  if (typeof st.lifetimeScore === 'number') return st.lifetimeScore;
+  return Math.round((st.totalDepth || 0) / 10);
+}
+
+function getLevelInfo(totalPts) {
+  let current = DIVER_LEVELS[0];
+  let next = DIVER_LEVELS[1];
+  for (let i = 0; i < DIVER_LEVELS.length; i++) {
+    if (totalPts >= DIVER_LEVELS[i].minPts) {
+      current = DIVER_LEVELS[i];
+      next = DIVER_LEVELS[i + 1] || null;
+    }
+  }
+  const pct = next
+    ? Math.min(100, Math.round(((totalPts - current.minPts) / (next.minPts - current.minPts)) * 100))
+    : 100;
+  return { current, next, totalPts, pct };
+}
 
 let packsData = [];
 let blightGame = null;
@@ -131,6 +167,7 @@ const els = {
   surfaceLayer: document.getElementById('surface-layer'),
 
   headerEdition: document.getElementById('header-edition'),
+  headerLevelPill: document.getElementById('header-level-pill'),
   btnHome: document.getElementById('btn-home'),
   btnPacks: document.getElementById('btn-packs'),
   btnBlight: document.getElementById('btn-blight'),
@@ -203,6 +240,10 @@ const els = {
   summaryZone: document.getElementById('summary-zone'),
   summaryDepth: document.getElementById('summary-depth'),
   summaryScore: document.getElementById('summary-score'),
+  levelUpBanner: document.getElementById('level-up-banner'),
+  summaryLevelTitle: document.getElementById('summary-level-title'),
+  summaryLevelXp: document.getElementById('summary-level-xp'),
+  summaryLevelFill: document.getElementById('summary-level-fill'),
   btnShare: document.getElementById('btn-share'),
   btnSummaryArchive: document.getElementById('btn-summary-archive'),
   btnReplay: document.getElementById('btn-replay'),
@@ -215,6 +256,7 @@ const els = {
   archiveGrid: document.getElementById('archive-grid'),
   modalStats: document.getElementById('modal-stats'),
   statsKpiGrid: document.getElementById('stats-kpi-grid'),
+  statsLevelCard: document.getElementById('stats-level-card'),
   statsTierBars: document.getElementById('stats-tier-bars'),
   modalHelp: document.getElementById('modal-help')
 };
@@ -232,7 +274,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=30')
+  return fetch('./data/packs.json?v=31')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -724,6 +766,8 @@ function advanceQuestion() {
 function finishPuzzle() {
   const pid = state.activePuzzle.id;
   const firstTime = !state.save.completed[pid];
+  const prevPts = getLifetimeScore(state.save);
+  const prevLvl = getLevelInfo(prevPts).current.level;
 
   state.save.completed[pid] = {
     score: state.score,
@@ -736,6 +780,7 @@ function finishPuzzle() {
     const st = state.save.stats;
     st.gamesPlayed += 1;
     st.totalDepth += state.depth;
+    st.lifetimeScore = prevPts + state.score;
     if (state.score > st.bestScore) st.bestScore = state.score;
     for (const r of state.results) {
       st.tierCounts[r.tierId] = (st.tierCounts[r.tierId] || 0) + 1;
@@ -748,9 +793,20 @@ function finishPuzzle() {
     }
   }
 
+  const newLvl = getLevelInfo(getLifetimeScore(state.save)).current.level;
+  state.justLeveledUp = newLvl > prevLvl;
+
   persistSave(state.save);
+  updateHeaderLevelPill();
   updateLandingButtonLabel();
   renderSummary();
+}
+
+function updateHeaderLevelPill() {
+  if (!els.headerLevelPill) return;
+  const info = getLevelInfo(getLifetimeScore(state.save));
+  els.headerLevelPill.textContent = `${info.current.emoji} LVL ${info.current.level}`;
+  els.headerLevelPill.title = `Level ${info.current.level}: ${info.current.title} (${info.totalPts.toLocaleString()} pts)`;
 }
 
 // ============================================================================
@@ -773,6 +829,23 @@ async function renderSummary() {
   els.summaryDepth.textContent = `${state.depth.toLocaleString()}m`;
   els.summaryScore.textContent = `${state.score} / 700`;
   els.shareToast.classList.add('hidden');
+
+  // Render Diver Level & XP Progress Bar (+ Level Up Celebration!)
+  const lvlInfo = getLevelInfo(getLifetimeScore(state.save));
+  els.summaryLevelTitle.textContent = `${lvlInfo.current.emoji} LVL ${lvlInfo.current.level} · ${lvlInfo.current.title}`;
+  els.summaryLevelXp.textContent = lvlInfo.next
+    ? `${lvlInfo.totalPts.toLocaleString()} / ${lvlInfo.next.minPts.toLocaleString()} PTS → LVL ${lvlInfo.next.level}`
+    : `${lvlInfo.totalPts.toLocaleString()} PTS · MAX LEVEL!`;
+  els.summaryLevelFill.style.width = `${lvlInfo.pct}%`;
+
+  if (state.justLeveledUp) {
+    els.levelUpBanner.textContent = `🎉 LEVEL UP! YOU REACHED LVL ${lvlInfo.current.level} — ${lvlInfo.current.title.toUpperCase()}!`;
+    els.levelUpBanner.classList.remove('hidden');
+    sound.playTier('brillion');
+    state.justLeveledUp = false;
+  } else {
+    els.levelUpBanner.classList.add('hidden');
+  }
 
   els.summaryBreakdown.innerHTML = '';
   state.results.forEach((r, idx) => {
@@ -979,12 +1052,25 @@ function renderArchiveModal() {
 function renderStatsModal() {
   const st = state.save.stats;
   const avgDepth = st.gamesPlayed ? Math.round(st.totalDepth / st.gamesPlayed) : 0;
+  const lvlInfo = getLevelInfo(getLifetimeScore(state.save));
   els.statsKpiGrid.innerHTML = `
     <div class="kpi-box"><span class="kpi-val mono">${st.gamesPlayed}</span><span class="kpi-label">Dives Completed</span></div>
     <div class="kpi-box"><span class="kpi-val mono gold-text">${st.bestScore}</span><span class="kpi-label">Best Score / 700</span></div>
     <div class="kpi-box"><span class="kpi-val mono cyan-text">${avgDepth.toLocaleString()}m</span><span class="kpi-label">Average Depth</span></div>
     <div class="kpi-box"><span class="kpi-val mono green-text">${st.streak} 🔥</span><span class="kpi-label">Daily Streak (Best: ${st.bestStreak})</span></div>
   `;
+  if (els.statsLevelCard) {
+    const xpLine = lvlInfo.next
+      ? `${lvlInfo.totalPts.toLocaleString()} / ${lvlInfo.next.minPts.toLocaleString()} PTS → LVL ${lvlInfo.next.level} (${lvlInfo.next.title})`
+      : `${lvlInfo.totalPts.toLocaleString()} PTS · MAX LEVEL!`;
+    els.statsLevelCard.innerHTML = `
+      <div class="level-row-top">
+        <span class="level-title">${lvlInfo.current.emoji} LVL ${lvlInfo.current.level} · ${lvlInfo.current.title}</span>
+        <span class="level-xp mono">${xpLine}</span>
+      </div>
+      <div class="level-bar-track"><div class="level-bar-fill" style="width:${lvlInfo.pct}%"></div></div>
+    `;
+  }
   const counts = st.tierCounts || {};
   const maxVal = Math.max(1, ...Object.values(counts));
   const order = ['brillion', 'deep_cut', 'rare', 'schooler', 'too_clever', 'plankton', 'miss'];
@@ -1093,6 +1179,7 @@ function boot() {
   loadWikiBanks();
   loadPacks();
   initOceanCanvas();
+  updateHeaderLevelPill();
   updateLandingButtonLabel();
   els.muteIcon.textContent = sound.muted ? '🔇' : '🔊';
 

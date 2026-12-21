@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
@@ -51,6 +51,7 @@
     <div class="brand" id="btn-home" role="button" tabindex="0" aria-label="Brillion Home">
       <span class="brand-name">BRILLION</span>
       <span class="brand-tag" id="header-edition">Daily Dive</span>
+      <span class="level-pill mono" id="header-level-pill" title="Your Diver Level">LVL 1</span>
     </div>
 
     <nav class="nav-actions">
@@ -201,6 +202,18 @@
             <div class="summary-stat">
               <span class="stat-big pink-text mono" id="summary-score">0 / 700</span>
               <span class="stat-sub">Total Points</span>
+            </div>
+          </div>
+
+          <!-- Diver Level & XP Progress Bar -->
+          <div id="summary-level-box" class="summary-level-box">
+            <div id="level-up-banner" class="level-up-banner hidden">🎉 LEVEL UP!</div>
+            <div class="level-row-top">
+              <span id="summary-level-title" class="level-title">🐚 LVL 1 · Tidepool Rookie</span>
+              <span id="summary-level-xp" class="level-xp mono">0 / 250 PTS</span>
+            </div>
+            <div class="level-bar-track">
+              <div id="summary-level-fill" class="level-bar-fill" style="width:0%"></div>
             </div>
           </div>
         </div>
@@ -395,6 +408,7 @@
         <button class="modal-close" data-close="modal-stats" aria-label="Close">✕</button>
       </div>
       <div class="stats-kpi-grid" id="stats-kpi-grid"></div>
+      <div id="stats-level-card" class="summary-level-box" style="margin-bottom:18px"></div>
       <h3 class="modal-section-title">Answer Tier Distribution</h3>
       <div class="tier-bars" id="stats-tier-bars"></div>
     </div>
@@ -431,6 +445,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=30"></script>
+  <script type="module" src="js/app.js?v=31"></script>
 </body>
 </html>
