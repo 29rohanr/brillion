@@ -16,8 +16,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=35').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=35').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=36').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=36').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -37,6 +37,36 @@ export function getWikiBanksSync() {
 export function inferWikiBankKey(question) {
   if (question.wikiBank) return question.wikiBank;
   const p = (question.prompt || '').toLowerCase();
+
+  if (p.includes('pizza topping')) return 'pizza_toppings';
+  if (p.includes('berry or citrus')) return 'berries_citrus';
+  if (p.includes('tropical fruit')) return 'tropical_fruits';
+  if (p.includes('leafy green')) return 'leafy_greens';
+  if (p.includes('tea or coffee')) return 'tea_coffee';
+  if (p.includes('ancient general') || p.includes('military strategist')) return 'ancient_generals';
+  if (p.includes('tech founder') || p.includes('ceo')) return 'tech_founders';
+  if (p.includes('streaming original')) return 'streaming_shows';
+  if (p.includes('pixar character')) return 'pixar_characters';
+  if (p.includes('video game character')) return 'video_game_characters';
+  if (p.includes('harry potter')) return 'harry_potter_characters';
+  if (p.includes('star wars')) return 'star_wars_characters';
+  if (p.includes('fictional detective') || p.includes('spy')) return 'fictional_detectives';
+  if (p.includes('movie villain')) return 'movie_villains';
+  if (p.includes('fictional universe') || p.includes('fantasy world')) return 'fictional_worlds';
+  if (p.includes('grammy album')) return 'grammy_aoty';
+  if (p.includes('unit of measurement')) return 'units_measurement';
+  if (p.includes('nolan') || p.includes('spielberg')) return 'nolan_spielberg';
+  if (p.includes('us president')) return 'us_presidents';
+  if (p.includes('world language')) return 'world_languages';
+  if (p.includes('rock or pop band')) return 'rock_pop_bands';
+  if (p.includes('musician, singer')) return 'musicians_singers';
+  if (p.includes('played with a net')) return 'net_sports';
+  if (p.includes('raced on wheels')) return 'wheel_sports';
+  if (p.includes('team sport played with a ball')) return 'team_ball_sports';
+  if (p.includes('individual (1-on-1') || p.includes('solo) sport')) return 'individual_sports';
+  if (p.includes('nfl team')) return 'nfl_teams';
+  if (p.includes('nhl hockey')) return 'nhl_teams';
+  if (p.includes('place of worship') || p.includes('sacred architectural')) return 'places_of_worship';
 
   if (p.includes('ice cream')) return 'ice_cream';
   if (p.includes('indian dish')) return 'indian_dishes';
