@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=56';
-import { getWikiEntriesForQuestion } from './wiki.js?v=56';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=57';
+import { getWikiEntriesForQuestion } from './wiki.js?v=57';
 
 export function normalize(str) {
   if (!str) return '';
@@ -362,7 +362,7 @@ export function getBrillionTwist(question, puzzleId = 1, qIndex = 0) {
     ...allRaw.too_clever,
     ...allRaw.plankton
   ];
-  if (allNames.length < 6) return null;
+  if (allNames.length < 25) return null;
 
   const preservesAll5Tiers = (tw) =>
     allRaw.brillion.some(n => tw.test(n)) &&
