@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=48';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=48';
-import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=48';
-import { BluffingBlightGame } from './blight.js?v=48';
-import { sound } from './sound.js?v=48';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=49';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=49';
+import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=49';
+import { BluffingBlightGame } from './blight.js?v=49';
+import { sound } from './sound.js?v=49';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -281,7 +281,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=48')
+  return fetch('./data/packs.json?v=49')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -779,16 +779,19 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
       els.sinkingAnswerPill.style.boxShadow = `0 0 26px ${stepTier.color}99`;
       if (tierId === 'too_clever') {
         els.sinkingAnswerPill.classList.add('crackling-pill');
+        setTimeout(finalizeReveal, 1150);
+      } else {
+        setTimeout(finalizeReveal, 380);
       }
-      setTimeout(finalizeReveal, 360);
       return;
     }
 
     step += 1;
-    setTimeout(sinkStep, 230 + step * 35);
+    const isEnteringTooClever = tierId === 'too_clever' && sinkStops[step]?.id === 'too_clever';
+    setTimeout(sinkStep, isEnteringTooClever ? 560 : (230 + step * 35));
   };
 
-  setTimeout(sinkStep, 130);
+  setTimeout(sinkStep, tierId === 'too_clever' ? 280 : 130);
 }
 
 function advanceQuestion() {

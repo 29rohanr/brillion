@@ -825,22 +825,31 @@ html, body {
   image-rendering: pixelated;
 }
 
-/* Crackling bright-orange animation for Too Clever (reveal art, title & sinking pill!) */
+/* Crackling bright-orange animation for Too Clever (slower, dramatic electric crackle!) */
 .reveal-rank-art.crackling svg {
   filter: drop-shadow(0 0 18px rgba(255, 122, 0, 1));
-  animation: crackleZap 0.14s steps(2) infinite;
+  animation: crackleZap 0.48s steps(3) infinite;
 }
 
 .reveal-rank-title.crackling-text {
   color: #ff8800 !important;
   text-shadow: 0 0 14px #ff6600, 0 0 28px #ffaa00;
-  animation: crackleZap 0.16s steps(2) infinite;
+  animation: crackleZap 0.55s steps(3) infinite;
 }
 
 .sinking-answer-pill.crackling-pill {
   border-color: #ff7a00 !important;
   box-shadow: 0 0 28px #ff7a00, 0 0 46px #ffaa00 !important;
-  animation: crackleZap 0.14s steps(2) infinite;
+  transition: top 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: cracklePillZap 0.42s steps(3) infinite;
+}
+
+@keyframes cracklePillZap {
+  0%   { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 12px #ff7a00); }
+  25%  { transform: translate(calc(-50% - 2px), calc(-50% + 1px)) scale(1.04); filter: drop-shadow(0 0 20px #ffaa00); }
+  50%  { transform: translate(calc(-50% + 2px), calc(-50% - 1px)) scale(0.99); filter: drop-shadow(0 0 14px #ff5500); }
+  75%  { transform: translate(calc(-50% - 1px), calc(-50% - 2px)) scale(1.03); filter: drop-shadow(0 0 22px #ffcc00); }
+  100% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 12px #ff7a00); }
 }
 
 @keyframes crackleZap {
