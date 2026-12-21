@@ -958,6 +958,77 @@ html, body {
   50%      { box-shadow: 0 0 24px rgba(239, 68, 68, 0.85); }
 }
 
+/* Bluffing Blight Live Public Rooms Directory */
+.online-host-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.public-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.public-rooms-panel {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(8, 18, 32, 0.72);
+  border: 1px solid #223b5c;
+}
+
+.public-rooms-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.public-rooms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 185px;
+  overflow-y: auto;
+}
+
+.public-room-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #0d1d33;
+  border: 1px solid #243f62;
+}
+
+.public-room-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+}
+
+.public-room-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.public-rooms-empty {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 6px 2px;
+}
+
 @keyframes crackleZap {
   0%   { transform: translate(0, 0) scale(1); filter: drop-shadow(0 0 12px #ff7a00); }
   25%  { transform: translate(-2px, 1px) scale(1.04); filter: drop-shadow(0 0 20px #ffaa00); }

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=52" />
+  <link rel="stylesheet" href="styles.css?v=53" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
@@ -293,10 +293,27 @@
             <input type="text" id="blight-online-name" class="answer-input" placeholder="Your diver name (e.g. Rohan)" maxlength="16" />
           </div>
           <div class="online-split-row">
-            <button id="btn-online-host" class="btn-blight">🏠 Host New Room</button>
+            <div class="online-host-group">
+              <button id="btn-online-host" class="btn-blight">🏠 Host Room</button>
+              <label class="public-toggle-label" title="List your room in the Public Rooms directory so anyone can join">
+                <input type="checkbox" id="blight-public-toggle" checked />
+                <span>Public</span>
+              </label>
+            </div>
             <div class="online-join-wrap">
               <input type="text" id="blight-join-code" class="answer-input mono" placeholder="4-LETTER CODE" maxlength="4" style="text-transform:uppercase;max-width:155px" />
               <button id="btn-online-join" class="btn-primary">Join →</button>
+            </div>
+          </div>
+
+          <!-- Live Public Rooms Directory -->
+          <div id="blight-public-rooms-panel" class="public-rooms-panel">
+            <div class="public-rooms-header">
+              <span class="modal-section-title">🌐 LIVE PUBLIC ROOMS</span>
+              <button type="button" id="btn-refresh-rooms" class="btn-ghost-sm">↻ Refresh</button>
+            </div>
+            <div id="blight-public-rooms-list" class="public-rooms-list">
+              <div class="public-rooms-empty">Checking for open public rooms...</div>
             </div>
           </div>
 
@@ -488,7 +505,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=52"></script>
+  <script type="module" src="js/app.js?v=53"></script>
   <script data-goatcounter="https://hilolaitn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

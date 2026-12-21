@@ -6,25 +6,28 @@
 // Bluff UX: Never gives away valid answers — if your guess isn't in the database,
 // asks "Not in our database — do you want to BLUFF with '<word>'?"
 
-import { COUNTRIES, US_STATES, CAPITALS, ELEMENTS } from './knowledge.js?v=52';
-import { getWikiBanksSync } from './wiki.js?v=52';
-import { normalize } from './matcher.js?v=52';
-import { sound } from './sound.js?v=52';
+import { COUNTRIES, US_STATES, CAPITALS, ELEMENTS } from './knowledge.js?v=53';
+import { getWikiBanksSync } from './wiki.js?v=53';
+import { normalize } from './matcher.js?v=53';
+import { sound } from './sound.js?v=53';
+
+const PUBLIC_LOBBY_PEER_ID = 'brillion-public-lobby-v1';
 
 const BLIGHT_CATEGORIES = [
-  { id: 'countries',  label: 'Name a Sovereign Country',    fakes: ['Valdoria', 'Khorasan', 'Solvania', 'Mirelia', 'Zendar', 'Caledon'] },
-  { id: 'states',     label: 'Name a US State',             fakes: ['Jefferson', 'Cascadia', 'Franklin', 'Superior', 'Lincoln', 'Deseret'] },
-  { id: 'capitals',   label: 'Name a World Capital City',   fakes: ['Port Valen', 'Korsova', 'Marenza', 'Alveria', 'Brampton', 'Nordern'] },
-  { id: 'elements',   label: 'Name a Chemical Element',     fakes: ['Zelkovium', 'Aetherium', 'Vibranium', 'Caldorium', 'Solarium', 'Kryptonite'] },
-  { id: 'cheeses',    label: 'Name a Type of Cheese',       fakes: ['Brie de Sol', 'Toscano Azul', 'Valmont', 'Cremella', 'Bergkase Noir'] },
-  { id: 'desserts',   label: 'Name a Dessert',              fakes: ['Torta Bellini', 'Creme Solara', 'Mille-Lune', 'Pavlina', 'Zabaione Noir'] },
-  { id: 'scifi',      label: 'Name a Sci-Fi Movie',         fakes: ['Orbital Nine', 'Solar Drift', 'Neon Horizon', 'Starfall Protocol', 'Helios Gate'] },
-  { id: 'horror',     label: 'Name a Horror Movie',         fakes: ['The Hollow Bell', 'Night of Ash', 'Whisper Creek', 'Cold Lantern', 'The Seventh Door'] },
-  { id: 'painters',   label: 'Name a Famous Painter',       fakes: ['Lorenzo Marchetti', 'Henri Delacroix-Vane', 'Klara Lindqvist', 'Tomasz Vermeer'] },
-  { id: 'sports',     label: 'Name a Sport',                fakes: ['Veloball', 'Skiff Polo', 'Trenchball', 'Kite Lacrosse', 'Cairn Toss'] }
+  { id: 'countries',  label: 'Name a Sovereign Country',    fakes: ['Catalonia', 'Bavaria', 'Transylvania', 'Corsica', 'Zanzibar', 'Newfoundland'] },
+  { id: 'states',     label: 'Name a US State',             fakes: ['Jefferson', 'Franklin', 'Superior', 'Lincoln', 'Delmarva', 'Cascadia'] },
+  { id: 'capitals',   label: 'Name a World Capital City',   fakes: ['Zurich', 'Sydney', 'Toronto', 'Rio de Janeiro', 'Istanbul', 'Mumbai'] },
+  { id: 'elements',   label: 'Name a Chemical Element',     fakes: ['Bronze', 'Steel', 'Quartz', 'Brass', 'Pewter', 'Obsidian'] },
+  { id: 'cheeses',    label: 'Name a Type of Cheese',       fakes: ['Aged Alsatian', 'Tuscan Cream', 'Montclair', 'Alpine Gold', 'Cremona'] },
+  { id: 'desserts',   label: 'Name a Dessert',              fakes: ['Torta Bellini', 'Creme Valencia', 'Pavlova Noir', 'Almond Tartine', 'Lemon Mille'] },
+  { id: 'scifi',      label: 'Name a Sci-Fi Movie',         fakes: ['Orbital Nine', 'Solar Drift', 'The Last Signal', 'Red Horizon', 'Deep Transit'] },
+  { id: 'horror',     label: 'Name a Horror Movie',         fakes: ['The Hollow Bell', 'Whisper Creek', 'Cold Lantern', 'The Seventh Door', 'Black Cedar'] },
+  { id: 'painters',   label: 'Name a Famous Painter',       fakes: ['Lorenzo Marchetti', 'Henri Delacroix', 'Klara Lindqvist', 'Tomasz Vermeer'] },
+  { id: 'sports',     label: 'Name a Sport',                fakes: ['Court Ball', 'Skiff Polo', 'Kite Lacrosse', 'Cairn Toss', 'Track Polo'] }
 ];
 
-const AVATARS = ['🤿', '🦑', '🐙', '🦞', '🦈', '🐡'];
+const HUMAN_STYLE_NAMES = ['Maya', 'Leo', 'Sam', 'Priya', 'Devon', 'Chloe', 'Omar', 'Kai', 'Tessa', 'Noah', 'Zara', 'Eli'];
+const AVATARS = ['🤿', '🧢', '🕶️', '🎧', '⚓', '🌊'];
 
 function getPoolForCategory(catId) {
   const wiki = getWikiBanksSync();
@@ -86,6 +89,12 @@ export class BluffingBlightGame {
     this.guestConns = new Map(); // peerId -> { conn, playerIdx }
     this.myPlayerIdx = 0;
     this.isCritical = false;
+
+    // Live Public Rooms P2P Directory state
+    this.directoryPeer = null;
+    this.directoryRooms = new Map(); // code -> { code, hostName, playersCount, maxPlayers, updatedAt }
+    this.directoryClientConn = null;
+    this.isPublicRoom = true;
   }
 
   stop(keepNetwork = false) {
@@ -99,24 +108,178 @@ export class BluffingBlightGame {
   }
 
   disconnectOnline() {
+    this.unregisterPublicRoom();
     try { this.hostConn?.close(); } catch (_) {}
     for (const g of this.guestConns.values()) {
       try { g.conn?.close(); } catch (_) {}
     }
     this.guestConns.clear();
     try { this.peer?.destroy(); } catch (_) {}
+    try { this.directoryClientConn?.close(); } catch (_) {}
+    try { this.directoryPeer?.destroy(); } catch (_) {}
     this.peer = null;
     this.hostConn = null;
+    this.directoryPeer = null;
+    this.directoryClientConn = null;
     this.roomCode = null;
     this.netRole = 'offline';
+  }
+
+  // ==========================================================================
+  // LIVE PUBLIC ROOMS DIRECTORY (P2P VIA PEERJS — REAL PLAYER-HOSTED ROOMS!)
+  // ==========================================================================
+
+  getOpenPublicRoomsArray() {
+    const now = Date.now();
+    const out = [];
+    for (const [code, room] of this.directoryRooms.entries()) {
+      if (now - room.updatedAt > 15 * 60 * 1000) {
+        this.directoryRooms.delete(code);
+        continue;
+      }
+      out.push(room);
+    }
+    return out;
+  }
+
+  renderPublicRooms(rooms) {
+    if (!this.dom.publicRoomsList) return;
+    if (!rooms || !rooms.length) {
+      this.dom.publicRoomsList.innerHTML = `<div class="public-rooms-empty">No open public rooms right now — host one above and it will appear here live!</div>`;
+      return;
+    }
+    this.dom.publicRoomsList.innerHTML = '';
+    for (const r of rooms) {
+      const row = document.createElement('div');
+      row.className = 'public-room-row';
+      row.innerHTML = `
+        <div class="public-room-meta">
+          <strong>Room <span class="gold-text mono">${r.code}</span> · ${r.hostName}</strong>
+          <span class="public-room-sub">${r.playersCount} / ${r.maxPlayers || 6} players · Waiting in lobby</span>
+        </div>
+        <button type="button" class="btn-primary" style="padding:6px 12px;font-size:12px">Join →</button>
+      `;
+      row.querySelector('button').addEventListener('click', () => {
+        const nm = (this.dom.onlineNameInput?.value || '').trim() || 'Player';
+        this.joinOnlineRoom(r.code, nm);
+      });
+      this.dom.publicRoomsList.appendChild(row);
+    }
+  }
+
+  refreshPublicRooms() {
+    if (!this.dom.publicRoomsList) return;
+    if (typeof window.Peer === 'undefined') {
+      this.dom.publicRoomsList.innerHTML = `<div class="public-rooms-empty">Could not reach lobby network.</div>`;
+      return;
+    }
+    if (this.directoryPeer && !this.directoryPeer.destroyed) {
+      this.renderPublicRooms(this.getOpenPublicRoomsArray());
+      return;
+    }
+    this.dom.publicRoomsList.innerHTML = `<div class="public-rooms-empty">Checking for open public rooms...</div>`;
+    const probe = new window.Peer();
+    let settled = false;
+    const finishEmpty = () => {
+      if (settled) return;
+      settled = true;
+      this.renderPublicRooms([]);
+      try { probe.destroy(); } catch (_) {}
+    };
+    const timer = setTimeout(finishEmpty, 3200);
+
+    probe.on('open', () => {
+      const conn = probe.connect(PUBLIC_LOBBY_PEER_ID, { reliable: true });
+      conn.on('open', () => conn.send({ type: 'list_rooms' }));
+      conn.on('data', (msg) => {
+        if (msg?.type === 'rooms_list' && !settled) {
+          settled = true;
+          clearTimeout(timer);
+          this.renderPublicRooms(msg.rooms || []);
+          try { conn.close(); probe.destroy(); } catch (_) {}
+        }
+      });
+      conn.on('error', finishEmpty);
+    });
+    probe.on('error', finishEmpty);
+  }
+
+  registerPublicRoom() {
+    if (!this.isPublicRoom || !this.roomCode || typeof window.Peer === 'undefined') return;
+    const roomInfo = {
+      code: this.roomCode,
+      hostName: this.players[0]?.name || 'Host',
+      playersCount: this.players.length,
+      maxPlayers: 6,
+      updatedAt: Date.now()
+    };
+
+    // If we are already the directory node, update locally
+    if (this.directoryPeer && !this.directoryPeer.destroyed) {
+      this.directoryRooms.set(this.roomCode, roomInfo);
+      this.renderPublicRooms(this.getOpenPublicRoomsArray());
+      return;
+    }
+
+    // If we already have a connection to the directory node, push update
+    if (this.directoryClientConn && this.directoryClientConn.open) {
+      this.directoryClientConn.send({ type: 'register_room', room: roomInfo });
+      return;
+    }
+
+    // Try to become the public directory peer; if ID is already taken, connect to it as a host client!
+    const dir = new window.Peer(PUBLIC_LOBBY_PEER_ID);
+    dir.on('open', () => {
+      this.directoryPeer = dir;
+      this.directoryRooms.set(this.roomCode, roomInfo);
+      this.renderPublicRooms(this.getOpenPublicRoomsArray());
+    });
+    dir.on('connection', (conn) => {
+      conn.on('data', (msg) => {
+        if (!msg) return;
+        if (msg.type === 'list_rooms') {
+          conn.send({ type: 'rooms_list', rooms: this.getOpenPublicRoomsArray() });
+        } else if (msg.type === 'register_room' && msg.room?.code) {
+          this.directoryRooms.set(msg.room.code, { ...msg.room, updatedAt: Date.now() });
+          this.renderPublicRooms(this.getOpenPublicRoomsArray());
+        } else if (msg.type === 'unregister_room' && msg.code) {
+          this.directoryRooms.delete(msg.code);
+          this.renderPublicRooms(this.getOpenPublicRoomsArray());
+        }
+      });
+    });
+    dir.on('error', (err) => {
+      if (err?.type === 'unavailable-id' && this.peer) {
+        const c = this.peer.connect(PUBLIC_LOBBY_PEER_ID, { reliable: true });
+        this.directoryClientConn = c;
+        c.on('open', () => {
+          c.send({ type: 'register_room', room: roomInfo });
+          c.send({ type: 'list_rooms' });
+        });
+        c.on('data', (msg) => {
+          if (msg?.type === 'rooms_list') this.renderPublicRooms(msg.rooms || []);
+        });
+      }
+    });
+  }
+
+  unregisterPublicRoom() {
+    if (!this.roomCode) return;
+    if (this.directoryPeer && !this.directoryPeer.destroyed) {
+      this.directoryRooms.delete(this.roomCode);
+      this.renderPublicRooms(this.getOpenPublicRoomsArray());
+    } else if (this.directoryClientConn && this.directoryClientConn.open) {
+      try { this.directoryClientConn.send({ type: 'unregister_room', code: this.roomCode }); } catch (_) {}
+    }
   }
 
   // ==========================================================================
   // ONLINE MULTIPLAYER (HOST / JOIN ROOM VIA PEERJS WEBRTC)
   // ==========================================================================
 
-  hostOnlineRoom(hostName) {
+  hostOnlineRoom(hostName, isPublic = true) {
     this.stop(false);
+    this.isPublicRoom = isPublic;
     if (typeof window.Peer === 'undefined') {
       this.dom.onlineStatus.textContent = 'PeerJS failed to load — check your internet connection.';
       return;
@@ -133,9 +296,12 @@ export class BluffingBlightGame {
 
     this.peer.on('open', () => {
       this.dom.onlineRoomCode.textContent = code;
-      this.dom.onlineStatus.textContent = `Room ${code} is live! Share the code or invite link with friends.`;
+      this.dom.onlineStatus.textContent = isPublic
+        ? `Public Room ${code} is live in the lobby! Anyone can join or use code ${code}.`
+        : `Private Room ${code} is live! Share the code or invite link with friends.`;
       this.dom.onlineStartBtn.classList.remove('hidden');
       this.renderOnlineLobbyPlayers();
+      if (isPublic) this.registerPublicRoom();
     });
 
     this.peer.on('connection', (conn) => {
@@ -307,6 +473,7 @@ export class BluffingBlightGame {
       return;
     }
     this.players.forEach(p => { p.hearts = 3; });
+    this.unregisterPublicRoom();
     this.turnIdx = 0;
     this.log = [];
     this.running = true;
@@ -314,7 +481,7 @@ export class BluffingBlightGame {
     this.dom.lobby.classList.add('hidden');
     this.dom.winnerBox.classList.add('hidden');
     this.dom.playArea.classList.remove('hidden');
-    this.startNewRound('Online Blight Match started! Pass the Spore before the hidden fuse blows!');
+    this.startNewRound('Match started — pass the turn before the hidden fuse runs out!');
   }
 
   updateControlsForOnlineGuest() {
@@ -347,15 +514,16 @@ export class BluffingBlightGame {
     this.netRole = 'offline';
     if (mode === 'bots') {
       const isSup = localStorage.getItem('brillion_supporter_unlocked') === 'true';
+      const shuffled = [...HUMAN_STYLE_NAMES].sort(() => Math.random() - 0.5);
       this.players = [
-        { name: 'You',      isBot: false, hearts: isSup ? 4 : 3, avatar: isSup ? '👑' : '🤿' },
-        { name: 'Nautilus', isBot: true,  hearts: 3, avatar: '🐚' },
-        { name: 'Manta',    isBot: true,  hearts: 3, avatar: '🦈' },
-        { name: 'Viper',    isBot: true,  hearts: 3, avatar: '🐡' }
+        { name: 'You',         isBot: false, hearts: isSup ? 4 : 3, avatar: isSup ? '👑' : '🤿' },
+        { name: shuffled[0],   isBot: true,  hearts: 3, avatar: '🧢' },
+        { name: shuffled[1],   isBot: true,  hearts: 3, avatar: '🕶️' },
+        { name: shuffled[2],   isBot: true,  hearts: 3, avatar: '🎧' }
       ];
     } else {
       const names = customNames.filter(Boolean);
-      this.players = (names.length >= 2 ? names : ['Diver 1', 'Diver 2', 'Diver 3']).slice(0, 4).map((n, i) => ({
+      this.players = (names.length >= 2 ? names : ['Player 1', 'Player 2', 'Player 3']).slice(0, 4).map((n, i) => ({
         name: n, isBot: false, hearts: 3, avatar: AVATARS[i % AVATARS.length]
       }));
     }
@@ -365,7 +533,7 @@ export class BluffingBlightGame {
     this.running = true;
     this.dom.winnerBox.classList.add('hidden');
     this.dom.playArea.classList.remove('hidden');
-    this.startNewRound('A toxic Blight Spore enters the water! Pass it before the hidden fuse blows!');
+    this.startNewRound('Round 1 — type a real answer (or try a bluff) before the fuse runs out!');
   }
 
   getAliveIndices() {
@@ -436,7 +604,7 @@ export class BluffingBlightGame {
         clearInterval(this.tickTimer);
         this.tickTimer = null;
         if (this.botTimeout) { clearTimeout(this.botTimeout); this.botTimeout = null; }
-        this.detonateOn(this.turnIdx, `💥 BOOM! The Blight Spore exploded in ${this.players[this.turnIdx].name}'s hands!`);
+        this.detonateOn(this.turnIdx, `💥 Time's up! ${this.players[this.turnIdx].name} loses a heart.`);
       }
     }, 100);
   }
@@ -456,7 +624,7 @@ export class BluffingBlightGame {
 
     this.turnIdx = this.nextAliveIndex(victimIdx);
     setTimeout(() => {
-      if (this.running) this.startNewRound('Fresh Blight Spore! New category dropped.');
+      if (this.running) this.startNewRound('New round — fresh category!');
     }, 1300);
   }
 
@@ -470,7 +638,7 @@ export class BluffingBlightGame {
     sound.playTier('brillion');
     this.dom.playArea.classList.add('hidden');
     this.dom.winnerBox.classList.remove('hidden');
-    this.dom.winnerTitle.textContent = winner ? `${winner.avatar} ${winner.name} SURVIVES THE BLIGHT!` : 'MATCH OVER';
+    this.dom.winnerTitle.textContent = winner ? `🏆 ${winner.avatar} ${winner.name} wins the match!` : 'MATCH OVER';
     this.renderPlayers();
   }
 
@@ -493,9 +661,10 @@ export class BluffingBlightGame {
     if (current.isBot) {
       this.dom.inputWrap.classList.add('hidden');
       this.dom.botThinking.classList.remove('hidden');
-      this.dom.botThinking.textContent = `${current.avatar} ${current.name} is holding the Blight Spore...`;
-      const thinkMs = 1500 + Math.random() * 1900;
-      this.botTimeout = setTimeout(() => this.runBotTurn(), thinkMs);
+      this.dom.botThinking.textContent = `${current.avatar} ${current.name} is typing...`;
+      // Natural human-like pacing: faster when the fuse is hot, varied otherwise
+      const baseMs = this.isCritical ? (950 + Math.random() * 1200) : (1600 + Math.random() * 2400);
+      this.botTimeout = setTimeout(() => this.runBotTurn(), baseMs);
     } else {
       this.dom.botThinking.classList.add('hidden');
       this.dom.inputWrap.classList.remove('hidden');
@@ -512,25 +681,30 @@ export class BluffingBlightGame {
 
   runBotTurn() {
     if (!this.running) return;
+    // Human-like bluff calling: mainly suspicious of unfamiliar/obscure answers, never omniscient
     if (this.lastMove) {
-      const suspectChance = this.lastMove.isBluff ? 0.42 : (this.lastMove.isDeep ? 0.22 : 0.04);
+      const suspectChance = this.lastMove.isBluff ? 0.34 : (this.lastMove.isDeep ? 0.20 : 0.05);
       if (Math.random() < suspectChance) {
         this.callBlight();
         return;
       }
     }
 
-    const doBluff = Math.random() < 0.22;
+    // Panic bluff slightly more often when the fuse is hot or many words are used
+    const doBluff = Math.random() < (this.isCritical ? 0.24 : 0.14);
     if (doBluff) {
-      const fake = this.category.fakes[Math.floor(Math.random() * this.category.fakes.length)];
-      this.commitMove(this.usedNorms.has(normalize(fake)) ? `${fake} Prime` : fake, true, false);
+      const unusedFakes = this.category.fakes.filter(f => !this.usedNorms.has(normalize(f)));
+      const fake = unusedFakes.length
+        ? unusedFakes[Math.floor(Math.random() * unusedFakes.length)]
+        : `${this.category.fakes[0]} North`;
+      this.commitMove(fake, true, false);
     } else {
       const unused = this.pool.filter(x => !this.usedNorms.has(normalize(x.name)));
       if (!unused.length) {
-        this.commitMove('Abyssalia', true, false);
+        this.commitMove('New Calabria', true, false);
         return;
       }
-      const pick = unused[Math.floor(Math.random() * Math.min(unused.length, 65))];
+      const pick = unused[Math.floor(Math.random() * Math.min(unused.length, 55))];
       this.commitMove(pick.name, false, pick.isDeep);
     }
   }

@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=52';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=52';
-import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=52';
-import { BluffingBlightGame } from './blight.js?v=52';
-import { sound } from './sound.js?v=52';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=53';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=53';
+import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=53';
+import { BluffingBlightGame } from './blight.js?v=53';
+import { sound } from './sound.js?v=53';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=52')
+  return fetch('./data/packs.json?v=53')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -1341,6 +1341,8 @@ function boot() {
     onlineStatus: document.getElementById('blight-online-status'),
     onlinePlayersList: document.getElementById('blight-online-players'),
     onlineStartBtn: document.getElementById('btn-online-start'),
+    onlineNameInput: document.getElementById('blight-online-name'),
+    publicRoomsList: document.getElementById('blight-public-rooms-list'),
     playArea: document.getElementById('blight-play-area'),
     winnerBox: document.getElementById('blight-winner-box'),
     winnerTitle: document.getElementById('blight-winner-title'),
@@ -1367,10 +1369,15 @@ function boot() {
   document.getElementById('btn-blight-online').addEventListener('click', () => {
     lobby.classList.add('hidden');
     onlineBox.classList.remove('hidden');
+    blightGame.refreshPublicRooms();
+  });
+  document.getElementById('btn-refresh-rooms').addEventListener('click', () => {
+    blightGame.refreshPublicRooms();
   });
   document.getElementById('btn-online-host').addEventListener('click', () => {
     const nm = document.getElementById('blight-online-name').value.trim() || 'Host';
-    blightGame.hostOnlineRoom(nm);
+    const isPub = Boolean(document.getElementById('blight-public-toggle')?.checked);
+    blightGame.hostOnlineRoom(nm, isPub);
   });
   document.getElementById('btn-online-join').addEventListener('click', () => {
     const nm = document.getElementById('blight-online-name').value.trim() || 'Diver';
