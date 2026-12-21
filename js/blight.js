@@ -6,10 +6,10 @@
 // Bluff UX: Never gives away valid answers — if your guess isn't in the database,
 // asks "Not in our database — do you want to BLUFF with '<word>'?"
 
-import { COUNTRIES, US_STATES, CAPITALS, ELEMENTS } from './knowledge.js?v=40';
-import { getWikiBanksSync } from './wiki.js?v=40';
-import { normalize } from './matcher.js?v=40';
-import { sound } from './sound.js?v=40';
+import { COUNTRIES, US_STATES, CAPITALS, ELEMENTS } from './knowledge.js?v=41';
+import { getWikiBanksSync } from './wiki.js?v=41';
+import { normalize } from './matcher.js?v=41';
+import { sound } from './sound.js?v=41';
 
 const BLIGHT_CATEGORIES = [
   { id: 'countries',  label: 'Name a Sovereign Country',    fakes: ['Valdoria', 'Khorasan', 'Solvania', 'Mirelia', 'Zendar', 'Caledon'] },

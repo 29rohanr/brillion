@@ -699,22 +699,32 @@ html, body {
 }
 
 /* ==========================================================================
-   SINKING ANSWER OCEAN STAGE & EXACT KRILLION RANK REVEAL
+   OPEN-OCEAN SINKING ANSWER STAGE & FLOATING KRILLION RANK REVEAL
+   (Completely transparent — answer sinks directly through the actual ocean!)
    ========================================================================== */
 
 .reveal-panel {
-  margin-top: 4px;
-  padding-top: 8px;
+  position: relative;
+  width: 100%;
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 8px;
 }
 
 .sink-ocean-stage {
   position: relative;
-  height: 230px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #133c59 0%, #0b243b 42%, #051221 78%, #020812 100%);
-  border: 1px solid #1e3550;
-  overflow: hidden;
-  margin-bottom: 14px;
+  width: 100%;
+  height: 58vh;
+  min-height: 360px;
+  max-height: 540px;
+  background: transparent;
+  border: none;
+  overflow: visible;
 }
 
 .sink-lines-layer {
@@ -725,23 +735,25 @@ html, body {
 
 .sink-depth-line {
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 0;
+  right: 0;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  border-bottom: 1.5px dashed rgba(148, 195, 230, 0.25);
-  padding-bottom: 3px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: rgba(148, 195, 230, 0.55);
+  border-bottom: 1.5px dashed rgba(180, 220, 250, 0.28);
+  padding-bottom: 4px;
+  padding-right: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(186, 224, 252, 0.65);
+  text-shadow: 0 1px 6px rgba(2, 10, 22, 0.9);
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .sink-depth-line.crossed {
-  border-bottom-color: rgba(244, 91, 132, 0.5);
-  color: rgba(255, 255, 255, 0.85);
+  border-bottom-color: rgba(244, 91, 132, 0.65);
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .sinking-answer-pill {
@@ -750,34 +762,54 @@ html, body {
   transform: translate(-50%, -50%);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 8px;
-  background: rgba(10, 22, 38, 0.88);
-  border: 1.5px solid var(--accent-pink);
-  box-shadow: 0 0 22px rgba(244, 91, 132, 0.45);
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(6, 18, 34, 0.72);
+  backdrop-filter: blur(4px);
+  border: 2px solid var(--accent-pink);
+  box-shadow: 0 0 28px rgba(244, 91, 132, 0.55);
   white-space: nowrap;
   max-width: 92%;
-  transition: top 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: top 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
   z-index: 4;
 }
 
-.sink-krill { font-size: 15px; }
+.sink-bubble {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(186, 230, 253, 0.75);
+  background: rgba(186, 230, 253, 0.18);
+  pointer-events: none;
+  animation: sinkBubbleRise 1.1s ease-out infinite;
+}
+.sink-bubble.b1 { width: 8px; height: 8px; left: 18%; top: -10px; animation-delay: 0s; }
+.sink-bubble.b2 { width: 5px; height: 5px; left: 52%; top: -14px; animation-delay: 0.32s; }
+.sink-bubble.b3 { width: 7px; height: 7px; right: 20%; top: -8px; animation-delay: 0.64s; }
+
+@keyframes sinkBubbleRise {
+  0%   { transform: translateY(0) scale(0.8); opacity: 0.85; }
+  100% { transform: translateY(-34px) scale(1.25); opacity: 0; }
+}
+
+.sink-krill { font-size: 18px; }
 
 .sink-answer-text {
   font-family: var(--font-pixel);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: #ffffff;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Exact Krillion Centered Rank Reveal */
+/* Exact Krillion Centered Rank Reveal — Floating directly in the ocean water! */
 .reveal-result-box {
   text-align: center;
-  padding: 12px 6px 6px;
+  padding: 28px 14px 18px;
+  background: transparent;
+  text-shadow: 0 2px 16px rgba(2, 8, 18, 0.95);
   animation: fadeUp 0.28s ease;
 }
 

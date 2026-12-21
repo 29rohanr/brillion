@@ -2817,12 +2817,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "North Macedonia",
-                                              "tier":  "too_clever",
+                                              "name": "North Macedonia", "tier": "too_clever",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Classic trivia-buff reflex — half the lobby typed North Macedonia thinking it was a secret weapon!"
+                                              "quip": "Smart instinct on North Macedonia — unfortunately, half the trivia crowd had the exact same 'clever' idea!"
                                           },
                                           {
                                               "name":  "Belize",
@@ -3589,7 +3588,7 @@ export const PUZZLES = [
                                               "aliases":  [
                                                               "Os"
                                                           ],
-                                              "quip":  "Classic trivia-buff reflex — half the lobby typed Osmium thinking it was a secret weapon!"
+                                              "quip":  "Densest element flex! Unfortunately, every science nerd in the lobby reached for Osmium first!"
                                           },
                                           {
                                               "name":  "Molybdenum",
@@ -3919,12 +3918,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "Memorial Tournament",
-                                              "tier":  "too_clever",
+                                              "name": "Memorial Tournament", "tier": "too_clever",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Classic trivia-buff reflex — half the lobby typed Memorial Tournament thinking it was a secret weapon!"
+                                              "quip": "Memorial Tournament feels like a secret weapon until you realize it is the #1 reflex pick for quiz buffs!"
                                           },
                                           {
                                               "name":  "Solheim Cup",
@@ -4070,12 +4068,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "Baozi",
-                                              "tier":  "too_clever",
+                                              "name": "Baozi", "tier": "too_clever",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Classic trivia-buff reflex — half the lobby typed Baozi thinking it was a secret weapon!"
+                                              "quip": "Trying to outsmart the room with Baozi? Classic overthinker trap — too many divers went straight for it!"
                                           },
                                           {
                                               "name":  "Samosa",
@@ -4285,12 +4282,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1940",
-                                              "tier":  "too_clever",
+                                              "name": "1940", "tier": "too_clever",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Classic trivia-buff reflex — half the lobby typed 1940 thinking it was a secret weapon!"
+                                              "quip": "Ooh, 1940! Bold move, except every trivia nerd on Earth had that one locked and loaded!"
                                           },
                                           {
                                               "name":  "1948",
@@ -4484,12 +4480,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "Bjarke Ingels",
-                                              "tier":  "too_clever",
+                                              "name": "Bjarke Ingels", "tier": "too_clever",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Classic trivia-buff reflex — half the lobby typed Bjarke Ingels thinking it was a secret weapon!"
+                                              "quip": "Bjarke Ingels is the ultimate 'I am so clever' answer — which is exactly why it floated near the surface!"
                                           },
                                           {
                                               "name":  "Norman Foster",
@@ -4635,12 +4630,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "Agent Smith",
-                                              "tier":  "too_clever",
+                                              "name": "Agent Smith", "tier": "too_clever",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Classic trivia-buff reflex — half the lobby typed Agent Smith thinking it was a secret weapon!"
+                                              "quip": "Plot twist: Agent Smith is way more popular among deep-sea thinkers than you expected!"
                                           },
                                           {
                                               "name":  "Sauron",

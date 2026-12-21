@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=40';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=40';
-import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=40';
-import { BluffingBlightGame } from './blight.js?v=40';
-import { sound } from './sound.js?v=40';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=41';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=41';
+import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=41';
+import { BluffingBlightGame } from './blight.js?v=41';
+import { sound } from './sound.js?v=41';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -212,6 +212,7 @@ const els = {
   hudDepth: document.getElementById('hud-depth'),
   hudScore: document.getElementById('hud-score'),
   diveDots: document.getElementById('dive-dots'),
+  questionCard: document.getElementById('question-card'),
   cardKicker: document.getElementById('card-kicker'),
 
   timerBarFill: document.getElementById('timer-bar-fill'),
@@ -280,7 +281,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=40')
+  return fetch('./data/packs.json?v=41')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -516,6 +517,7 @@ function loadQuestion(idx) {
   }
   els.questionHint.textContent = q.hint || '';
 
+  els.questionCard.classList.remove('hidden');
   els.answerForm.classList.remove('hidden');
   els.revealPanel.classList.add('hidden');
   els.retryFeedback.classList.add('hidden');
@@ -665,6 +667,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   };
   state.results.push(record);
 
+  els.questionCard.classList.add('hidden');
   els.answerForm.classList.add('hidden');
   els.revealPanel.classList.remove('hidden');
   els.revealResultBox.classList.add('hidden');
