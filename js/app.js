@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=50';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=50';
-import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=50';
-import { BluffingBlightGame } from './blight.js?v=50';
-import { sound } from './sound.js?v=50';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=51';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=51';
+import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=51';
+import { BluffingBlightGame } from './blight.js?v=51';
+import { sound } from './sound.js?v=51';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -209,6 +209,7 @@ const els = {
   supporterCodeMsg: document.getElementById('supporter-code-msg'),
 
   hudProgress: document.getElementById('hud-progress'),
+  hudCombo: document.getElementById('hud-combo'),
   hudDepth: document.getElementById('hud-depth'),
   hudScore: document.getElementById('hud-score'),
   diveDots: document.getElementById('dive-dots'),
@@ -225,6 +226,7 @@ const els = {
   answerForm: document.getElementById('answer-form'),
   answerInput: document.getElementById('answer-input'),
   retryFeedback: document.getElementById('retry-feedback'),
+  btnPressureBet: document.getElementById('btn-pressure-bet'),
   btnSonarHint: document.getElementById('btn-sonar-hint'),
   btnSkip: document.getElementById('btn-skip'),
 
@@ -281,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=50')
+  return fetch('./data/packs.json?v=51')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -329,6 +331,9 @@ function startPackGame(pack, game, forceReplay = false) {
   state.depth = 0;
   state.awaitingNext = false;
   state.sonarHintsLeft = isSupporterUnlocked() ? 1 : 0;
+  state.pressureBetUsed = false;
+  state.pressureBetArmed = false;
+  state.deepCombo = 0;
 
   updateOceanDepth(0);
   switchView('game');
@@ -475,6 +480,9 @@ function startPuzzle(puzzleNum, forceReplay = false) {
   state.depth = 0;
   state.awaitingNext = false;
   state.sonarHintsLeft = isSupporterUnlocked() ? 1 : 0;
+  state.pressureBetUsed = false;
+  state.pressureBetArmed = false;
+  state.deepCombo = 0;
 
   updateOceanDepth(0);
   switchView('game');
@@ -504,6 +512,20 @@ function loadQuestion(idx) {
   state.activeTwist = getBrillionTwist(q, state.activePuzzle.id, idx);
 
   els.hudProgress.textContent = `PROMPT ${idx + 1} OF 7`;
+  if (els.hudCombo) {
+    if (state.deepCombo >= 2) {
+      els.hudCombo.textContent = `🔥 ${state.deepCombo}× COMBO`;
+      els.hudCombo.classList.remove('hidden');
+    } else {
+      els.hudCombo.classList.add('hidden');
+    }
+  }
+  state.pressureBetArmed = false;
+  if (els.btnPressureBet) {
+    els.btnPressureBet.classList.remove('armed');
+    els.btnPressureBet.disabled = Boolean(state.pressureBetUsed);
+    els.btnPressureBet.textContent = state.pressureBetUsed ? '⚓ Bet Used' : '⚓ Pressure Bet (2×)';
+  }
   els.cardKicker.textContent = `PROMPT ${idx + 1} OF 7 · ${q.category.toUpperCase()}`;
   els.hudDepth.textContent = `${state.depth.toLocaleString()}m`;
   els.hudScore.textContent = String(state.score);
@@ -524,6 +546,17 @@ function loadQuestion(idx) {
   els.answerInput.classList.remove('shake');
   els.answerInput.value = '';
   els.answerInput.disabled = false;
+  if (els.btnPressureBet) {
+    els.btnPressureBet.addEventListener('click', () => {
+      if (state.pressureBetUsed || state.awaitingNext) return;
+      state.pressureBetArmed = !state.pressureBetArmed;
+      els.btnPressureBet.classList.toggle('armed', state.pressureBetArmed);
+      els.btnPressureBet.textContent = state.pressureBetArmed ? '⚓ ARMED · 2× OR 0!' : '⚓ Pressure Bet (2×)';
+      sound.playKeyClick();
+      els.answerInput.focus();
+    });
+  }
+
   if (els.btnSonarHint) {
     if (isSupporterUnlocked()) {
       els.btnSonarHint.classList.remove('hidden');
@@ -655,16 +688,45 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
   const prevScore = state.score;
   const prevDepth = state.depth;
-  state.score += tier.points;
-  state.depth += tier.depth;
+  const isDeepHit = tierId === 'rare' || tierId === 'deep_cut' || tierId === 'brillion';
+
+  // Original Brillion Depth Combo Streak: 2+ Rare/Deep Cut/Brillion in a row earns +10/+20/+30... bonus!
+  if (isDeepHit) state.deepCombo = (state.deepCombo || 0) + 1;
+  else state.deepCombo = 0;
+  const comboBonus = state.deepCombo >= 2 ? (state.deepCombo - 1) * 10 : 0;
+
+  // Original Brillion Pressure Bet (2x Risk/Reward once per dive!)
+  let earnedPoints = tier.points;
+  let earnedDepth = tier.depth;
+  let betOutcome = null; // 'won' | 'crushed' | null
+  if (state.pressureBetArmed) {
+    state.pressureBetUsed = true;
+    state.pressureBetArmed = false;
+    if (isDeepHit) {
+      earnedPoints = tier.points * 2;
+      earnedDepth = tier.depth * 2;
+      betOutcome = 'won';
+    } else {
+      earnedPoints = 0;
+      earnedDepth = 0;
+      betOutcome = 'crushed';
+    }
+  }
+  earnedPoints += comboBonus;
+
+  state.score += earnedPoints;
+  state.depth += earnedDepth;
 
   const record = {
     questionIndex: state.qIndex,
     userInput: trimmed,
     matchedName: matched ? matched.name : null,
     tierId,
-    points: tier.points,
-    depth: tier.depth,
+    points: earnedPoints,
+    depth: earnedDepth,
+    betOutcome,
+    comboAtHit: state.deepCombo,
+    comboBonus,
     quip: matched?.quip || '',
     timedOut
   };
@@ -723,8 +785,21 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
       ? `"${matched.name}"`
       : `"${trimmed}"`;
 
-    els.revealPoints.textContent = `+${tier.points} PTS · sink ${tier.depth.toLocaleString()}m`;
-    els.revealPoints.style.color = tier.color;
+    let ptsLine = `+${earnedPoints} PTS · sink ${earnedDepth.toLocaleString()}m`;
+    if (betOutcome === 'won') ptsLine = `⚓ PRESSURE BET 2×! +${earnedPoints} PTS · ${earnedDepth.toLocaleString()}m`;
+    else if (betOutcome === 'crushed') ptsLine = `💥 PRESSURE CRUSHED! 0 PTS (needed Rare+)`;
+    if (comboBonus > 0) ptsLine += ` · 🔥 ${state.deepCombo}× COMBO (+${comboBonus})`;
+
+    els.revealPoints.textContent = ptsLine;
+    els.revealPoints.style.color = betOutcome === 'crushed' ? '#f87171' : (betOutcome === 'won' ? '#fbbf24' : tier.color);
+    if (els.hudCombo) {
+      if (state.deepCombo >= 2) {
+        els.hudCombo.textContent = `🔥 ${state.deepCombo}× COMBO`;
+        els.hudCombo.classList.remove('hidden');
+      } else {
+        els.hudCombo.classList.add('hidden');
+      }
+    }
 
     els.revealQuip.textContent = record.quip || tier.description;
     els.btnNext.textContent = state.qIndex === 6 ? 'VIEW CATCH ▼' : 'DESCEND ▼';
@@ -1390,6 +1465,17 @@ function boot() {
       sound.playKeyClick();
     });
   });
+
+  if (els.btnPressureBet) {
+    els.btnPressureBet.addEventListener('click', () => {
+      if (state.pressureBetUsed || state.awaitingNext) return;
+      state.pressureBetArmed = !state.pressureBetArmed;
+      els.btnPressureBet.classList.toggle('armed', state.pressureBetArmed);
+      els.btnPressureBet.textContent = state.pressureBetArmed ? '⚓ ARMED · 2× OR 0!' : '⚓ Pressure Bet (2×)';
+      sound.playKeyClick();
+      els.answerInput.focus();
+    });
+  }
 
   if (els.btnSonarHint) {
     els.btnSonarHint.addEventListener('click', () => {

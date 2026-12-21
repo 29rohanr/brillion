@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=50" />
+  <link rel="stylesheet" href="styles.css?v=51" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
@@ -120,7 +120,10 @@
 
         <div class="hud-center">
           <div class="dive-squares" id="dive-dots" aria-label="Round Progress"></div>
-          <span class="hud-prompt-sub mono" id="hud-progress">PROMPT 1 OF 7</span>
+          <div class="hud-sub-row">
+            <span class="hud-prompt-sub mono" id="hud-progress">PROMPT 1 OF 7</span>
+            <span class="hud-combo mono hidden" id="hud-combo">🔥 2× COMBO</span>
+          </div>
         </div>
 
         <div class="hud-box right">
@@ -165,7 +168,8 @@
           <p id="retry-feedback" class="retry-feedback hidden" role="status"></p>
           <div class="input-footer">
             <span class="sink-caption">▼ rarer answers sink deeper ▼</span>
-            <div style="display:flex;gap:8px;align-items:center">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+              <button type="button" id="btn-pressure-bet" class="btn-pressure-bet" title="Once per dive: Double points & depth if you hit Rare, Deep Cut, or Brillion — or get 0 if shallower!">⚓ Pressure Bet (2×)</button>
               <button type="button" id="btn-sonar-hint" class="btn-sonar-hint hidden" title="Supporter Perk: 1 free Sonar Hint per dive">📡 Sonar Hint (1)</button>
               <button type="button" id="btn-skip" class="btn-ghost-sm">Skip</button>
             </div>
@@ -484,7 +488,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=50"></script>
+  <script type="module" src="js/app.js?v=51"></script>
   <script data-goatcounter="https://hilolaitn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
