@@ -9,7 +9,14 @@ let loadPromise = null;
 const MEGA_LAZY_KEYS = new Set([
   'street_foods', 'actors', 'musicians_singers', 'rock_pop_bands',
   'architects', 'poets_playwrights', 'mathematicians', 'philosophers',
-  'rivers', 'mountains', 'lakes', 'islands', 'museums', 'tv_dramas'
+  'rivers', 'mountains', 'lakes', 'islands', 'museums', 'tv_dramas',
+  'golf_tournaments', 'bridges', 'comedians', 'jazz_musicians',
+  'hiphop_artists', 'guitarists', 'biologists', 'inventors',
+  'explorers', 'monarchs', 'chefs', 'fashion_designers',
+  'tennis_champions', 'comedy_movies', 'action_movies', 'romance_movies',
+  'fantasy_movies', 'scifi_movies', 'horror_movies', 'sitcoms',
+  'anime_movies', 'holidays', 'world_languages', 'rocks_minerals',
+  'spacecraft', 'desserts', 'beverages'
 ]);
 
 const lazyPromises = {};
@@ -24,8 +31,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=43').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=43').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=44').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=44').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -37,7 +44,7 @@ export function loadWikiBanks() {
   return loadPromise;
 }
 
-// Lazily fetch any 10,000+ per-topic mega-banks needed by the active puzzle (fast, ~150KB each!)
+// Lazily fetch any 2,000-12,000+ per-topic mega-banks needed by the active puzzle (fast, ~150KB each!)
 export function preloadPuzzleMegaBanks(puzzle) {
   if (!puzzle || !Array.isArray(puzzle.questions)) return Promise.resolve();
   return loadWikiBanks().then(() => {
@@ -49,7 +56,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       const key = rawKey.startsWith('mega:') ? rawKey.slice(5) : rawKey;
       if (!MEGA_LAZY_KEYS.has(key) || Array.isArray(megaStore[key])) continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=43`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=44`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length >= 100) {
@@ -216,17 +223,38 @@ function formatLabel(str) {
   return str;
 }
 
-// Return array of { name, tier } for a Wikidata bank (auto-upgrades to 10,000+ mega_banks when available!)
+// Return array of { name, tier } for a Wikidata bank (auto-upgrades to 2,000-12,000+ mega_banks when available!)
 export function getWikiEntriesForQuestion(question) {
+  const promptLower = (question.prompt || '').toLowerCase();
+
+  // Programmatic 2,000+ valid Leap Years & Years so date/year prompts always have 2,000+ valid answers!
+  if (promptLower.includes('leap year')) {
+    const out = [];
+    for (let y = 4; y <= 8256; y += 4) {
+      if (y % 100 === 0 && y % 400 !== 0) continue;
+      const tier = (y >= 1980 && y <= 2024) ? 'schooler' : ((y >= 1900 && y < 1980) ? 'rare' : 'deep_cut');
+      out.push({ name: String(y), tier, aliases: [], quip: '' });
+    }
+    return out;
+  }
+  if (promptLower.includes('4-digit') && promptLower.includes('year')) {
+    const out = [];
+    for (let y = 1000; y <= 3000; y++) {
+      const tier = (y >= 1990 && y <= 2026) ? 'schooler' : ((y >= 1900 && y < 1990) ? 'rare' : 'deep_cut');
+      out.push({ name: String(y), tier, aliases: [], quip: '' });
+    }
+    return out;
+  }
+
   const key = inferWikiBankKey(question);
   if (!key) return [];
 
   const megaStore = megaCache || window.__BRILLION_MEGA_BANKS__ || {};
   const wikiStore = banksCache || window.__BRILLION_WIKI_BANKS__ || {};
 
-  // Check if a 10,000+ mega-bank exists for this key (either explicit "mega:movies" or matching key like "painters")
+  // Check if a mega-bank exists for this key (either explicit "mega:movies" or matching key like "golf_tournaments")
   const megaKey = key.startsWith('mega:') ? key.slice(5) : key;
-  if (Array.isArray(megaStore[megaKey]) && megaStore[megaKey].length >= 1000) {
+  if (Array.isArray(megaStore[megaKey]) && megaStore[megaKey].length >= 400) {
     const arr = megaStore[megaKey];
     const n = arr.length;
     const out = new Array(n);
