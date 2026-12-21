@@ -16,7 +16,10 @@ const MEGA_LAZY_KEYS = new Set([
   'tennis_champions', 'comedy_movies', 'action_movies', 'romance_movies',
   'fantasy_movies', 'scifi_movies', 'horror_movies', 'sitcoms',
   'anime_movies', 'holidays', 'world_languages', 'rocks_minerals',
-  'spacecraft', 'desserts', 'beverages', 'movie_villains'
+  'spacecraft', 'desserts', 'beverages', 'movie_villains',
+  'football_clubs', 'stadiums', 'basketball_players', 'sports_competitions',
+  'world_foods', 'world_dishes', 'world_beverages',
+  'places_of_worship', 'historical_events', 'books_novels', 'famous_songs'
 ]);
 
 const lazyPromises = {};
@@ -31,8 +34,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=47').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=47').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=48').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=48').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -56,7 +59,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       const key = rawKey.startsWith('mega:') ? rawKey.slice(5) : rawKey;
       if (!MEGA_LAZY_KEYS.has(key) || Array.isArray(megaStore[key])) continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=47`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=48`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length >= 100) {
@@ -227,19 +230,19 @@ function formatLabel(str) {
 export function getWikiEntriesForQuestion(question) {
   const promptLower = (question.prompt || '').toLowerCase();
 
-  // Programmatic 2,000+ valid Leap Years & Years so date/year prompts always have 2,000+ valid answers!
-  if (promptLower.includes('leap year')) {
+  // Programmatic 5,000+ valid Leap Years & Years so date/year prompts always have 5,000+ valid answers!
+  if (question.wikiBank === 'leap_years' || promptLower.includes('leap year')) {
     const out = [];
-    for (let y = 4; y <= 8256; y += 4) {
+    for (let y = 4; y <= 20624; y += 4) {
       if (y % 100 === 0 && y % 400 !== 0) continue;
       const tier = (y >= 1980 && y <= 2024) ? 'schooler' : ((y >= 1900 && y < 1980) ? 'rare' : 'deep_cut');
       out.push({ name: String(y), tier, aliases: [], quip: '' });
     }
     return out;
   }
-  if (promptLower.includes('4-digit') && promptLower.includes('year')) {
+  if (question.wikiBank === 'historical_years' || (promptLower.includes('4-digit') && promptLower.includes('year')) || promptLower.includes('historical year')) {
     const out = [];
-    for (let y = 1000; y <= 3000; y++) {
+    for (let y = 1; y <= 5000; y++) {
       const tier = (y >= 1990 && y <= 2026) ? 'schooler' : ((y >= 1900 && y < 1990) ? 'rare' : 'deep_cut');
       out.push({ name: String(y), tier, aliases: [], quip: '' });
     }
