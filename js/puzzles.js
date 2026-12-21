@@ -245,7 +245,8 @@ export const PUZZLES = [
         prompt: 'Name a traditional pasta shape.',
         hint: 'Italian pasta shapes, from everyday staples to regional cuts.',
         answers: [
-          a('Trofie', 'brillion', [], 'Hand-twisted Ligurian pasta built for pesto — pure bottom-of-the-sea perfection!'),
+          a('Su Filindeu', 'brillion', [], 'Sardinia’s "Threads of God" — the world’s rarest pasta, hand-pulled into 256 gossamer strands by only a handful of women in Nuoro for 300 years.'),
+          a('Trofie', 'deep_cut'),
           a('Mafaldine', 'deep_cut', ['Mafalde']),
           a('Radiatori', 'deep_cut'),
           a('Bucatini', 'deep_cut'),
@@ -302,7 +303,8 @@ export const PUZZLES = [
         prompt: 'Name an individual Nobel Peace Prize laureate.',
         hint: 'Individual winners only (no organizations, no athletes or periodic-table figures).',
         answers: [
-          a('Wangari Maathai', 'brillion', ['Maathai'], 'Founder of the Green Belt Movement and first African woman to win — 1,000m!'),
+          a('Klas Pontus Arnoldson', 'brillion', ['Arnoldson'], 'Swedish journalist who won the 1908 Nobel Peace Prize for peacefully helping prevent war between Sweden and Norway in 1905.'),
+          a('Wangari Maathai', 'deep_cut', ['Maathai']),
           a('Rigoberta Menchu', 'deep_cut', ['Menchu']),
           a('Fridtjof Nansen', 'deep_cut', ['Nansen']),
           a('Bertha von Suttner', 'deep_cut', ['Suttner']),
@@ -332,7 +334,8 @@ export const PUZZLES = [
         prompt: 'Name a Disney or Pixar animated feature film.',
         hint: 'Classic 2D Disney or 3D Pixar animated movies.',
         answers: [
-          a('Treasure Planet', 'brillion', [], 'Underrated steampunk sci-fi Disney classic — hidden treasure at 1,000m!'),
+          a('The Black Cauldron', 'brillion', ['Black Cauldron'], 'Disney’s dark 1985 fantasy — the studio’s very first PG-rated animated feature and first to use computer-generated imagery.'),
+          a('Treasure Planet', 'deep_cut'),
           a('The Great Mouse Detective', 'deep_cut'),
           a('Atlantis: The Lost Empire', 'deep_cut', ['Atlantis']),
           a('The Rescuers', 'deep_cut'),
@@ -472,7 +475,8 @@ export const PUZZLES = [
         prompt: 'Name a type of cheese.',
         hint: 'Cheeses from anywhere in the world.',
         answers: [
-          a('Comte', 'brillion', ['Comte Cheese'], 'Aged French Jura mountain masterpiece — nutty, complex, One in a Brillion!'),
+          a('Pule', 'brillion', ['Pule Cheese'], 'World’s rarest cheese, made in Serbia’s Zasavica Nature Reserve from Balkan donkey milk — 25 liters of milk per kilogram.'),
+          a('Comte', 'deep_cut', ['Comte Cheese']),
           a('Halloumi', 'deep_cut'),
           a('Manchego', 'deep_cut'),
           a('Taleggio', 'deep_cut'),
@@ -530,7 +534,8 @@ export const PUZZLES = [
         prompt: 'Name a classical music composer.',
         hint: 'Baroque, Classical, Romantic, or 20th-century composers.',
         answers: [
-          a('Hildegard von Bingen', 'brillion', ['Hildegard'], '12th-century polymath and mystic composer — echoing from the abyss!'),
+          a('Joseph Bologne', 'brillion', ['Chevalier de Saint-Georges', 'Saint-Georges'], '18th-century Guadeloupe-born violin virtuoso, champion fencer, and symphonist celebrated across pre-revolutionary Paris.'),
+          a('Hildegard von Bingen', 'deep_cut', ['Hildegard']),
           a('Erik Satie', 'deep_cut', ['Satie']),
           a('Clara Schumann', 'deep_cut'),
           a('Gustav Holst', 'deep_cut', ['Holst']),
@@ -694,7 +699,8 @@ export const PUZZLES = [
         prompt: 'Name a culinary spice or dried herb.',
         hint: 'Common or rare spices and dried herbs found in kitchens worldwide.',
         answers: [
-          a('Sumac', 'brillion', [], 'Tangy ruby-red Levantine berry spice — bright, bold, One in a Brillion!'),
+          a('Grains of Paradise', 'brillion', ['Melegueta Pepper'], 'Peppery West African seed from the ginger family prized across medieval Europe as a luxury substitute for black pepper.'),
+          a('Sumac', 'deep_cut'),
           a('Fenugreek', 'deep_cut'),
           a('Asafoetida', 'deep_cut', ['Hing']),
           a('Star Anise', 'deep_cut', ['Anise']),
@@ -746,7 +752,8 @@ export const PUZZLES = [
         prompt: 'Name a famous film director.',
         hint: 'Iconic filmmakers from any era or country.',
         answers: [
-          a('Agnes Varda', 'brillion', ['Varda'], 'Godmother of the French New Wave — cinema gold at the ocean floor!'),
+          a('Alice Guy-Blache', 'brillion', ['Alice Guy', 'Guy-Blache'], 'Directed "The Cabbage Fairy" in 1896 — widely recognized as the world’s first female film director and a pioneer of narrative cinema.'),
+          a('Agnes Varda', 'deep_cut', ['Varda']),
           a('Wong Kar-wai', 'deep_cut', ['Wong Kar Wai']),
           a('Ingmar Bergman', 'deep_cut', ['Bergman']),
           a('Andrei Tarkovsky', 'deep_cut', ['Tarkovsky']),
@@ -918,7 +925,8 @@ export const PUZZLES = [
         prompt: 'Name a type of bread from anywhere in the world.',
         hint: 'Flatbreads, loaves, rolls, and traditional regional breads.',
         answers: [
-          a('Injera', 'brillion', [], 'Spongy Ethiopian teff-flour flatbread — soulful and One in a Brillion!'),
+          a('Piki', 'brillion', ['Piki Bread'], 'Paper-thin Hopi blue-corn bread hand-spread onto a seasoned stone slab heated over an open fire in the American Southwest for centuries.'),
+          a('Injera', 'deep_cut'),
           a('Lavash', 'deep_cut'),
           a('Arepa', 'deep_cut', ['Arepas']),
           a('Challah', 'deep_cut'),
@@ -1172,7 +1180,8 @@ export const PUZZLES = [
         prompt: 'Name a famous novelist or author of classic literature.',
         hint: 'Writers from any country or century.',
         answers: [
-          a('Murasaki Shikibu', 'brillion', ['Lady Murasaki'], 'Author of The Tale of Genji, the world’s first novel — 1,000m!'),
+          a('Aphra Behn', 'brillion', ['Behn'], '17th-century English playwright, novelist, and former royal spy — one of the very first women to earn a living purely by writing.'),
+          a('Murasaki Shikibu', 'deep_cut', ['Lady Murasaki']),
           a('Jorge Luis Borges', 'deep_cut', ['Borges']),
           a('Toni Morrison', 'deep_cut', ['Morrison']),
           a('Gabriel Garcia Marquez', 'deep_cut', ['Marquez']),
@@ -1349,7 +1358,8 @@ export const PUZZLES = [
         prompt: 'Name a classic cocktail or mocktail.',
         hint: 'Well-known mixed drinks (alcoholic or non-alcoholic).',
         answers: [
-          a('Vesper', 'brillion', ['Vesper Martini'], 'Gin, vodka, and Lillet Blanc — shaken, not stirred, at 1,000 meters!'),
+          a('Corpse Reviver No. 2', 'brillion', ['Corpse Reviver'], 'Featured in the 1930 Savoy Cocktail Book — gin, Cointreau, Lillet Blanc, lemon, and an absinthe rinse created as a morning-after cure.'),
+          a('Vesper', 'deep_cut', ['Vesper Martini']),
           a('Aviation', 'deep_cut'),
           a('Sazerac', 'deep_cut'),
           a('Last Word', 'deep_cut', ['The Last Word']),
@@ -1605,7 +1615,8 @@ export const PUZZLES = [
         prompt: 'Name a root vegetable.',
         hint: 'Edible roots, tubers, bulbs, and rhizomes grown underground.',
         answers: [
-          a('Salsify', 'brillion', [], 'Also called the oyster plant — delicate, obscure, One in a Brillion!'),
+          a('Oca', 'brillion', [], 'Sweet, tangy Andean tuber cultivated by the Inca for millennia — second only to the potato in highland South America.'),
+          a('Salsify', 'deep_cut'),
           a('Celeriac', 'deep_cut', ['Celery Root']),
           a('Kohlrabi', 'deep_cut'),
           a('Jicama', 'deep_cut'),
@@ -1849,7 +1860,8 @@ export const PUZZLES = [
         prompt: 'Name a traditional non-alcoholic beverage from around the world.',
         hint: 'Teas, coffees, juices, fermented drinks, and regional refreshers.',
         answers: [
-          a('Yerba Mate', 'brillion', ['Mate'], 'South American gourd-sipped infusion — energizing at 1,000m!'),
+          a('Tepache', 'brillion', [], 'Pre-Columbian Mexican fermented pineapple-rind drink spiced with piloncillo and cinnamon, enjoyed since Aztec times.'),
+          a('Yerba Mate', 'deep_cut', ['Mate']),
           a('Kombucha', 'deep_cut'),
           a('Kvass', 'deep_cut'),
           a('Agua Fresca', 'deep_cut', ['Jamaica', 'Tamarindo']),
@@ -2056,7 +2068,8 @@ export const PUZZLES = [
         prompt: 'Name a famous dessert from anywhere in the world.',
         hint: 'Cakes, pastries, puddings, and sweet specialties.',
         answers: [
-          a('Knafeh', 'brillion', ['Kunafa', 'Kanafeh'], 'Crisp spun-pastry Levantine cheese dessert soaked in syrup — 1,000m!'),
+          a('Tavuk Gogsu', 'brillion', ['Tavuk Gogsü'], 'Ottoman imperial milk pudding served to sultans at Topkapi Palace — famously thickened with finely shredded, sweet-washed chicken breast.'),
+          a('Knafeh', 'deep_cut', ['Kunafa', 'Kanafeh']),
           a('Pavlova', 'deep_cut'),
           a('Alfajores', 'deep_cut', ['Alfajor']),
           a('Gulab Jamun', 'deep_cut'),
@@ -2296,7 +2309,8 @@ export const PUZZLES = [
         prompt: 'Name a famous soup or stew from anywhere in the world.',
         hint: 'Broths, chowders, bisques, curries, and traditional stews.',
         answers: [
-          a('Laksa', 'brillion', [], 'Spicy coconut-noodle soup from Southeast Asia — rich, aromatic, 1,000m!'),
+          a('Cullen Skink', 'brillion', [], 'Thick, smoky Scottish soup of smoked haddock, potatoes, and onions born in the tiny Moray Firth fishing village of Cullen.'),
+          a('Laksa', 'deep_cut'),
           a('Sinigang', 'deep_cut'),
           a('Pozole', 'deep_cut'),
           a('Mulligatawny', 'deep_cut'),
@@ -2356,7 +2370,8 @@ export const PUZZLES = [
         prompt: 'Name a famous painter or visual artist (outside the Renaissance).',
         hint: 'Impressionists, Surrealists, Modernists, Ukiyo-e masters, and more.',
         answers: [
-          a('Katsushika Hokusai', 'brillion', ['Hokusai'], 'Creator of The Great Wave off Kanagawa — literally riding the ocean to 1,000m!'),
+          a('Sofonisba Anguissola', 'brillion', ['Anguissola'], '16th-century Cremonese portraitist who became court painter to King Philip II of Spain and earned praise from Michelangelo himself.'),
+          a('Katsushika Hokusai', 'deep_cut', ['Hokusai']),
           a('Hilma af Klint', 'deep_cut', ['Af Klint']),
           a('Egon Schiele', 'deep_cut', ['Schiele']),
           a('Rene Magritte', 'deep_cut', ['Magritte']),

@@ -734,10 +734,22 @@ html, body {
   image-rendering: pixelated;
 }
 
-/* Crackling bright-orange animation for Too Clever */
+/* Crackling bright-orange animation for Too Clever (reveal art, title & sinking pill!) */
 .reveal-rank-art.crackling svg {
-  filter: drop-shadow(0 0 14px rgba(255, 122, 0, 0.95));
-  animation: crackleZap 0.18s steps(2) infinite;
+  filter: drop-shadow(0 0 18px rgba(255, 122, 0, 1));
+  animation: crackleZap 0.14s steps(2) infinite;
+}
+
+.reveal-rank-title.crackling-text {
+  color: #ff8800 !important;
+  text-shadow: 0 0 14px #ff6600, 0 0 28px #ffaa00;
+  animation: crackleZap 0.16s steps(2) infinite;
+}
+
+.sinking-answer-pill.crackling-pill {
+  border-color: #ff7a00 !important;
+  box-shadow: 0 0 28px #ff7a00, 0 0 46px #ffaa00 !important;
+  animation: crackleZap 0.14s steps(2) infinite;
 }
 
 @keyframes crackleZap {

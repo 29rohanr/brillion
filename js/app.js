@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=28';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=28';
-import { loadWikiBanks } from './wiki.js?v=28';
-import { BluffingBlightGame } from './blight.js?v=28';
-import { sound } from './sound.js?v=28';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=29';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=29';
+import { loadWikiBanks } from './wiki.js?v=29';
+import { BluffingBlightGame } from './blight.js?v=29';
+import { sound } from './sound.js?v=29';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -232,7 +232,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=28')
+  return fetch('./data/packs.json?v=29')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -631,6 +631,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
     els.revealTierBadge.textContent = tier.label;
     els.revealTierBadge.style.color = tier.color;
+    els.revealTierBadge.classList.toggle('crackling-text', tierId === 'too_clever');
 
     els.revealFinalAnswer.textContent = matched
       ? `"${matched.name}"`
@@ -672,6 +673,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   els.sinkingAnswerPill.style.top = '6%';
   els.sinkingAnswerPill.style.borderColor = '#f45b84';
   els.sinkingAnswerPill.style.boxShadow = '0 0 20px rgba(244, 91, 132, 0.45)';
+  els.sinkingAnswerPill.classList.remove('crackling-pill');
 
   const targetIdx = sinkStops.findIndex(s => s.id === tierId);
   let step = 0;
@@ -694,6 +696,9 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
     if (step === targetIdx) {
       els.sinkingAnswerPill.style.borderColor = stepTier.color;
       els.sinkingAnswerPill.style.boxShadow = `0 0 26px ${stepTier.color}99`;
+      if (tierId === 'too_clever') {
+        els.sinkingAnswerPill.classList.add('crackling-pill');
+      }
       setTimeout(finalizeReveal, 360);
       return;
     }
