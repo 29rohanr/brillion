@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=53';
-import { getWikiEntriesForQuestion } from './wiki.js?v=53';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=54';
+import { getWikiEntriesForQuestion } from './wiki.js?v=54';
 
 export function normalize(str) {
   if (!str) return '';
@@ -208,8 +208,9 @@ export function matchAnswer(userInput, question) {
   // Don't strip words on strict spelling/letter-count rules (e.g. "exactly 6 letters")
   const allowShortForm = !(domain && rule);
 
-  // 1. Check curated question answers first
-  const curated = findInList(normInput, question.answers, x => x.name, x => x.aliases, allowShortForm);
+  // 1. Check curated question answers first (filtering by rule if question has one)
+  const curatedPool = rule ? question.answers.filter(a => satisfiesRule(a.name, rule) || (a.aliases || []).some(al => satisfiesRule(al, rule))) : question.answers;
+  const curated = findInList(normInput, curatedPool, x => x.name, x => x.aliases, allowShortForm);
   if (curated) return curated.item;
 
   // 2. Exhaustive authoritative fallback for Geography & Chemical Elements
@@ -234,7 +235,8 @@ export function matchAnswer(userInput, question) {
   }
 
   // 3. Massive Wikidata Bank fallback (thousands of verified Wikipedia/Wikidata answers!)
-  const wikiEntries = getWikiEntriesForQuestion(question);
+  const rawWikiEntries = getWikiEntriesForQuestion(question);
+  const wikiEntries = rule ? rawWikiEntries.filter(ent => satisfiesRule(ent.name, rule)) : rawWikiEntries;
   if (wikiEntries.length) {
     const wikiHit = findInList(normInput, wikiEntries, x => x.name, x => x.aliases, allowShortForm);
     if (wikiHit) return wikiHit.item;
@@ -395,15 +397,17 @@ function getAllTieredAnswersRaw(question) {
   };
   const seen = new Set();
 
+  const domain = inferDomain(question);
+  const rule = inferRuleFromPrompt(question);
+
   for (const ans of question.answers) {
+    if (rule && !satisfiesRule(ans.name, rule)) continue;
     if (grouped[ans.tier]) {
       grouped[ans.tier].push(ans.name);
       seen.add(normalize(ans.name));
     }
   }
 
-  const domain = inferDomain(question);
-  const rule = inferRuleFromPrompt(question);
   if (domain && rule && DOMAINS[domain]) {
     for (const entity of DOMAINS[domain]) {
       const norm = normalize(entity.name);
@@ -419,6 +423,7 @@ function getAllTieredAnswersRaw(question) {
 
   const wikiEntries = getWikiEntriesForQuestion(question);
   for (const ent of wikiEntries) {
+    if (rule && !satisfiesRule(ent.name, rule)) continue;
     const norm = normalize(ent.name);
     if (seen.has(norm)) continue;
     if (grouped[ent.tier]) {

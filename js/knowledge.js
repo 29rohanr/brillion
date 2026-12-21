@@ -213,6 +213,28 @@ export function satisfiesRule(text, rule) {
     }
     case 'double_letter':
       return /([a-z])\1/.test(lettersOnly);
+    case 'contains_two': {
+      const [a, b] = String(rule.value).toLowerCase().split(',');
+      return lettersOnly.includes(a) && lettersOnly.includes(b);
+    }
+    case 'no_letter':
+      return !lettersOnly.includes(String(rule.value).toLowerCase());
+    case 'word_count':
+      return cleanLower.split(/\s+/).filter(Boolean).length === rule.value;
+    case 'starts_vowel':
+      return /^[aeiou]/.test(lettersOnly);
+    case 'starts_consonant':
+      return /^[bcdfghjklmnpqrstvwxyz]/.test(lettersOnly);
+    case 'year_ends_with':
+      return String(cleanLower).replace(/\D/g, '').endsWith(String(rule.value));
+    case 'year_min':
+      return Number(String(cleanLower).replace(/\D/g, '')) >= Number(rule.value);
+    case 'year_max':
+      return Number(String(cleanLower).replace(/\D/g, '')) <= Number(rule.value);
+    case 'starts_and_contains': {
+      const [st, ct] = String(rule.value).toLowerCase().split(',');
+      return cleanLower.startsWith(st) && lettersOnly.includes(ct);
+    }
     default:
       return false;
   }
