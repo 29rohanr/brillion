@@ -13,7 +13,7 @@ export function loadWikiBanks() {
   if (banksCache) return Promise.resolve(banksCache);
   if (loadPromise) return loadPromise;
 
-  loadPromise = fetch('./data/wiki_banks.json?v=32')
+  loadPromise = fetch('./data/wiki_banks.json?v=33')
     .then(res => (res.ok ? res.json() : {}))
     .then(data => {
       banksCache = data || {};
@@ -56,6 +56,44 @@ export function inferWikiBankKey(question) {
   if (p.includes('comedian')) return 'comedians';
   if (p.includes('jazz')) return 'jazz_musicians';
   if (p.includes('hip-hop') || p.includes('rap artist')) return 'hiphop_artists';
+
+  if (p.includes('comedy movie')) return 'comedy_movies';
+  if (p.includes('action movie')) return 'action_movies';
+  if (p.includes('romantic comedy') || p.includes('romance movie')) return 'romance_movies';
+  if (p.includes('fantasy movie')) return 'fantasy_movies';
+  if (p.includes('tv drama')) return 'tv_dramas';
+  if (p.includes('studio ghibli') || p.includes('anime movie')) return 'anime_movies';
+  if (p.includes('dreamworks')) return 'dreamworks_movies';
+  if (p.includes('1990s')) return 'movies_90s';
+  if (p.includes('2000s')) return 'movies_2000s';
+  if (p.includes('architect')) return 'architects';
+  if (p.includes('poet') || p.includes('playwright')) return 'poets_playwrights';
+  if (p.includes('mathematician')) return 'mathematicians';
+  if (p.includes('fashion designer')) return 'fashion_designers';
+  if (p.includes('guitarist')) return 'guitarists';
+  if (p.includes('chef')) return 'chefs';
+  if (p.includes('biologist') || p.includes('medical pioneer')) return 'biologists';
+  if (p.includes('civil rights') || p.includes('human rights')) return 'civil_rights';
+  if (p.includes('sauce') || p.includes('condiment')) return 'sauces';
+  if (p.includes('seafood')) return 'seafood';
+  if (p.includes('breakfast')) return 'breakfast_foods';
+  if (p.includes('street food')) return 'street_foods';
+  if (p.includes('nut or edible seed')) return 'nuts_seeds';
+  if (p.includes('candy bar')) return 'candy_bars';
+  if (p.includes('rock or mineral')) return 'rocks_minerals';
+  if (p.includes('space mission') || p.includes('spacecraft')) return 'spacecraft';
+  if (p.includes('branch of science')) return 'sciences';
+  if (p.includes('chemical compound')) return 'compounds';
+  if (p.includes('moon in our solar')) return 'moons';
+  if (p.includes('marsupial')) return 'marsupials';
+  if (p.includes('flightless bird')) return 'flightless_birds';
+  if (p.includes('human bone')) return 'human_bones';
+  if (p.includes('internal organ')) return 'organs';
+  if (p.includes('string instrument')) return 'string_instruments';
+  if (p.includes('famous bridge')) return 'bridges';
+  if (p.includes('deity')) return 'deities';
+  if (p.includes('premier league')) return 'premier_league';
+  if (p.includes('golf tournament')) return 'golf_tournaments';
 
   if (p.includes('soup') || p.includes('stew')) return 'soups';
   if (p.includes('cheese')) return 'cheeses';
