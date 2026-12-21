@@ -331,8 +331,8 @@ export const PUZZLES = [
       },
       {
         category: 'Pop Culture & Movies',
-        prompt: 'Name a Disney or Pixar animated feature film.',
-        hint: 'Classic 2D Disney or 3D Pixar animated movies.',
+        prompt: 'Name a feature film (animated or live-action) from any decade.',
+        hint: 'Over 10,000 verified feature films qualify!',
         answers: [
           a('The Black Cauldron', 'brillion', ['Black Cauldron'], 'Disney’s dark 1985 fantasy — the studio’s very first PG-rated animated feature and first to use computer-generated imagery.'),
           a('Treasure Planet', 'deep_cut'),
@@ -1735,8 +1735,8 @@ export const PUZZLES = [
       },
       {
         category: 'Pop Culture & Movies',
-        prompt: 'Name a famous Broadway musical.',
-        hint: 'Stage musicals (many also adapted into hit movies).',
+        prompt: 'Name a famous feature film or Broadway movie musical.',
+        hint: 'Over 10,000 verified films & musicals qualify!',
         answers: [
           a('Hadestown', 'brillion', [], 'Tony-winning folk-opera descent into the underworld — literally 1,000m down!'),
           a('Sweeney Todd', 'deep_cut'),
@@ -1980,8 +1980,8 @@ export const PUZZLES = [
       },
       {
         category: 'Pop Culture & Movies',
-        prompt: 'Name a famous animated TV series.',
-        hint: 'Cartoons, adult animation, or iconic anime series.',
+        prompt: 'Name a famous video game or animated TV series.',
+        hint: 'Over 10,000 verified video games & animated series qualify!',
         answers: [
           a('Over the Garden Wall', 'brillion', [], 'Ten-episode 2014 autumn folklore miniseries created by Patrick McHale that won the Primetime Emmy for Outstanding Animated Program.'),
           a('Cowboy Bebop', 'deep_cut'),
@@ -2232,8 +2232,8 @@ export const PUZZLES = [
       },
       {
         category: 'Pop Culture & Movies',
-        prompt: 'Name a famous horror or thriller movie.',
-        hint: 'Classic or modern horror, slasher, and psychological thrillers.',
+        prompt: 'Name a famous movie (horror, thriller, or any genre).',
+        hint: 'Over 10,000 verified movies qualify!',
         answers: [
           a('Suspiria', 'brillion', [], 'Dario Argento’s neon-lit Italian horror fever dream — 1,000m!'),
           a('The Lighthouse', 'deep_cut'),

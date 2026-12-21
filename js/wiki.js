@@ -3,27 +3,28 @@
 // and assigns rarity tiers dynamically from each entity's Wikipedia sitelink percentile.
 
 let banksCache = null;
+let megaCache = null;
 let loadPromise = null;
 
 export function loadWikiBanks() {
-  if (window.__BRILLION_WIKI_BANKS__) {
+  if (window.__BRILLION_WIKI_BANKS__ && window.__BRILLION_MEGA_BANKS__) {
     banksCache = window.__BRILLION_WIKI_BANKS__;
+    megaCache = window.__BRILLION_MEGA_BANKS__;
     return Promise.resolve(banksCache);
   }
-  if (banksCache) return Promise.resolve(banksCache);
+  if (banksCache && megaCache) return Promise.resolve(banksCache);
   if (loadPromise) return loadPromise;
 
-  loadPromise = fetch('./data/wiki_banks.json?v=33')
-    .then(res => (res.ok ? res.json() : {}))
-    .then(data => {
-      banksCache = data || {};
-      window.__BRILLION_WIKI_BANKS__ = banksCache;
-      return banksCache;
-    })
-    .catch(() => {
-      banksCache = {};
-      return banksCache;
-    });
+  loadPromise = Promise.all([
+    fetch('./data/wiki_banks.json?v=34').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=34').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+  ]).then(([wikiData, megaData]) => {
+    banksCache = wikiData || {};
+    megaCache = megaData || {};
+    window.__BRILLION_WIKI_BANKS__ = banksCache;
+    window.__BRILLION_MEGA_BANKS__ = megaCache;
+    return banksCache;
+  });
 
   return loadPromise;
 }
@@ -121,6 +122,8 @@ export function inferWikiBankKey(question) {
   if (p.includes('water sport')) return 'water_sports';
   if (p.includes('combat sport') || p.includes('martial art')) return 'martial_arts';
 
+  if (p.includes('feature film') || p.includes('movie (horror') || p.includes('any genre')) return 'mega:movies';
+  if (p.includes('video game')) return 'mega:video_games';
   if (p.includes('disney') || p.includes('pixar')) return 'disney_pixar';
   if (p.includes('best picture')) return 'best_picture';
   if (p.includes('movie franchise') || p.includes('film series')) return 'film_franchises';
@@ -128,7 +131,6 @@ export function inferWikiBankKey(question) {
   if (p.includes('horror') || p.includes('thriller movie')) return 'horror_movies';
   if (p.includes('sitcom')) return 'sitcoms';
   if (p.includes('animated tv')) return 'animated_tv';
-  if (p.includes('video game')) return 'video_game_series';
   if (p.includes('musical')) return 'musicals';
   if (p.includes('superhero')) return 'superheroes';
 
@@ -149,14 +151,35 @@ function formatLabel(str) {
   return str;
 }
 
-// Return array of { name, tier } for a Wikidata bank, ranked by sitelink percentile
-// Format in wiki_banks.json is compact flat pairs: [name, sitelinks, name, sitelinks, ...]
+// Return array of { name, tier } for a Wikidata bank (auto-upgrades to 10,000+ mega_banks when available!)
 export function getWikiEntriesForQuestion(question) {
   const key = inferWikiBankKey(question);
-  const store = banksCache || window.__BRILLION_WIKI_BANKS__;
-  if (!key || !store || !Array.isArray(store[key])) return [];
+  if (!key) return [];
 
-  const raw = store[key];
+  const megaStore = megaCache || window.__BRILLION_MEGA_BANKS__ || {};
+  const wikiStore = banksCache || window.__BRILLION_WIKI_BANKS__ || {};
+
+  // Check if a 10,000+ mega-bank exists for this key (either explicit "mega:movies" or matching key like "painters")
+  const megaKey = key.startsWith('mega:') ? key.slice(5) : key;
+  if (Array.isArray(megaStore[megaKey]) && megaStore[megaKey].length >= 1000) {
+    const arr = megaStore[megaKey];
+    const n = arr.length;
+    const out = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const name = formatLabel(String(arr[i] || ''));
+      const pct = i / n;
+      let tier = 'deep_cut';
+      if (pct < 0.03) tier = 'plankton';
+      else if (pct < 0.15) tier = 'schooler';
+      else if (pct < 0.45) tier = 'rare';
+      else tier = 'deep_cut';
+      out[i] = { name, tier, aliases: [], quip: '' };
+    }
+    return out;
+  }
+
+  if (!Array.isArray(wikiStore[key])) return [];
+  const raw = wikiStore[key];
   const pairCount = Math.floor(raw.length / 2);
   if (!pairCount) return [];
 
