@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://29rohanr.github.io/brillion/sitemap.xml
