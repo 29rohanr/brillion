@@ -524,7 +524,7 @@ export const PUZZLES = [
           a('Cao Dai', 'deep_cut', ['Caodaism']),
           a('Druze', 'deep_cut'),
           a('Yazidism', 'deep_cut', ['Yazidi']),
-          a('Pastafarianism', 'too_clever', ['Flying Spaghetti Monster'], 'Cute joke, pirate — a thousand other players typed the exact same noodle!'),
+          a('Pastafarianism', 'rare', ['Flying Spaghetti Monster']),
           a('Bahai', 'rare', ["Baha'i", 'Bahai Faith']),
           a('Jainism', 'rare', ['Jain']),
           a('Shinto', 'rare', ['Shintoism']),
@@ -1496,7 +1496,7 @@ export const PUZZLES = [
           a('Persona', 'deep_cut'),
           a('Bioshock', 'deep_cut'),
           a('Metroid', 'deep_cut'),
-          a('Portal', 'too_clever', ['Portal 2'], 'The cake is a lie — half the gamers typed Portal thinking they outsmarted the lobby!'),
+          a('Portal', 'rare', ['Portal 2']),
           a('Mass Effect', 'rare'),
           a('Metal Gear Solid', 'rare', ['Metal Gear']),
           a('Dark Souls', 'rare', ['Elden Ring']),
@@ -1693,7 +1693,7 @@ export const PUZZLES = [
           a('St. Nicholas Day', 'deep_cut', ['Saint Nicholas Day']),
           a('Single’s Day', 'deep_cut', ['Singles Day', "Singles' Day"]),
           a('Remembrance Day', 'deep_cut'),
-          a('Boxing Day', 'too_clever', [], 'Everyone outside the UK loves dropping December 26 to sound worldly — packed lobby!'),
+          a('Boxing Day', 'rare', []),
           a('Day of the Dead', 'rare', ['Dia de los Muertos', 'Dia de Muertos']),
           a('All Saints Day', 'rare', ["All Saints' Day"]),
           a('Winter Solstice', 'rare'),
@@ -1836,7 +1836,7 @@ export const PUZZLES = [
           a('Indium', 'deep_cut', ['In']),
           a('Cerium', 'deep_cut', ['Ce']),
           a('Curium', 'deep_cut', ['Cm']),
-          a('Xenon', 'too_clever', ['Xe'], 'Starts with X, 5 letters — every trivia player grabs Xenon immediately!'),
+          a('Xenon', 'rare', ['Xe']),
           a('Cesium', 'rare', ['Cs']),
           a('Barium', 'rare', ['Ba']),
           a('Radium', 'rare', ['Ra']),
@@ -2185,7 +2185,7 @@ export const PUZZLES = [
           a('Mole Day', 'deep_cut'),
           a('Bastille Day', 'deep_cut'),
           a('Anzac Day', 'deep_cut'),
-          a('Pi Day', 'too_clever', ['3.14'], 'March 14 is every nerd’s instant "clever" reflex — packed math club!'),
+          a('Pi Day', 'rare', ['3.14']),
           a('May the Fourth', 'rare', ['Star Wars Day', 'May the 4th']),
           a('Groundhog Day', 'rare'),
           a('Arbor Day', 'rare'),
@@ -2395,7 +2395,7 @@ export const PUZZLES = [
           a('Pozole', 'deep_cut'),
           a('Mulligatawny', 'deep_cut'),
           a('Bouillabaisse', 'deep_cut'),
-          a('Gazpacho', 'too_clever', [], 'Cold soup is every trivia player’s favorite "clever" twist — super crowded bowl!'),
+          a('Gazpacho', 'rare', []),
           a('Tom Yum', 'rare', ['Tom Kha']),
           a('Borscht', 'rare'),
           a('Goulash', 'rare'),
@@ -2817,11 +2817,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "North Macedonia", "tier": "too_clever",
+                                              "name": "North Macedonia", "tier": "rare",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": "Smart instinct on North Macedonia — unfortunately, half the trivia crowd had the exact same 'clever' idea!"
+                                              "quip": ""
                                           },
                                           {
                                               "name":  "Belize",
@@ -3918,11 +3918,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "Memorial Tournament", "tier": "too_clever",
+                                              "name": "Memorial Tournament", "tier": "rare",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": "Memorial Tournament feels like a secret weapon until you realize it is the #1 reflex pick for quiz buffs!"
+                                              "quip": ""
                                           },
                                           {
                                               "name":  "Solheim Cup",
@@ -4068,11 +4068,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "Baozi", "tier": "too_clever",
+                                              "name": "Baozi", "tier": "rare",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": "Trying to outsmart the room with Baozi? Classic overthinker trap — too many divers went straight for it!"
+                                              "quip": ""
                                           },
                                           {
                                               "name":  "Samosa",
@@ -4282,11 +4282,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "1940", "tier": "too_clever",
+                                              "name": "1940", "tier": "rare",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": "Ooh, 1940! Bold move, except every trivia nerd on Earth had that one locked and loaded!"
+                                              "quip": ""
                                           },
                                           {
                                               "name":  "1948",
@@ -4480,11 +4480,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "Bjarke Ingels", "tier": "too_clever",
+                                              "name": "Bjarke Ingels", "tier": "rare",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": "Bjarke Ingels is the ultimate 'I am so clever' answer — which is exactly why it floated near the surface!"
+                                              "quip": ""
                                           },
                                           {
                                               "name":  "Norman Foster",
@@ -4630,11 +4630,11 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "Agent Smith", "tier": "too_clever",
+                                              "name": "Agent Smith", "tier": "rare",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": "Plot twist: Agent Smith is way more popular among deep-sea thinkers than you expected!"
+                                              "quip": ""
                                           },
                                           {
                                               "name":  "Sauron",

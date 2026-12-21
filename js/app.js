@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=41';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=41';
-import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=41';
-import { BluffingBlightGame } from './blight.js?v=41';
-import { sound } from './sound.js?v=41';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=42';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=42';
+import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=42';
+import { BluffingBlightGame } from './blight.js?v=42';
+import { sound } from './sound.js?v=42';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -281,7 +281,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=41')
+  return fetch('./data/packs.json?v=42')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
