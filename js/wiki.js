@@ -6,6 +6,14 @@ let banksCache = null;
 let megaCache = null;
 let loadPromise = null;
 
+const MEGA_LAZY_KEYS = new Set([
+  'street_foods', 'actors', 'musicians_singers', 'rock_pop_bands',
+  'architects', 'poets_playwrights', 'mathematicians', 'philosophers',
+  'rivers', 'mountains', 'lakes', 'islands', 'museums', 'tv_dramas'
+]);
+
+const lazyPromises = {};
+
 export function loadWikiBanks() {
   if (window.__BRILLION_WIKI_BANKS__ && window.__BRILLION_MEGA_BANKS__) {
     banksCache = window.__BRILLION_WIKI_BANKS__;
@@ -16,8 +24,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=39').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=39').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=40').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=40').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -27,6 +35,33 @@ export function loadWikiBanks() {
   });
 
   return loadPromise;
+}
+
+// Lazily fetch any 10,000+ per-topic mega-banks needed by the active puzzle (fast, ~150KB each!)
+export function preloadPuzzleMegaBanks(puzzle) {
+  if (!puzzle || !Array.isArray(puzzle.questions)) return Promise.resolve();
+  return loadWikiBanks().then(() => {
+    const megaStore = megaCache || window.__BRILLION_MEGA_BANKS__ || {};
+    const jobs = [];
+    for (const q of puzzle.questions) {
+      const rawKey = inferWikiBankKey(q);
+      if (!rawKey) continue;
+      const key = rawKey.startsWith('mega:') ? rawKey.slice(5) : rawKey;
+      if (!MEGA_LAZY_KEYS.has(key) || Array.isArray(megaStore[key])) continue;
+      if (!lazyPromises[key]) {
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=40`)
+          .then(r => (r.ok ? r.json() : null))
+          .then(arr => {
+            if (Array.isArray(arr) && arr.length >= 100) {
+              megaStore[key] = arr;
+            }
+          })
+          .catch(() => {});
+      }
+      jobs.push(lazyPromises[key]);
+    }
+    return Promise.all(jobs);
+  });
 }
 
 export function getWikiBanksSync() {

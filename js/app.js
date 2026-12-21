@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=39';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=39';
-import { loadWikiBanks } from './wiki.js?v=39';
-import { BluffingBlightGame } from './blight.js?v=39';
-import { sound } from './sound.js?v=39';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=40';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=40';
+import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=40';
+import { BluffingBlightGame } from './blight.js?v=40';
+import { sound } from './sound.js?v=40';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -280,7 +280,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=39')
+  return fetch('./data/packs.json?v=40')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -310,6 +310,7 @@ function startPackGame(pack, game, forceReplay = false) {
     questions: game.questions
   };
   state.activePuzzle = puzzleObj;
+  preloadPuzzleMegaBanks(puzzleObj);
   els.headerEdition.textContent = `${pack.emoji} ${game.title}`;
 
   const existing = state.save.completed[game.id];
@@ -453,6 +454,7 @@ function startPuzzle(puzzleNum, forceReplay = false) {
   stopTimer();
   const puzzle = getPuzzleByNumber(puzzleNum);
   state.activePuzzle = puzzle;
+  preloadPuzzleMegaBanks(puzzle);
 
   const isToday = puzzle.id === state.todayNum;
   els.headerEdition.textContent = isToday ? `#${puzzle.id} · Today` : `#${puzzle.id} · Archive`;
@@ -847,7 +849,7 @@ function updateHeaderLevelPill() {
 // ============================================================================
 
 async function renderSummary() {
-  await loadWikiBanks();
+  await preloadPuzzleMegaBanks(state.activePuzzle);
   switchView('summary');
   updateOceanDepth(state.score);
 
