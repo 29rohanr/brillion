@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=44';
-import { getWikiEntriesForQuestion } from './wiki.js?v=44';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=45';
+import { getWikiEntriesForQuestion } from './wiki.js?v=45';
 
 export function normalize(str) {
   if (!str) return '';
@@ -47,13 +47,11 @@ function levenshtein(a, b) {
 }
 
 function maxAllowedDistance(target) {
-  // Never fuzzy-match pure numbers (like years) or very short codes (<= 3 chars)
-  // For < 3 words: allow 0-3 letters off depending on word length!
+  // Never fuzzy-match pure numbers (like years) or very short words (<= 3 chars)
   if (/^\d+$/.test(target)) return 0;
   if (target.length <= 3) return 0;
-  if (target.length <= 5) return 1;
-  if (target.length <= 8) return 2;
-  return 3;
+  // Autocorrect whenever at least ~75% of the letters match (<= 25% edit distance)!
+  return Math.max(1, Math.floor(target.length * 0.25));
 }
 
 function inferDomain(question) {
