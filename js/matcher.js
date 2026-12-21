@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=54';
-import { getWikiEntriesForQuestion } from './wiki.js?v=54';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=55';
+import { getWikiEntriesForQuestion } from './wiki.js?v=55';
 
 export function normalize(str) {
   if (!str) return '';
@@ -104,6 +104,25 @@ const SMALL_PREPOSITIONS = new Set([
   'the', 'a', 'an', 'of', 'and', 'in', 'on', 'at', 'to', 'for', 'by', 'with', 'from', 'de', 'la', 'le', 'di', 'da', 'del', 'du'
 ]);
 
+// Common flavor/style prefixes players naturally add to foods, pastries & drinks
+// (e.g. "vanilla eclaire" -> "Éclair", "chocolate croissant" -> "Croissant", "spicy ramen" -> "Ramen")
+const FLAVOR_MODIFIERS = new Set([
+  'vanilla', 'chocolate', 'strawberry', 'raspberry', 'blueberry', 'blackberry', 'lemon', 'lime', 'orange',
+  'caramel', 'salted', 'pistachio', 'almond', 'hazelnut', 'espresso', 'coffee', 'mocha', 'matcha', 'cinnamon',
+  'apple', 'cherry', 'peach', 'mango', 'coconut', 'banana', 'mint', 'peanut', 'butter', 'cream', 'garlic',
+  'honey', 'maple', 'spicy', 'sweet', 'sour', 'roasted', 'grilled', 'fried', 'baked', 'smoked', 'iced',
+  'hot', 'cold', 'fresh', 'classic', 'glazed', 'frosted', 'powdered', 'stuffed', 'mini', 'double', 'triple',
+  'crispy', 'crunchy', 'creamy', 'cheesy', 'plain', 'dark', 'milk', 'white', 'red', 'green', 'black'
+]);
+
+function stripFlavorPrefix(normStr) {
+  const words = normStr.split(' ').filter(Boolean);
+  if (words.length < 2) return normStr;
+  let i = 0;
+  while (i < words.length - 1 && FLAVOR_MODIFIERS.has(words[i])) i++;
+  return i > 0 ? words.slice(i).join(' ') : normStr;
+}
+
 // Strip leading/trailing 4-digit years (e.g. "2024 Masters Tournament" -> "masters tournament")
 // and small prepositions/articles ("the", "of", "and", etc.) for smart event/title autocorrect!
 function stripYearsAndPrepositions(normStr) {
@@ -164,8 +183,15 @@ function findInList(normInput, list, getName, getAliases, allowShortForm = true)
   let best = null;
   let bestDist = Infinity;
   const normInputSingular = normInput.length > 4 && normInput.endsWith('s') ? normInput.slice(0, -1) : normInput;
+  const normInputNoFlavor = allowShortForm ? stripFlavorPrefix(normInput) : normInput;
   const testInputs = [normInput];
   if (normInputSingular !== normInput) testInputs.push(normInputSingular);
+  if (allowShortForm && normInputNoFlavor !== normInput && normInputNoFlavor.length >= 3) {
+    testInputs.push(normInputNoFlavor);
+    if (normInputNoFlavor.length > 4 && normInputNoFlavor.endsWith('s')) {
+      testInputs.push(normInputNoFlavor.slice(0, -1));
+    }
+  }
   if (allowShortForm && normInputCore && normInputCore.length >= 4 && !testInputs.includes(normInputCore)) {
     testInputs.push(normInputCore);
   }
