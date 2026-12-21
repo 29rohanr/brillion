@@ -2521,12 +2521,11 @@ export const PUZZLES = [
                           "hint":  "At least 25 sovereign countries contain the letter I.",
                           "answers":  [
                                           {
-                                              "name":  "Sao Tome and Principe",
-                                              "tier":  "brillion",
+                                              "name": "Sao Tome and Principe", "tier": "brillion",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Sao Tome and Principe — buried at the very bottom of the trench! One in a Brillion!"
+                                              "quip": "Portuguese explorers sighted these uninhabited Gulf of Guinea islands around 1471; by the 16th century they were the world's top sugar producer."
                                           },
                                           {
                                               "name":  "Kiribati",
@@ -3460,7 +3459,7 @@ export const PUZZLES = [
                                               "aliases":  [
                                                               "Pr"
                                                           ],
-                                              "quip":  "Praseodymium — buried at the very bottom of the trench! One in a Brillion!"
+                                              "quip":  "Separated from didymium in 1885 by Carl Auer von Welsbach, its name means \"green twin\" — it gives welder's goggles their yellow-green tint."
                                           },
                                           {
                                               "name":  "Flerovium",
@@ -3886,12 +3885,11 @@ export const PUZZLES = [
                           "hint":  "PGA, LPGA, and international golf events.",
                           "answers":  [
                                           {
-                                              "name":  "Evian Championship",
-                                              "tier":  "brillion",
+                                              "name": "Evian Championship", "tier": "brillion",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Evian Championship — buried at the very bottom of the trench! One in a Brillion!"
+                                              "quip": "Founded in 1994 on the shores of Lake Geneva in France, it became women's golf's fifth official major championship in 2013."
                                           },
                                           {
                                               "name":  "Scottish Open",
@@ -4012,12 +4010,11 @@ export const PUZZLES = [
                           "hint":  "Iconic grab-and-go foods.",
                           "answers":  [
                                           {
-                                              "name":  "Vada Pav",
-                                              "tier":  "brillion",
+                                              "name": "Vada Pav", "tier": "brillion",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Vada Pav — buried at the very bottom of the trench! One in a Brillion!"
+                                              "quip": "Invented in 1966 outside Mumbai's Dadar railway station by Ashok Vaidya, this spiced potato fritter in a soft bun became India's ultimate street burger."
                                           },
                                           {
                                               "name":  "Takoyaki",
@@ -4210,12 +4207,11 @@ export const PUZZLES = [
                           "hint":  "Enter a 4-digit leap year.",
                           "answers":  [
                                           {
-                                              "name":  "1584",
-                                              "tier":  "brillion",
+                                              "name": "1584", "tier": "brillion",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "1584 — buried at the very bottom of the trench! One in a Brillion!"
+                                              "quip": "The very first leap year observed under Pope Gregory XIII's new Gregorian calendar, introduced in October 1582."
                                           },
                                           {
                                               "name":  "1604",
@@ -4448,12 +4444,11 @@ export const PUZZLES = [
                           "hint":  "Pioneers of world architecture.",
                           "answers":  [
                                           {
-                                              "name":  "Luis Barragan",
-                                              "tier":  "brillion",
+                                              "name": "Luis Barragan", "tier": "brillion",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Luis Barragan — buried at the very bottom of the trench! One in a Brillion!"
+                                              "quip": "Mexican modernist architect who won the 1980 Pritzker Prize for his serene, vividly colored concrete walls and water courtyards."
                                           },
                                           {
                                               "name":  "Tadao Ando",
@@ -4574,12 +4569,11 @@ export const PUZZLES = [
                           "hint":  "Unforgettable antagonists from cinema.",
                           "answers":  [
                                           {
-                                              "name":  "Anton Chigurh",
-                                              "tier":  "brillion",
+                                              "name": "Anton Chigurh", "tier": "brillion",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Anton Chigurh — buried at the very bottom of the trench! One in a Brillion!"
+                                              "quip": "Javier Bardem's chilling hitman in No Country for Old Men (2007) was rated by forensic psychiatrists as cinema's most realistic psychopath."
                                           },
                                           {
                                               "name":  "Nurse Ratched",
