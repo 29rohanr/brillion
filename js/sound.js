@@ -94,9 +94,16 @@ class SoundEngine {
   playTier(tierId) {
     switch (tierId) {
       case 'brillion':
-        // Radiant golden D-major-9 arpeggio shimmer
-        [587.33, 739.99, 880.00, 1174.66, 1318.51].forEach((f, i) => {
-          this.tone(f, 0.52, 'triangle', 0.08, i * 0.055);
+        // Epic deep-sea trench boom + shimmering golden crystalline arpeggio & resonant bell swell!
+        this.tone(110, 0.75, 'sine', 0.14, 0, 55);
+        this.tone(146.83, 0.9, 'triangle', 0.06, 0.04);
+        [587.33, 739.99, 880.00, 1108.73, 1174.66, 1479.98, 1760.00].forEach((f, i) => {
+          this.tone(f, 0.65, 'triangle', 0.085, 0.04 + i * 0.065);
+          this.tone(f * 2, 0.42, 'sine', 0.032, 0.06 + i * 0.065);
+        });
+        // Final warm radiant chord bloom
+        [587.33, 880.00, 1174.66, 1479.98].forEach((f) => {
+          this.tone(f, 1.05, 'sine', 0.055, 0.50);
         });
         break;
       case 'deep_cut':

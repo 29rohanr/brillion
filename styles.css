@@ -852,6 +852,48 @@ html, body {
   100% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 12px #ff7a00); }
 }
 
+/* Radiant golden slowdown & bright flash for ONE IN A BRILLION */
+.brillion-flash-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 62%, rgba(255, 245, 190, 0.72) 0%, rgba(251, 191, 36, 0.42) 38%, rgba(245, 158, 11, 0) 76%);
+}
+
+.brillion-flash-overlay.active {
+  animation: brillionFlashBurst 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes brillionFlashBurst {
+  0%   { opacity: 0; }
+  18%  { opacity: 1; }
+  55%  { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+.sinking-answer-pill.brillion-slow {
+  transition: top 0.72s cubic-bezier(0.18, 0.85, 0.25, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sinking-answer-pill.brillion-flash-pill {
+  border-color: #fef08a !important;
+  background: rgba(58, 42, 6, 0.92) !important;
+  box-shadow: 0 0 36px #fde047, 0 0 75px #f59e0b, 0 0 120px rgba(251, 191, 36, 0.75) !important;
+  animation: brillionPillPulse 0.9s ease-out forwards;
+}
+
+@keyframes brillionPillPulse {
+  0%   { transform: translate(-50%, -50%) scale(1); filter: brightness(1); }
+  30%  { transform: translate(-50%, -50%) scale(1.16); filter: brightness(1.65); }
+  100% { transform: translate(-50%, -50%) scale(1.05); filter: brightness(1.2); }
+}
+
+.reveal-rank-art.brillion-glow svg {
+  filter: drop-shadow(0 0 22px rgba(253, 224, 71, 0.95));
+}
+
 @keyframes crackleZap {
   0%   { transform: translate(0, 0) scale(1); filter: drop-shadow(0 0 12px #ff7a00); }
   25%  { transform: translate(-2px, 1px) scale(1.04); filter: drop-shadow(0 0 20px #ffaa00); }

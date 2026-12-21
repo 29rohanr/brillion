@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=49';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=49';
-import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=49';
-import { BluffingBlightGame } from './blight.js?v=49';
-import { sound } from './sound.js?v=49';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=50';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=50';
+import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=50';
+import { BluffingBlightGame } from './blight.js?v=50';
+import { sound } from './sound.js?v=50';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -281,7 +281,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=49')
+  return fetch('./data/packs.json?v=50')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -699,16 +699,21 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
     }
   };
 
+  let brillionSoundPlayed = false;
+
   const finalizeReveal = () => {
     els.sinkOceanStage.classList.add('hidden');
     els.hudScore.textContent = String(state.score);
     els.hudDepth.textContent = `${state.depth.toLocaleString()}m`;
     updateOceanDepth(state.score);
     renderDiveDots();
-    sound.playTier(tierId);
+    if (!brillionSoundPlayed) {
+      sound.playTier(tierId);
+    }
 
     els.revealRankArt.innerHTML = getRankSvg(tierId);
     els.revealRankArt.classList.toggle('crackling', tierId === 'too_clever');
+    els.revealRankArt.classList.toggle('brillion-glow', tierId === 'brillion');
 
     els.revealTierBadge.textContent = tier.label;
     els.revealTierBadge.style.color = tier.color;
@@ -754,7 +759,7 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   els.sinkingAnswerPill.style.top = '6%';
   els.sinkingAnswerPill.style.borderColor = '#f45b84';
   els.sinkingAnswerPill.style.boxShadow = '0 0 20px rgba(244, 91, 132, 0.45)';
-  els.sinkingAnswerPill.classList.remove('crackling-pill');
+  els.sinkingAnswerPill.classList.remove('crackling-pill', 'brillion-slow', 'brillion-flash-pill');
 
   const targetIdx = sinkStops.findIndex(s => s.id === tierId);
   let step = 0;
@@ -762,6 +767,10 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   const sinkStep = () => {
     const stop = sinkStops[step];
     const stepTier = TIERS[stop.id];
+
+    if (tierId === 'brillion' && stop.id === 'brillion') {
+      els.sinkingAnswerPill.classList.add('brillion-slow');
+    }
 
     els.sinkingAnswerPill.style.top = `${stop.topPct}%`;
     els.hudScore.textContent = String(prevScore + stepTier.points);
@@ -780,6 +789,20 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
       if (tierId === 'too_clever') {
         els.sinkingAnswerPill.classList.add('crackling-pill');
         setTimeout(finalizeReveal, 1150);
+      } else if (tierId === 'brillion') {
+        // Dramatic golden slowdown, bright flash, and epic Brillion fanfare!
+        setTimeout(() => {
+          els.sinkingAnswerPill.classList.add('brillion-flash-pill');
+          const flash = document.getElementById('brillion-flash-overlay');
+          if (flash) {
+            flash.classList.remove('active');
+            void flash.offsetWidth;
+            flash.classList.add('active');
+          }
+          brillionSoundPlayed = true;
+          sound.playTier('brillion');
+        }, 420);
+        setTimeout(finalizeReveal, 1450);
       } else {
         setTimeout(finalizeReveal, 380);
       }
@@ -787,8 +810,13 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
     }
 
     step += 1;
-    const isEnteringTooClever = tierId === 'too_clever' && sinkStops[step]?.id === 'too_clever';
-    setTimeout(sinkStep, isEnteringTooClever ? 560 : (230 + step * 35));
+    const nextStopId = sinkStops[step]?.id;
+    const isEnteringTooClever = tierId === 'too_clever' && nextStopId === 'too_clever';
+    const isApproachingBrillion = tierId === 'brillion' && (nextStopId === 'deep_cut' || nextStopId === 'brillion');
+    const delay = isEnteringTooClever
+      ? 560
+      : (isApproachingBrillion ? (nextStopId === 'brillion' ? 680 : 440) : (230 + step * 35));
+    setTimeout(sinkStep, delay);
   };
 
   setTimeout(sinkStep, tierId === 'too_clever' ? 280 : 130);
