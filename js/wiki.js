@@ -16,7 +16,7 @@ const MEGA_LAZY_KEYS = new Set([
   'tennis_champions', 'comedy_movies', 'action_movies', 'romance_movies',
   'fantasy_movies', 'scifi_movies', 'horror_movies', 'sitcoms',
   'anime_movies', 'holidays', 'world_languages', 'rocks_minerals',
-  'spacecraft', 'desserts', 'beverages'
+  'spacecraft', 'desserts', 'beverages', 'movie_villains'
 ]);
 
 const lazyPromises = {};
@@ -31,8 +31,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=46').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=46').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=47').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=47').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -56,7 +56,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       const key = rawKey.startsWith('mega:') ? rawKey.slice(5) : rawKey;
       if (!MEGA_LAZY_KEYS.has(key) || Array.isArray(megaStore[key])) continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=46`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=47`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length >= 100) {
