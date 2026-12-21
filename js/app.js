@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=58';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=58';
-import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=58';
-import { BluffingBlightGame } from './blight.js?v=58';
-import { sound } from './sound.js?v=58';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=59';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=59';
+import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=59';
+import { BluffingBlightGame } from './blight.js?v=59';
+import { sound } from './sound.js?v=59';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=58')
+  return fetch('./data/packs.json?v=59')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -393,7 +393,7 @@ function openPackDetail(pack) {
       statusLine = '<span class="archive-score gold-text">🔒 Donate $4.99</span>';
     } else if (saved) {
       const band = getRankBand(saved.score);
-      statusLine = `<span class="archive-score" style="color:${band.color}">${band.emoji} ${saved.depth.toLocaleString()}m (${saved.score}/700)</span>`;
+      statusLine = `<span class="archive-score" style="color:${band.color}">${band.emoji} ${(saved.score * 10).toLocaleString()}m (${saved.score}/1,010)</span>`;
     }
 
     tile.innerHTML = `
@@ -705,25 +705,24 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
   // Original Brillion Pressure Bet (2x Risk/Reward once per dive — requires Deep Cut or Brillion!)
   const isBetWin = tierId === 'deep_cut' || tierId === 'brillion';
   let earnedPoints = tier.points;
-  let earnedDepth = tier.depth;
   let betOutcome = null; // 'won' | 'crushed' | null
   if (state.pressureBetArmed) {
     state.pressureBetUsed = true;
     state.pressureBetArmed = false;
     if (isBetWin) {
       earnedPoints = tier.points * 2;
-      earnedDepth = tier.depth * 2;
       betOutcome = 'won';
     } else {
       earnedPoints = 0;
-      earnedDepth = 0;
       betOutcome = 'crushed';
     }
   }
   earnedPoints += comboBonus;
+  // Depth is ALWAYS strictly 10x total points (including Pressure Bet 2x & Depth Combo bonuses!)
+  const earnedDepth = earnedPoints * 10;
 
   state.score += earnedPoints;
-  state.depth += earnedDepth;
+  state.depth = state.score * 10;
 
   const record = {
     questionIndex: state.qIndex,
@@ -981,8 +980,8 @@ async function renderSummary() {
   els.summaryRankTitle.textContent = band.title;
   els.summaryRankTitle.style.color = band.color;
   els.summaryZone.textContent = band.zone;
-  els.summaryDepth.textContent = `${state.depth.toLocaleString()}m`;
-  els.summaryScore.textContent = `${state.score} / 700`;
+  els.summaryDepth.textContent = `${(state.score * 10).toLocaleString()}m`;
+  els.summaryScore.textContent = `${state.score.toLocaleString()} / 1,010`;
   els.shareToast.classList.add('hidden');
 
   // Render Diver Level & XP Progress Bar (+ Level Up Celebration!)
@@ -1163,7 +1162,7 @@ function copyShareResults() {
   const crown = isSupporterUnlocked() ? '👑 ' : '';
   const text = [
     `${crown}🦐 Brillion #${puzzle.id} — ${band.emoji} ${band.title}`,
-    `Depth: ${state.depth.toLocaleString()}m (${state.score}/700)`,
+    `Depth: ${(state.score * 10).toLocaleString()}m (${state.score}/1,010)`,
     grid,
     window.location.href.split('#')[0]
   ].join('\n');
@@ -1186,7 +1185,7 @@ function renderArchiveModal() {
     let scoreLine = '<span class="archive-score" style="color:#7f97b4">Not played yet →</span>';
     if (saved) {
       const band = getRankBand(saved.score);
-      scoreLine = `<span class="archive-score" style="color:${band.color}">${band.emoji} ${saved.depth.toLocaleString()}m (${saved.score}/700)</span>`;
+      scoreLine = `<span class="archive-score" style="color:${band.color}">${band.emoji} ${(saved.score * 10).toLocaleString()}m (${saved.score}/1,010)</span>`;
     }
     tile.innerHTML = `
       <div class="archive-top">
@@ -1211,7 +1210,7 @@ function renderStatsModal() {
   const lvlInfo = getLevelInfo(getLifetimeScore(state.save));
   els.statsKpiGrid.innerHTML = `
     <div class="kpi-box"><span class="kpi-val mono">${st.gamesPlayed}</span><span class="kpi-label">Dives Completed</span></div>
-    <div class="kpi-box"><span class="kpi-val mono gold-text">${st.bestScore}</span><span class="kpi-label">Best Score / 700</span></div>
+    <div class="kpi-box"><span class="kpi-val mono gold-text">${st.bestScore}</span><span class="kpi-label">Best Score / 1,010</span></div>
     <div class="kpi-box"><span class="kpi-val mono cyan-text">${avgDepth.toLocaleString()}m</span><span class="kpi-label">Average Depth</span></div>
     <div class="kpi-box"><span class="kpi-val mono green-text">${st.streak} 🔥</span><span class="kpi-label">Daily Streak (Best: ${st.bestStreak})</span></div>
   `;
