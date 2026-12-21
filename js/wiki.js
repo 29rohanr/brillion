@@ -13,7 +13,7 @@ export function loadWikiBanks() {
   if (banksCache) return Promise.resolve(banksCache);
   if (loadPromise) return loadPromise;
 
-  loadPromise = fetch('./data/wiki_banks.json?v=31')
+  loadPromise = fetch('./data/wiki_banks.json?v=32')
     .then(res => (res.ok ? res.json() : {}))
     .then(data => {
       banksCache = data || {};
