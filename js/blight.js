@@ -6,10 +6,10 @@
 // Bluff UX: Never gives away valid answers — if your guess isn't in the database,
 // asks "Not in our database — do you want to BLUFF with '<word>'?"
 
-import { COUNTRIES, US_STATES, CAPITALS, ELEMENTS } from './knowledge.js?v=34';
-import { getWikiBanksSync } from './wiki.js?v=34';
-import { normalize } from './matcher.js?v=34';
-import { sound } from './sound.js?v=34';
+import { COUNTRIES, US_STATES, CAPITALS, ELEMENTS } from './knowledge.js?v=35';
+import { getWikiBanksSync } from './wiki.js?v=35';
+import { normalize } from './matcher.js?v=35';
+import { sound } from './sound.js?v=35';
 
 const BLIGHT_CATEGORIES = [
   { id: 'countries',  label: 'Name a Sovereign Country',    fakes: ['Valdoria', 'Khorasan', 'Solvania', 'Mirelia', 'Zendar', 'Caledon'] },
@@ -346,8 +346,9 @@ export class BluffingBlightGame {
     this.stop(false);
     this.netRole = 'offline';
     if (mode === 'bots') {
+      const isSup = localStorage.getItem('brillion_supporter_unlocked') === 'true';
       this.players = [
-        { name: 'You',      isBot: false, hearts: 3, avatar: '🤿' },
+        { name: 'You',      isBot: false, hearts: isSup ? 4 : 3, avatar: isSup ? '👑' : '🤿' },
         { name: 'Nautilus', isBot: true,  hearts: 3, avatar: '🐚' },
         { name: 'Manta',    isBot: true,  hearts: 3, avatar: '🦈' },
         { name: 'Viper',    isBot: true,  hearts: 3, avatar: '🐡' }

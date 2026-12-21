@@ -1455,3 +1455,100 @@ html, body {
   font-size: 12.5px;
   color: #fed7aa;
 }
+
+/* ==========================================================================
+   SUPPORTER PERKS, SONAR HINT & 4 EXCLUSIVE OCEAN THEMES
+   ========================================================================== */
+
+.btn-sonar-hint {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--accent-gold);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-sonar-hint:hover { background: rgba(251, 191, 36, 0.28); }
+.btn-sonar-hint:disabled { opacity: 0.4; cursor: default; }
+
+.perks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.perk-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #0a1422;
+  border: 1px solid #1e3350;
+  font-size: 12px;
+}
+
+.perk-item span { font-size: 20px; line-height: 1.1; }
+.perk-item strong { display: block; color: #ffffff; margin-bottom: 2px; }
+.perk-item p { color: var(--text-muted); font-size: 11px; line-height: 1.4; }
+
+.theme-picker-box {
+  padding: 12px;
+  border-radius: 8px;
+  background: #0a1422;
+  border: 1px solid #1e3350;
+}
+
+.theme-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.theme-chip-btn {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1.5px solid #264266;
+  background: #14253d;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-chip-btn.active {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  background: rgba(251, 191, 36, 0.15);
+}
+
+/* Exclusive Supporter Ocean Themes */
+body[data-theme="sunset"] .sky-band {
+  background: linear-gradient(180deg, #fda4af 0%, #fdba74 55%, #fef08a 100%);
+}
+body[data-theme="sunset"] .ocean-backdrop {
+  background: linear-gradient(180deg, #1e3a5f 0%, #3b1d4a 50%, #190b28 100%);
+}
+
+body[data-theme="bio"] .sky-band {
+  background: linear-gradient(180deg, #0b1026 0%, #162447 60%, #1f4068 100%);
+}
+body[data-theme="bio"] .ocean-backdrop {
+  background: linear-gradient(180deg, #06283d 0%, #091540 50%, #03071e 100%);
+}
+body[data-theme="bio"] .krill-card {
+  border-color: #2dd4bf;
+  box-shadow: 0 0 36px rgba(45, 212, 191, 0.18);
+}
+
+body[data-theme="gold"] .sky-band {
+  background: linear-gradient(180deg, #1c1917 0%, #44403c 65%, #78350f 100%);
+}
+body[data-theme="gold"] .ocean-backdrop {
+  background: linear-gradient(180deg, #1c1917 0%, #0c0a09 55%, #050404 100%);
+}
+body[data-theme="gold"] .krill-card {
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow: 0 0 36px rgba(251, 191, 36, 0.16);
+}

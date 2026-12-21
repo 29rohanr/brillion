@@ -1,14 +1,17 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=34';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=34';
-import { loadWikiBanks } from './wiki.js?v=34';
-import { BluffingBlightGame } from './blight.js?v=34';
-import { sound } from './sound.js?v=34';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=35';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=35';
+import { loadWikiBanks } from './wiki.js?v=35';
+import { BluffingBlightGame } from './blight.js?v=35';
+import { sound } from './sound.js?v=35';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
 const SUPPORTER_KEY = 'brillion_supporter_unlocked';
+const THEME_KEY = 'brillion_theme';
 const VALID_SUPPORTER_CODES = ['BRILLION-DEEP', 'BRILLION-PRO', 'BRILLION-30'];
+// Paste your live Stripe Payment Link or Ko-fi / Buy Me a Coffee URL here so donations go directly to your bank!
+const DONATE_CHECKOUT_URL = 'https://ko-fi.com/';
 const LAUNCH_DATE_ET = '2026-12-11';
 
 const DIVER_LEVELS = [
@@ -171,6 +174,7 @@ const els = {
   btnHome: document.getElementById('btn-home'),
   btnPacks: document.getElementById('btn-packs'),
   btnBlight: document.getElementById('btn-blight'),
+  btnPerks: document.getElementById('btn-perks'),
   btnArchive: document.getElementById('btn-archive'),
   btnStats: document.getElementById('btn-stats'),
   btnHelp: document.getElementById('btn-help'),
@@ -199,6 +203,7 @@ const els = {
   packGamesGrid: document.getElementById('pack-games-grid'),
 
   modalDonate: document.getElementById('modal-donate'),
+  btnDonateLink: document.getElementById('btn-donate-link'),
   supporterCodeInput: document.getElementById('supporter-code-input'),
   btnRedeemCode: document.getElementById('btn-redeem-code'),
   supporterCodeMsg: document.getElementById('supporter-code-msg'),
@@ -219,6 +224,7 @@ const els = {
   answerForm: document.getElementById('answer-form'),
   answerInput: document.getElementById('answer-input'),
   retryFeedback: document.getElementById('retry-feedback'),
+  btnSonarHint: document.getElementById('btn-sonar-hint'),
   btnSkip: document.getElementById('btn-skip'),
 
   revealPanel: document.getElementById('reveal-panel'),
@@ -274,10 +280,24 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=34')
+  return fetch('./data/packs.json?v=35')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
+}
+
+function applySavedTheme() {
+  const unlocked = isSupporterUnlocked();
+  const saved = unlocked ? (localStorage.getItem(THEME_KEY) || 'classic') : 'classic';
+  document.body.setAttribute('data-theme', saved);
+  const note = document.getElementById('theme-lock-note');
+  if (note) {
+    note.textContent = unlocked ? '(Unlocked!)' : '(Supporter Exclusive)';
+    note.style.color = unlocked ? '#34d399' : '';
+  }
+  document.querySelectorAll('.theme-chip-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.theme === saved);
+  });
 }
 
 function startPackGame(pack, game, forceReplay = false) {
@@ -306,6 +326,7 @@ function startPackGame(pack, game, forceReplay = false) {
   state.score = 0;
   state.depth = 0;
   state.awaitingNext = false;
+  state.sonarHintsLeft = isSupporterUnlocked() ? 1 : 0;
 
   updateOceanDepth(0);
   switchView('game');
@@ -450,6 +471,7 @@ function startPuzzle(puzzleNum, forceReplay = false) {
   state.score = 0;
   state.depth = 0;
   state.awaitingNext = false;
+  state.sonarHintsLeft = isSupporterUnlocked() ? 1 : 0;
 
   updateOceanDepth(0);
   switchView('game');
@@ -498,6 +520,15 @@ function loadQuestion(idx) {
   els.answerInput.classList.remove('shake');
   els.answerInput.value = '';
   els.answerInput.disabled = false;
+  if (els.btnSonarHint) {
+    if (isSupporterUnlocked()) {
+      els.btnSonarHint.classList.remove('hidden');
+      els.btnSonarHint.disabled = state.sonarHintsLeft <= 0;
+      els.btnSonarHint.textContent = state.sonarHintsLeft > 0 ? `📡 Sonar Hint (${state.sonarHintsLeft})` : '📡 Sonar Used';
+    } else {
+      els.btnSonarHint.classList.add('hidden');
+    }
+  }
   setTimeout(() => els.answerInput.focus(), 40);
 
   renderDiveDots();
@@ -780,7 +811,8 @@ function finishPuzzle() {
     const st = state.save.stats;
     st.gamesPlayed += 1;
     st.totalDepth += state.depth;
-    st.lifetimeScore = prevPts + state.score;
+    const earnedXp = isSupporterUnlocked() ? Math.round(state.score * 1.25) : state.score;
+    st.lifetimeScore = prevPts + earnedXp;
     if (state.score > st.bestScore) st.bestScore = state.score;
     for (const r of state.results) {
       st.tierCounts[r.tierId] = (st.tierCounts[r.tierId] || 0) + 1;
@@ -805,8 +837,9 @@ function finishPuzzle() {
 function updateHeaderLevelPill() {
   if (!els.headerLevelPill) return;
   const info = getLevelInfo(getLifetimeScore(state.save));
-  els.headerLevelPill.textContent = `${info.current.emoji} LVL ${info.current.level}`;
-  els.headerLevelPill.title = `Level ${info.current.level}: ${info.current.title} (${info.totalPts.toLocaleString()} pts)`;
+  const crown = isSupporterUnlocked() ? '👑 ' : '';
+  els.headerLevelPill.textContent = `${crown}${info.current.emoji} LVL ${info.current.level}`;
+  els.headerLevelPill.title = `Level ${info.current.level}: ${info.current.title} (${info.totalPts.toLocaleString()} pts)${isSupporterUnlocked() ? ' · Supporter 1.25× XP' : ''}`;
 }
 
 // ============================================================================
@@ -1005,8 +1038,9 @@ function copyShareResults() {
   const puzzle = state.activePuzzle;
   const band = getRankBand(state.score);
   const grid = state.results.map(r => TIERS[r.tierId].emoji).join('');
+  const crown = isSupporterUnlocked() ? '👑 ' : '';
   const text = [
-    `🦐 Brillion #${puzzle.id} — ${band.emoji} ${band.title}`,
+    `${crown}🦐 Brillion #${puzzle.id} — ${band.emoji} ${band.title}`,
     `Depth: ${state.depth.toLocaleString()}m (${state.score}/700)`,
     grid,
     window.location.href.split('#')[0]
@@ -1179,8 +1213,10 @@ function boot() {
   loadWikiBanks();
   loadPacks();
   initOceanCanvas();
+  applySavedTheme();
   updateHeaderLevelPill();
   updateLandingButtonLabel();
+  if (els.btnDonateLink) els.btnDonateLink.href = DONATE_CHECKOUT_URL;
   els.muteIcon.textContent = sound.muted ? '🔇' : '🔊';
 
   // Wire Bluffing Blight controller (Online P2P + Solo Bots + Pass & Play)
@@ -1282,26 +1318,70 @@ function boot() {
     openBlightMode(hashMatch[1].toUpperCase());
   }
 
-  // Wire Packs & $4.99 Donate modal
+  // Wire Packs, Perks, Themes, Sonar Hint & $4.99 Donate modal
   els.btnPacks.addEventListener('click', renderPacksModal);
   els.btnOpenPacksHero.addEventListener('click', renderPacksModal);
   els.btnPackBack.addEventListener('click', renderPacksModal);
   els.btnBlight.addEventListener('click', () => openBlightMode(null));
   els.btnOpenBlightHero.addEventListener('click', () => openBlightMode(null));
-  if (els.btnOpenDonate) {
-    els.btnOpenDonate.addEventListener('click', () => openModal(els.modalDonate));
+  if (els.btnPerks) {
+    els.btnPerks.addEventListener('click', () => {
+      applySavedTheme();
+      openModal(els.modalDonate);
+    });
   }
+  if (els.btnOpenDonate) {
+    els.btnOpenDonate.addEventListener('click', () => {
+      applySavedTheme();
+      openModal(els.modalDonate);
+    });
+  }
+
+  document.querySelectorAll('.theme-chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const theme = btn.dataset.theme;
+      if (theme !== 'classic' && !isSupporterUnlocked()) {
+        els.supporterCodeMsg.style.color = '#fbbf24';
+        els.supporterCodeMsg.textContent = 'Donate $4.99 & enter your Supporter Code below to unlock custom ocean themes!';
+        els.supporterCodeMsg.classList.remove('hidden');
+        return;
+      }
+      localStorage.setItem(THEME_KEY, theme);
+      applySavedTheme();
+      sound.playKeyClick();
+    });
+  });
+
+  if (els.btnSonarHint) {
+    els.btnSonarHint.addEventListener('click', () => {
+      if (!isSupporterUnlocked() || state.sonarHintsLeft <= 0 || state.awaitingNext) return;
+      const q = state.activePuzzle?.questions?.[state.qIndex];
+      if (!q) return;
+      const grouped = getAllTieredAnswers(q, state.activeTwist);
+      const pool = [...(grouped.deep_cut || []), ...(grouped.rare || []), ...(grouped.schooler || [])];
+      if (!pool.length) return;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      state.sonarHintsLeft -= 1;
+      els.btnSonarHint.disabled = true;
+      els.btnSonarHint.textContent = '📡 Sonar Used';
+      sound.playKeyClick();
+      els.retryFeedback.style.color = '#38bdf8';
+      els.retryFeedback.textContent = `📡 Sonar Ping: Try a Rare/Deep Cut starting with "${pick[0].toUpperCase()}" (${pick.length} chars)!`;
+      els.retryFeedback.classList.remove('hidden');
+      els.answerInput.focus();
+    });
+  }
+
   els.btnRedeemCode.addEventListener('click', () => {
     const code = els.supporterCodeInput.value.trim().toUpperCase();
     if (VALID_SUPPORTER_CODES.includes(code)) {
       localStorage.setItem(SUPPORTER_KEY, 'true');
+      updateHeaderLevelPill();
+      applySavedTheme();
       els.supporterCodeMsg.style.color = '#34d399';
-      els.supporterCodeMsg.textContent = 'Unlocked all 30 Brillions in every pack! Enjoy!';
+      els.supporterCodeMsg.textContent = '👑 Supporter Pass activated! All 6 perks & 150 pack games are unlocked!';
       els.supporterCodeMsg.classList.remove('hidden');
-      setTimeout(() => {
-        closeModal(els.modalDonate);
-        renderPacksModal();
-      }, 900);
+      sound.playTier('brillion');
     } else {
       els.supporterCodeMsg.style.color = '#fca5a5';
       els.supporterCodeMsg.textContent = 'Invalid code. Try BRILLION-DEEP after donating!';
