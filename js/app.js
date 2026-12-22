@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=73';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=73';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=73';
-import { BluffingBlightGame } from './blight.js?v=73';
-import { sound } from './sound.js?v=73';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=74';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=74';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=74';
+import { BluffingBlightGame } from './blight.js?v=74';
+import { sound } from './sound.js?v=74';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=73')
+  return fetch('./data/packs.json?v=74')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -617,20 +617,26 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     return;
   }
 
-  let matched = (!timedOut && !skipped && trimmed) ? matchAnswer(trimmed, q) : null;
+  // If time ran out AND the user had text typed in the box, still try local match/autocorrect + live Wikidata!
+  let matched = (!skipped && trimmed) ? matchAnswer(trimmed, q) : null;
 
   // Live Wikidata API Fallback: verifies ANY of 3,000,000+ cities & 100M+ real-world entities in ~180ms!
-  if (!timedOut && !skipped && !matched && trimmed.length >= 3) {
+  if (!skipped && !matched && trimmed.length >= 3) {
     state.verifyingLive = true;
     els.retryFeedback.style.color = '#7dd3fc';
     els.retryFeedback.textContent = `🔍 Checking "${trimmed}" in live Wikidata archive...`;
     els.retryFeedback.classList.remove('hidden');
     const liveHit = await verifyLiveWithWikidata(trimmed, q);
     state.verifyingLive = false;
-    if (state.awaitingNext) return; // timer expired during lookup
+    if (state.awaitingNext) return;
     if (liveHit) {
       matched = liveHit;
     }
+  }
+
+  // On timeout: if the autocorrected/matched answer breaks the active twist, treat as miss (0 pts)
+  if (timedOut && matched && state.activeTwist && !checkTwist(matched.name, state.activeTwist)) {
+    matched = null;
   }
 
   // Enforce the signature Brillion Twist! If it breaks the twist, shake + keep timer ticking!
@@ -852,73 +858,86 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
   els.sinkingAnswerPill.classList.remove('crackling-pill', 'brillion-slow', 'brillion-flash-pill');
 
   const targetIdx = sinkStops.findIndex(s => s.id === tierId);
-  let step = 0;
+  const targetStop = sinkStops[targetIdx];
+  const targetTier = TIERS[tierId];
+  const extraDipPx = (betOutcome === 'won' || comboBonus > 0) ? 44 : 0;
+  const startY = 52;
+  const endY = Math.min(1530, targetStop.yPx + extraDipPx);
 
-  const sinkStep = () => {
-    const stop = sinkStops[step];
-    const stepTier = TIERS[stop.id];
+  // Continuous 60fps underwater dive: starts slow near the surface and smoothly accelerates as you get deeper!
+  // Zero page-jumping or pauses between ranks — one fluid camera descent!
+  let curY = startY;
+  let lastTs = null;
+  let nextCrossIdx = 0;
 
-    if (tierId === 'brillion' && stop.id === 'brillion') {
-      els.sinkingAnswerPill.classList.add('brillion-slow');
-      if (camTrack) camTrack.classList.add('brillion-slow');
+  const animateContinuousDive = (ts) => {
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    // Progress-based speed: starts gentle (~250 px/s) and accelerates deeper (up to ~680 px/s),
+    // then gently eases right as it approaches the final landing depth (extra dramatic on Brillion / Too Clever!)
+    const depthFactor = Math.min(1, (curY - startY) / 1350);
+    let speed = 255 + depthFactor * 430;
+    const distLeft = endY - curY;
+    if (tierId === 'brillion' && distLeft < 190) {
+      speed = Math.max(130, speed * (distLeft / 190));
+    } else if (tierId === 'too_clever' && distLeft < 95) {
+      speed = Math.max(115, speed * (distLeft / 95));
+    } else if (distLeft < 70) {
+      speed = Math.max(150, speed * (distLeft / 70));
     }
 
-    // Bonus dive: sink a bit deeper when 2x Pressure Bet or Combo Bonus fires!
-    const extraDipPx = (step === targetIdx && (betOutcome === 'won' || comboBonus > 0)) ? 44 : 0;
-    const targetY = Math.min(1530, stop.yPx + extraDipPx);
-    els.sinkingAnswerPill.style.top = `${targetY}px`;
+    curY = Math.min(endY, curY + speed * dt);
+    els.sinkingAnswerPill.style.top = `${curY.toFixed(1)}px`;
+
     if (camTrack) {
-      const camOffset = Math.max(0, Math.min(1580 - stageH, targetY - stageH * 0.56));
-      camTrack.style.transform = `translateY(-${Math.round(camOffset)}px)`;
+      const camOffset = Math.max(0, Math.min(1580 - stageH, curY - stageH * 0.54));
+      camTrack.style.transform = `translateY(-${camOffset.toFixed(1)}px)`;
     }
 
-    const livePts = step === targetIdx ? earnedPoints : stepTier.points;
-    els.hudScore.textContent = String(prevScore + livePts);
-    els.hudDepth.textContent = `${((prevScore + livePts) * 10).toLocaleString()}m`;
-    updateOceanDepth(prevScore + livePts);
+    // Light up each depth line & play tick smoothly the exact instant we pass it!
+    while (nextCrossIdx <= targetIdx && curY >= sinkStops[nextCrossIdx].yPx - 2) {
+      const crossedStop = sinkStops[nextCrossIdx];
+      const stepTier = TIERS[crossedStop.id];
+      const lineEl = els.sinkLinesLayer.querySelector(`[data-stop="${crossedStop.id}"]`);
+      if (lineEl) lineEl.classList.add('crossed');
+      const livePts = nextCrossIdx === targetIdx ? earnedPoints : stepTier.points;
+      els.hudScore.textContent = String(prevScore + livePts);
+      els.hudDepth.textContent = `${((prevScore + livePts) * 10).toLocaleString()}m`;
+      updateOceanDepth(prevScore + livePts);
+      sound.playDescentTick(nextCrossIdx);
+      nextCrossIdx += 1;
+    }
 
-    const lineEl = els.sinkLinesLayer.querySelector(`[data-stop="${stop.id}"]`);
-    if (lineEl) lineEl.classList.add('crossed');
-
-    // Crisp tick-tick-tick for every rank passed!
-    sound.playDescentTick(step);
-
-    if (step === targetIdx) {
-      els.sinkingAnswerPill.style.borderColor = stepTier.color;
-      els.sinkingAnswerPill.style.boxShadow = `0 0 26px ${stepTier.color}99`;
-      if (tierId === 'too_clever') {
-        els.sinkingAnswerPill.classList.add('crackling-pill');
-        setTimeout(finalizeReveal, 1150);
-      } else if (tierId === 'brillion') {
-        setTimeout(() => {
-          els.sinkingAnswerPill.classList.add('brillion-flash-pill');
-          const flash = document.getElementById('brillion-flash-overlay');
-          if (flash) {
-            flash.classList.remove('active');
-            void flash.offsetWidth;
-            flash.classList.add('active');
-          }
-          brillionSoundPlayed = true;
-          sound.playTier('brillion');
-        }, 480);
-        setTimeout(finalizeReveal, 1450);
-      } else {
-        setTimeout(finalizeReveal, 420);
-      }
+    if (curY < endY - 0.5) {
+      requestAnimationFrame(animateContinuousDive);
       return;
     }
 
-    step += 1;
-    const nextStopId = sinkStops[step]?.id;
-    const isEnteringTooClever = tierId === 'too_clever' && nextStopId === 'too_clever';
-    const isEnteringBrillion = tierId === 'brillion' && nextStopId === 'brillion';
-    const delay = isEnteringTooClever
-      ? 560
-      : (isEnteringBrillion ? 680 : 255);
-    setTimeout(sinkStep, delay);
+    // Landed cleanly at final depth!
+    els.sinkingAnswerPill.style.borderColor = targetTier.color;
+    els.sinkingAnswerPill.style.boxShadow = `0 0 26px ${targetTier.color}99`;
+    if (tierId === 'too_clever') {
+      els.sinkingAnswerPill.classList.add('crackling-pill');
+      setTimeout(finalizeReveal, 1050);
+    } else if (tierId === 'brillion') {
+      els.sinkingAnswerPill.classList.add('brillion-flash-pill');
+      const flash = document.getElementById('brillion-flash-overlay');
+      if (flash) {
+        flash.classList.remove('active');
+        void flash.offsetWidth;
+        flash.classList.add('active');
+      }
+      brillionSoundPlayed = true;
+      sound.playTier('brillion');
+      setTimeout(finalizeReveal, 1180);
+    } else {
+      setTimeout(finalizeReveal, 360);
+    }
   };
 
-  setTimeout(sinkStep, 140);
+  requestAnimationFrame(animateContinuousDive);
 }
 
 function advanceQuestion() {
