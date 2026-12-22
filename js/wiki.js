@@ -19,7 +19,8 @@ const MEGA_LAZY_KEYS = new Set([
   'spacecraft', 'desserts', 'beverages', 'movie_villains',
   'football_clubs', 'stadiums', 'basketball_players', 'sports_competitions',
   'world_foods', 'world_dishes', 'world_beverages',
-  'places_of_worship', 'historical_events', 'books_novels', 'famous_songs'
+  'places_of_worship', 'historical_events', 'books_novels', 'famous_songs',
+  'skyscrapers'
 ]);
 
 const lazyPromises = {};
@@ -34,8 +35,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=61').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=61').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=62').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=62').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -59,7 +60,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       const key = rawKey.startsWith('mega:') ? rawKey.slice(5) : rawKey;
       if (!MEGA_LAZY_KEYS.has(key) || Array.isArray(megaStore[key])) continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=61`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=62`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length >= 100) {
@@ -83,6 +84,7 @@ export function inferWikiBankKey(question) {
   if (question.wikiBank) return question.wikiBank;
   const p = (question.prompt || '').toLowerCase();
 
+  if (p.includes('skyscraper') || p.includes('tall tower')) return 'skyscrapers';
   if (p.includes('pizza topping')) return 'pizza_toppings';
   if (p.includes('berry or citrus')) return 'berries_citrus';
   if (p.includes('tropical fruit')) return 'tropical_fruits';
