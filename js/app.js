@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=67';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=67';
-import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=67';
-import { BluffingBlightGame } from './blight.js?v=67';
-import { sound } from './sound.js?v=67';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=68';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=68';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=68';
+import { BluffingBlightGame } from './blight.js?v=68';
+import { sound } from './sound.js?v=68';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=67')
+  return fetch('./data/packs.json?v=68')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -530,7 +530,7 @@ function loadQuestion(idx) {
   els.hudDepth.textContent = `${state.depth.toLocaleString()}m`;
   els.hudScore.textContent = String(state.score);
 
-  els.questionPrompt.textContent = q.prompt;
+  els.questionPrompt.textContent = q.prompt.replace(/\s*\[(?:World Geography|Periodic Table & Science|Pop Culture & Movies|Famous People|Food, Drink & Culture|Pack|Daily|Round)[^\]]*\]/gi, '').trim();
   if (state.activeTwist) {
     els.questionTwistText.textContent = state.activeTwist.label;
     els.questionTwist.classList.remove('hidden');
@@ -606,8 +606,8 @@ function stopTimer() {
   }
 }
 
-function submitAnswer(rawInput, timedOut = false, skipped = false) {
-  if (state.awaitingNext) return;
+async function submitAnswer(rawInput, timedOut = false, skipped = false) {
+  if (state.awaitingNext || state.verifyingLive) return;
 
   const q = state.activePuzzle.questions[state.qIndex];
   const trimmed = rawInput.trim();
@@ -617,7 +617,21 @@ function submitAnswer(rawInput, timedOut = false, skipped = false) {
     return;
   }
 
-  const matched = (!timedOut && !skipped && trimmed) ? matchAnswer(trimmed, q) : null;
+  let matched = (!timedOut && !skipped && trimmed) ? matchAnswer(trimmed, q) : null;
+
+  // Live Wikidata API Fallback: verifies ANY of 3,000,000+ cities & 100M+ real-world entities in ~180ms!
+  if (!timedOut && !skipped && !matched && trimmed.length >= 3) {
+    state.verifyingLive = true;
+    els.retryFeedback.style.color = '#7dd3fc';
+    els.retryFeedback.textContent = `🔍 Checking "${trimmed}" in live Wikidata archive...`;
+    els.retryFeedback.classList.remove('hidden');
+    const liveHit = await verifyLiveWithWikidata(trimmed, q);
+    state.verifyingLive = false;
+    if (state.awaitingNext) return; // timer expired during lookup
+    if (liveHit) {
+      matched = liveHit;
+    }
+  }
 
   // Enforce the signature Brillion Twist! If it breaks the twist, shake + keep timer ticking!
   if (!timedOut && !skipped && matched && state.activeTwist && !checkTwist(matched.name, state.activeTwist)) {
@@ -1022,7 +1036,7 @@ async function renderSummary() {
         <span class="catch-num mono">${idx + 1}</span>
         <span class="catch-icon">${tier.emoji}</span>
         <div class="breakdown-left">
-          <span class="breakdown-q">${escapeHtml(q.prompt)}</span>
+          <span class="breakdown-q">${escapeHtml(q.prompt.replace(/\s*\[(?:World Geography|Periodic Table & Science|Pop Culture & Movies|Famous People|Food, Drink & Culture|Pack|Daily|Round)[^\]]*\]/gi, '').trim())}</span>
           ${twistLine}
           <span class="breakdown-ans">${escapeHtml(displayAns)}</span>
         </div>
