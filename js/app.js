@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=74';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=74';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=74';
-import { BluffingBlightGame } from './blight.js?v=74';
-import { sound } from './sound.js?v=74';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=75';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=75';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=75';
+import { BluffingBlightGame } from './blight.js?v=75';
+import { sound } from './sound.js?v=75';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=74')
+  return fetch('./data/packs.json?v=75')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -524,7 +524,7 @@ function loadQuestion(idx) {
   if (els.btnPressureBet) {
     els.btnPressureBet.classList.remove('armed');
     els.btnPressureBet.disabled = Boolean(state.pressureBetUsed);
-    els.btnPressureBet.textContent = state.pressureBetUsed ? '⚓ Bet Used' : '⚓ Pressure Bet (2× · Deep Cut+)';
+    els.btnPressureBet.textContent = state.pressureBetUsed ? '⚓ Bet Used' : '⚓ Pressure Bet (2× · Luminous+)';
   }
   els.cardKicker.textContent = `PROMPT ${idx + 1} OF 7 · ${q.category.toUpperCase()}`;
   els.hudDepth.textContent = `${state.depth.toLocaleString()}m`;
@@ -784,12 +784,14 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     }
 
     els.revealRankArt.innerHTML = getRankSvg(tierId);
-    els.revealRankArt.classList.toggle('crackling', tierId === 'too_clever');
-    els.revealRankArt.classList.toggle('brillion-glow', tierId === 'brillion');
+    els.revealRankArt.className = `reveal-rank-art tier-glow-${tierId}` +
+      (tierId === 'too_clever' ? ' crackling' : '') +
+      (tierId === 'brillion' ? ' brillion-glow' : '');
 
     els.revealTierBadge.textContent = tier.label;
     els.revealTierBadge.style.color = tier.color;
-    els.revealTierBadge.classList.toggle('crackling-text', tierId === 'too_clever');
+    els.revealTierBadge.className = `reveal-rank-title tier-glow-${tierId}` +
+      (tierId === 'too_clever' ? ' crackling-text' : '');
 
     els.revealFinalAnswer.textContent = matched
       ? `"${matched.name}"`
@@ -797,7 +799,7 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
     let ptsLine = `+${earnedPoints} PTS · sink ${earnedDepth.toLocaleString()}m`;
     if (betOutcome === 'won') ptsLine = `⚓ PRESSURE BET 2×! +${earnedPoints} PTS · ${earnedDepth.toLocaleString()}m`;
-    else if (betOutcome === 'crushed') ptsLine = `💥 PRESSURE CRUSHED! 0 PTS (needed Deep Cut or Brillion)`;
+    else if (betOutcome === 'crushed') ptsLine = `💥 PRESSURE CRUSHED! 0 PTS (needed Luminous or Brillion)`;
     if (comboBonus > 0) ptsLine += ` · 🔥 ${state.deepCombo}× COMBO (+${comboBonus})`;
 
     els.revealPoints.textContent = ptsLine;
@@ -845,16 +847,31 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     const stepDepthDisplay = s.meters * 10;
     const cumDepth = prevDepth + stepDepthDisplay;
     const betTag = isDoubled ? ' (2×!)' : '';
-    return `<div class="sink-depth-line mono" data-stop="${s.id}" style="top:${s.yPx}px">${t.label} · +${s.meters}m${betTag} → ${cumDepth.toLocaleString()}m</div>`;
+    return `<div class="sink-depth-line zone-${s.id} mono" data-stop="${s.id}" style="top:${s.yPx}px">${t.label} · +${s.meters}m${betTag} → ${cumDepth.toLocaleString()}m</div>`;
   }).join('');
 
   if (camTrack) {
     camTrack.classList.remove('brillion-slow');
     camTrack.style.transform = 'translateY(0px)';
   }
+  const ZONE_GLOW = {
+    plankton:   { border: '#94a3b8', bg: 'rgba(15, 23, 42, 0.72)', shadow: '0 0 12px rgba(148, 163, 184, 0.35)', bright: 0.95 },
+    too_clever: { border: '#ff8800', bg: 'rgba(42, 22, 6, 0.80)',  shadow: '0 0 22px rgba(255, 136, 0, 0.75)',   bright: 1.08 },
+    schooler:   { border: '#38bdf8', bg: 'rgba(8, 30, 52, 0.80)',  shadow: '0 0 24px rgba(56, 189, 248, 0.75), 0 0 42px rgba(56, 189, 248, 0.35)', bright: 1.12 },
+    rare:       { border: '#ff5c93', bg: 'rgba(46, 12, 32, 0.84)', shadow: '0 0 32px rgba(255, 92, 147, 0.9), 0 0 60px rgba(255, 92, 147, 0.5)',   bright: 1.24 },
+    deep_cut:   { border: '#d896ff', bg: 'rgba(38, 14, 58, 0.88)', shadow: '0 0 40px rgba(216, 150, 255, 1), 0 0 78px rgba(192, 132, 252, 0.78), 0 0 115px rgba(233, 213, 255, 0.42)', bright: 1.38 },
+    brillion:   { border: '#fef08a', bg: 'rgba(58, 42, 6, 0.92)',  shadow: '0 0 46px #fde047, 0 0 92px #f59e0b, 0 0 140px rgba(254, 240, 138, 0.85)', bright: 1.6 }
+  };
+  const applyPillZoneGlow = (zoneId, depthFrac = 0) => {
+    const g = ZONE_GLOW[zoneId] || ZONE_GLOW.plankton;
+    const boostedBright = Math.min(1.68, g.bright + depthFrac * 0.08);
+    els.sinkingAnswerPill.style.borderColor = g.border;
+    els.sinkingAnswerPill.style.background = g.bg;
+    els.sinkingAnswerPill.style.boxShadow = g.shadow;
+    els.sinkingAnswerPill.style.filter = `brightness(${boostedBright.toFixed(2)})`;
+  };
+  applyPillZoneGlow('plankton', 0);
   els.sinkingAnswerPill.style.top = '52px';
-  els.sinkingAnswerPill.style.borderColor = '#f45b84';
-  els.sinkingAnswerPill.style.boxShadow = '0 0 20px rgba(244, 91, 132, 0.45)';
   els.sinkingAnswerPill.classList.remove('crackling-pill', 'brillion-slow', 'brillion-flash-pill');
 
   const targetIdx = sinkStops.findIndex(s => s.id === tierId);
@@ -869,6 +886,7 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
   let curY = startY;
   let lastTs = null;
   let nextCrossIdx = 0;
+  let activeZoneId = 'plankton';
 
   const animateContinuousDive = (ts) => {
     if (lastTs === null) lastTs = ts;
@@ -876,7 +894,7 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     lastTs = ts;
 
     // Progress-based speed: starts gentle (~250 px/s) and accelerates deeper (up to ~680 px/s),
-    // then gently eases right as it approaches the final landing depth (extra dramatic on Brillion / Too Clever!)
+    // then gently eases right as it approaches the final landing depth (extra dramatic on Brillion / Flashy!)
     const depthFactor = Math.min(1, (curY - startY) / 1350);
     let speed = 255 + depthFactor * 430;
     const distLeft = endY - curY;
@@ -896,12 +914,14 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
       camTrack.style.transform = `translateY(-${camOffset.toFixed(1)}px)`;
     }
 
-    // Light up each depth line & play tick smoothly the exact instant we pass it!
+    // Light up each depth line, intensify the pill's brightness, & play tick smoothly as we pass each zone!
     while (nextCrossIdx <= targetIdx && curY >= sinkStops[nextCrossIdx].yPx - 2) {
       const crossedStop = sinkStops[nextCrossIdx];
       const stepTier = TIERS[crossedStop.id];
       const lineEl = els.sinkLinesLayer.querySelector(`[data-stop="${crossedStop.id}"]`);
       if (lineEl) lineEl.classList.add('crossed');
+      activeZoneId = crossedStop.id;
+      applyPillZoneGlow(activeZoneId, depthFactor);
       const livePts = nextCrossIdx === targetIdx ? earnedPoints : stepTier.points;
       els.hudScore.textContent = String(prevScore + livePts);
       els.hudDepth.textContent = `${((prevScore + livePts) * 10).toLocaleString()}m`;
@@ -915,9 +935,8 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
       return;
     }
 
-    // Landed cleanly at final depth!
-    els.sinkingAnswerPill.style.borderColor = targetTier.color;
-    els.sinkingAnswerPill.style.boxShadow = `0 0 26px ${targetTier.color}99`;
+    // Landed cleanly at final depth with full zone radiance!
+    applyPillZoneGlow(tierId, 1);
     if (tierId === 'too_clever') {
       els.sinkingAnswerPill.classList.add('crackling-pill');
       setTimeout(finalizeReveal, 1050);
@@ -1634,10 +1653,10 @@ function boot() {
       if (state.pressureBetUsed || state.awaitingNext) return;
       state.pressureBetArmed = !state.pressureBetArmed;
       els.btnPressureBet.classList.toggle('armed', state.pressureBetArmed);
-      els.btnPressureBet.textContent = state.pressureBetArmed ? '⚓ ARMED · DEEP CUT+ = 2×!' : '⚓ Pressure Bet (2× · Deep Cut+)';
+      els.btnPressureBet.textContent = state.pressureBetArmed ? '⚓ ARMED · LUMINOUS+ = 2×!' : '⚓ Pressure Bet (2× · Luminous+)';
       if (state.pressureBetArmed) {
         els.retryFeedback.style.color = '#fcd34d';
-        els.retryFeedback.textContent = '⚓ Pressure Bet armed: Deep Cut or Brillion = 2× points! Rare, Schooler, Too Clever, or Plankton = 0 pts.';
+        els.retryFeedback.textContent = '⚓ Pressure Bet armed: Luminous or Pure Brillion = 2× points! Gleam, Glimmer, Flashy, or Bare = 0 pts.';
         els.retryFeedback.classList.remove('hidden');
       } else {
         els.retryFeedback.classList.add('hidden');
@@ -1661,7 +1680,7 @@ function boot() {
       els.btnSonarHint.textContent = '📡 Sonar Used';
       sound.playKeyClick();
       els.retryFeedback.style.color = '#38bdf8';
-      els.retryFeedback.textContent = `📡 Sonar Ping: Try a Rare/Deep Cut starting with "${pick[0].toUpperCase()}" (${pick.length} chars)!`;
+      els.retryFeedback.textContent = `📡 Sonar Ping: Try a Gleam/Luminous pick starting with "${pick[0].toUpperCase()}" (${pick.length} chars)!`;
       els.retryFeedback.classList.remove('hidden');
       els.answerInput.focus();
     });

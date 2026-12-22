@@ -19,75 +19,75 @@
 export const TIERS = {
   brillion: {
     id: 'brillion',
-    label: 'ONE IN A BRILLION',
+    label: 'PURE BRILLION',
     shortLabel: 'Brillion',
     points: 100,
     depth: 1000,
     emoji: '🌟',
-    color: '#fbbf24',
-    bg: 'rgba(251, 191, 36, 0.16)',
-    border: 'rgba(251, 191, 36, 0.55)',
-    description: 'The ultimate hidden gem at the bottom of the trench.'
+    color: '#fde047',
+    bg: 'rgba(253, 224, 71, 0.2)',
+    border: 'rgba(253, 224, 71, 0.72)',
+    description: 'Blindingly rare. The crown jewel at the bottom of the trench.'
   },
   deep_cut: {
     id: 'deep_cut',
-    label: 'DEEP CUT',
-    shortLabel: 'Deep Cut',
+    label: 'LUMINOUS',
+    shortLabel: 'Luminous',
     points: 85,
     depth: 850,
     emoji: '🪼',
-    color: '#c084fc',
-    bg: 'rgba(192, 132, 252, 0.16)',
-    border: 'rgba(192, 132, 252, 0.5)',
-    description: 'Way below the sunlight. Deep pull.'
+    color: '#d896ff',
+    bg: 'rgba(216, 150, 255, 0.18)',
+    border: 'rgba(216, 150, 255, 0.6)',
+    description: 'Radiant deep-sea pull. Way below the sunlight.'
   },
   rare: {
     id: 'rare',
-    label: 'RARE',
-    shortLabel: 'Rare',
+    label: 'GLEAM',
+    shortLabel: 'Gleam',
     points: 60,
     depth: 600,
     emoji: '🦑',
-    color: '#f45b84',
-    bg: 'rgba(244, 91, 132, 0.16)',
-    border: 'rgba(244, 91, 132, 0.5)',
-    description: 'Genuinely uncommon. Nice pull.'
+    color: '#ff5c93',
+    bg: 'rgba(255, 92, 147, 0.17)',
+    border: 'rgba(255, 92, 147, 0.55)',
+    description: 'A sharp gleam cutting through the midnight water.'
   },
   schooler: {
     id: 'schooler',
-    label: 'SCHOOLER',
-    shortLabel: 'Schooler',
+    label: 'GLIMMER',
+    shortLabel: 'Glimmer',
     points: 30,
     depth: 300,
     emoji: '🐟',
     color: '#38bdf8',
     bg: 'rgba(56, 189, 248, 0.16)',
     border: 'rgba(56, 189, 248, 0.45)',
-    description: 'Swimming safely with the school.'
+    description: 'A soft glimmer drifting in the twilight currents.'
   },
   too_clever: {
     id: 'too_clever',
-    label: 'TOO CLEVER',
-    shortLabel: 'Too Clever',
+    label: 'FLASHY',
+    shortLabel: 'Flashy',
     points: 15,
     depth: 150,
     emoji: '⚡',
     color: '#ff7a00',
     bg: 'rgba(255, 122, 0, 0.18)',
     border: 'rgba(255, 145, 0, 0.65)',
-    description: 'Everyone thought they were being slick.'
+    description: 'Trying to look slick — everyone had the same bright idea.'
   },
   plankton: {
     id: 'plankton',
-    label: 'PLANKTON',
-    shortLabel: 'Plankton',
+    label: 'BARE',
+    shortLabel: 'Bare',
     points: 10,
     depth: 100,
     emoji: '🫧',
     color: '#94a3b8',
-    bg: 'rgba(148, 163, 184, 0.16)',
-    border: 'rgba(148, 163, 184, 0.4)',
-    description: 'The answer everyone blurts out.'
+    bg: 'rgba(148, 163, 184, 0.14)',
+    border: 'rgba(148, 163, 184, 0.36)',
+    description: 'Barely beneath the surface. The answer everyone blurts out.'
   },
   miss: {
     id: 'miss',
@@ -104,11 +104,11 @@ export const TIERS = {
 };
 
 export const RANK_BANDS = [
-  { min: 450, id: 'brillion', title: 'ONE IN A BRILLION', zone: 'Hadal Trench', emoji: '🌟', color: '#fbbf24' },
-  { min: 351, id: 'deep_cut', title: 'DEEP CUT', zone: 'Abyssal Zone', emoji: '🪼', color: '#c084fc' },
-  { min: 251, id: 'rare', title: 'RARE', zone: 'Midnight Zone', emoji: '🦑', color: '#f45b84' },
-  { min: 151, id: 'schooler', title: 'SCHOOLER', zone: 'Twilight Zone', emoji: '🐟', color: '#38bdf8' },
-  { min: 0, id: 'plankton', title: 'PLANKTON', zone: 'Sunlit Zone', emoji: '🫧', color: '#94a3b8' }
+  { min: 450, id: 'brillion', title: 'PURE BRILLION', zone: 'Hadal Trench', emoji: '🌟', color: '#fde047' },
+  { min: 351, id: 'deep_cut', title: 'LUMINOUS', zone: 'Abyssal Zone', emoji: '🪼', color: '#d896ff' },
+  { min: 251, id: 'rare', title: 'GLEAM', zone: 'Midnight Zone', emoji: '🦑', color: '#ff5c93' },
+  { min: 151, id: 'schooler', title: 'GLIMMER', zone: 'Twilight Zone', emoji: '🐟', color: '#38bdf8' },
+  { min: 0, id: 'plankton', title: 'BARE', zone: 'Sunlit Zone', emoji: '🫧', color: '#94a3b8' }
 ];
 
 export function getRankBand(score) {
