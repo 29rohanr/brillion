@@ -20,7 +20,11 @@ const MEGA_LAZY_KEYS = new Set([
   'football_clubs', 'stadiums', 'basketball_players', 'sports_competitions',
   'world_foods', 'world_dishes', 'world_beverages',
   'places_of_worship', 'historical_events', 'books_novels', 'famous_songs',
-  'skyscrapers'
+  'skyscrapers', 'weather', 'waterfalls', 'volcanoes', 'national_parks',
+  'glaciers', 'archaeological_sites', 'board_games', 'card_games',
+  'music_genres', 'musical_instruments', 'architectural_styles',
+  'mythological_creatures', 'economists', 'psychologists', 'photographers',
+  'voice_actors', 'anime_series', 'wines'
 ]);
 
 const lazyPromises = {};
@@ -35,8 +39,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=63').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=63').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=64').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=64').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -60,7 +64,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       const key = rawKey.startsWith('mega:') ? rawKey.slice(5) : rawKey;
       if (!MEGA_LAZY_KEYS.has(key) || Array.isArray(megaStore[key])) continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=63`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=64`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length >= 100) {
@@ -84,6 +88,24 @@ export function inferWikiBankKey(question) {
   if (question.wikiBank) return question.wikiBank;
   const p = (question.prompt || '').toLowerCase();
 
+  if (p.includes('weather') || p.includes('meteorological')) return 'weather';
+  if (p.includes('waterfall')) return 'waterfalls';
+  if (p.includes('volcano')) return 'volcanoes';
+  if (p.includes('national park')) return 'national_parks';
+  if (p.includes('glacier') || p.includes('fjord')) return 'glaciers';
+  if (p.includes('archaeological site') || p.includes('ancient ruin')) return 'archaeological_sites';
+  if (p.includes('board game')) return 'board_games';
+  if (p.includes('card game')) return 'card_games';
+  if (p.includes('music genre')) return 'music_genres';
+  if (p.includes('musical instrument')) return 'musical_instruments';
+  if (p.includes('architectural style')) return 'architectural_styles';
+  if (p.includes('mythological creature')) return 'mythological_creatures';
+  if (p.includes('economist')) return 'economists';
+  if (p.includes('psychologist') || p.includes('psychiatrist')) return 'psychologists';
+  if (p.includes('sculptor') || p.includes('photographer')) return 'photographers';
+  if (p.includes('voice actor')) return 'voice_actors';
+  if (p.includes('anime tv') || p.includes('anime series')) return 'anime_series';
+  if (p.includes('wine') || p.includes('grape varietal')) return 'wines';
   if (p.includes('skyscraper') || p.includes('tall tower')) return 'skyscrapers';
   if (p.includes('pizza topping')) return 'pizza_toppings';
   if (p.includes('berry or citrus')) return 'berries_citrus';
@@ -259,7 +281,7 @@ export function getWikiEntriesForQuestion(question) {
 
   // Check if a mega-bank exists for this key (either explicit "mega:movies" or matching key like "golf_tournaments")
   const megaKey = key.startsWith('mega:') ? key.slice(5) : key;
-  if (Array.isArray(megaStore[megaKey]) && megaStore[megaKey].length >= 400) {
+  if (Array.isArray(megaStore[megaKey]) && megaStore[megaKey].length >= 80) {
     const arr = megaStore[megaKey];
     const n = arr.length;
     const out = new Array(n);
