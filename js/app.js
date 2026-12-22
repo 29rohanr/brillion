@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=71';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=71';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=71';
-import { BluffingBlightGame } from './blight.js?v=71';
-import { sound } from './sound.js?v=71';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=72';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=72';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=72';
+import { BluffingBlightGame } from './blight.js?v=72';
+import { sound } from './sound.js?v=72';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=71')
+  return fetch('./data/packs.json?v=72')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -817,17 +817,19 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     return;
   }
 
-  // Proportional ocean depth stops continuing from the previous question's diving point!
-  // Plankton 10m | Too Clever 16m | Schooler 30m | Rare 60m | Deep Cut 85m (170m w/ 2x) | Brillion 100m (200m w/ 2x)
+  // Deep scrolling ocean shaft (1,580px tall): ranks are WAY more spread apart, answer zooms fast
+  // while camera follows smoothly and total dive pacing is ~2x slower!
   sound.playSplashDive();
   els.sinkOceanStage.classList.remove('hidden');
+  const camTrack = document.getElementById('sink-camera-track');
+  const stageH = els.sinkOceanStage.clientHeight || 420;
   const sinkStops = [
-    { id: 'plankton',   topPct: 14, meters: 10 },
-    { id: 'too_clever', topPct: 22, meters: 16 },
-    { id: 'schooler',   topPct: 35, meters: 30 },
-    { id: 'rare',       topPct: 56, meters: 60 },
-    { id: 'deep_cut',   topPct: 78, meters: wasBetArmed ? 170 : 85 },
-    { id: 'brillion',   topPct: 95, meters: wasBetArmed ? 200 : 100 }
+    { id: 'plankton',   yPx: 160,  meters: 10 },
+    { id: 'too_clever', yPx: 265,  meters: 16 },
+    { id: 'schooler',   yPx: 480,  meters: 30 },
+    { id: 'rare',       yPx: 910,  meters: 60 },
+    { id: 'deep_cut',   yPx: 1260, meters: wasBetArmed ? 170 : 85 },
+    { id: 'brillion',   yPx: 1470, meters: wasBetArmed ? 200 : 100 }
   ];
 
   const startBanner = `<div class="sink-start-marker mono">CONTINUING FROM ${prevDepth.toLocaleString()}m ▼${wasBetArmed ? ' · ⚓ 2× BET ARMED' : ''}</div>`;
@@ -837,10 +839,14 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     const stepDepthDisplay = s.meters * 10;
     const cumDepth = prevDepth + stepDepthDisplay;
     const betTag = isDoubled ? ' (2×!)' : '';
-    return `<div class="sink-depth-line mono" data-stop="${s.id}" style="top:${s.topPct}%">${t.label} · +${s.meters}m${betTag} → ${cumDepth.toLocaleString()}m</div>`;
+    return `<div class="sink-depth-line mono" data-stop="${s.id}" style="top:${s.yPx}px">${t.label} · +${s.meters}m${betTag} → ${cumDepth.toLocaleString()}m</div>`;
   }).join('');
 
-  els.sinkingAnswerPill.style.top = '7%';
+  if (camTrack) {
+    camTrack.classList.remove('brillion-slow');
+    camTrack.style.transform = 'translateY(0px)';
+  }
+  els.sinkingAnswerPill.style.top = '52px';
   els.sinkingAnswerPill.style.borderColor = '#f45b84';
   els.sinkingAnswerPill.style.boxShadow = '0 0 20px rgba(244, 91, 132, 0.45)';
   els.sinkingAnswerPill.classList.remove('crackling-pill', 'brillion-slow', 'brillion-flash-pill');
@@ -854,11 +860,18 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
     if (tierId === 'brillion' && stop.id === 'brillion') {
       els.sinkingAnswerPill.classList.add('brillion-slow');
+      if (camTrack) camTrack.classList.add('brillion-slow');
     }
 
-    // Bonus dive: push slightly deeper when 2x Pressure Bet or Combo Bonus fires!
-    const extraDip = (step === targetIdx && (betOutcome === 'won' || comboBonus > 0)) ? 3 : 0;
-    els.sinkingAnswerPill.style.top = `${Math.min(98, stop.topPct + extraDip)}%`;
+    // Bonus dive: sink a bit deeper when 2x Pressure Bet or Combo Bonus fires!
+    const extraDipPx = (step === targetIdx && (betOutcome === 'won' || comboBonus > 0)) ? 44 : 0;
+    const targetY = Math.min(1530, stop.yPx + extraDipPx);
+    els.sinkingAnswerPill.style.top = `${targetY}px`;
+    if (camTrack) {
+      const camOffset = Math.max(0, Math.min(1580 - stageH, targetY - stageH * 0.56));
+      camTrack.style.transform = `translateY(-${Math.round(camOffset)}px)`;
+    }
+
     const livePts = step === targetIdx ? earnedPoints : stepTier.points;
     els.hudScore.textContent = String(prevScore + livePts);
     els.hudDepth.textContent = `${((prevScore + livePts) * 10).toLocaleString()}m`;
@@ -867,7 +880,7 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     const lineEl = els.sinkLinesLayer.querySelector(`[data-stop="${stop.id}"]`);
     if (lineEl) lineEl.classList.add('crossed');
 
-    // Crisp rapid tick-tick-tick for every rank passed!
+    // Crisp tick-tick-tick for every rank passed!
     sound.playDescentTick(step);
 
     if (step === targetIdx) {
@@ -875,7 +888,7 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
       els.sinkingAnswerPill.style.boxShadow = `0 0 26px ${stepTier.color}99`;
       if (tierId === 'too_clever') {
         els.sinkingAnswerPill.classList.add('crackling-pill');
-        setTimeout(finalizeReveal, 880);
+        setTimeout(finalizeReveal, 1150);
       } else if (tierId === 'brillion') {
         setTimeout(() => {
           els.sinkingAnswerPill.classList.add('brillion-flash-pill');
@@ -887,10 +900,10 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
           }
           brillionSoundPlayed = true;
           sound.playTier('brillion');
-        }, 260);
-        setTimeout(finalizeReveal, 1080);
+        }, 480);
+        setTimeout(finalizeReveal, 1450);
       } else {
-        setTimeout(finalizeReveal, 230);
+        setTimeout(finalizeReveal, 420);
       }
       return;
     }
@@ -900,12 +913,12 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     const isEnteringTooClever = tierId === 'too_clever' && nextStopId === 'too_clever';
     const isEnteringBrillion = tierId === 'brillion' && nextStopId === 'brillion';
     const delay = isEnteringTooClever
-      ? 360
-      : (isEnteringBrillion ? 380 : 125);
+      ? 560
+      : (isEnteringBrillion ? 680 : 255);
     setTimeout(sinkStep, delay);
   };
 
-  setTimeout(sinkStep, 75);
+  setTimeout(sinkStep, 140);
 }
 
 function advanceQuestion() {

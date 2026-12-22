@@ -719,17 +719,32 @@ html, body {
 .sink-ocean-stage {
   position: relative;
   width: 100%;
-  height: 64vh;
-  min-height: 410px;
-  max-height: 580px;
+  height: 62vh;
+  min-height: 380px;
+  max-height: 540px;
   background: transparent;
   border: none;
-  overflow: visible;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.sink-camera-track {
+  position: relative;
+  width: 100%;
+  height: 1580px;
+  transform: translateY(0px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.sink-camera-track.brillion-slow {
+  transition: transform 0.72s cubic-bezier(0.18, 0.85, 0.25, 1);
 }
 
 .sink-start-marker {
   position: absolute;
-  top: 2%;
+  top: 14px;
   left: 0;
   right: 0;
   text-align: center;
@@ -784,8 +799,8 @@ html, body {
   box-shadow: 0 0 28px rgba(244, 91, 132, 0.55);
   white-space: nowrap;
   max-width: 92%;
-  transition: top 0.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease, box-shadow 0.15s ease;
-  animation: sinkSway 1.2s ease-in-out infinite;
+  transition: top 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+  animation: sinkSway 1.1s ease-in-out infinite;
   z-index: 4;
 }
 
