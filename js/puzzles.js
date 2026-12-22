@@ -1418,47 +1418,24 @@ export const PUZZLES = [
         ]
       },
       {
-        category: 'History & Years',
-        prompt: 'Name a landmark historical year from the 20th century (1901–2000).',
-        hint: 'Enter a 4-digit year (e.g. 1969) known for a major world event.',
+        category: 'Culture & Landmarks',
+        prompt: 'Name a famous museum anywhere in the world.',
+        hint: 'Art, science, history, or natural history museums worldwide.',
+        wikiBank: 'museums',
         answers: [
-          a('1953', 'brillion', [], 'DNA double helix published, Mount Everest summited, and Queen Elizabeth II crowned all in the same spring.'),
-          a('1911', 'deep_cut'),
-          a('1928', 'deep_cut'),
-          a('1962', 'deep_cut'),
-          a('1975', 'deep_cut'),
-          a('1905', 'deep_cut'),
-          a('1933', 'deep_cut'),
-          a('1948', 'deep_cut'),
-          a('1955', 'deep_cut'),
-          a('1984', 'rare'),
-          a('1901', 'rare'),
-          a('1903', 'rare'),
-          a('1912', 'rare'),
-          a('1917', 'rare'),
-          a('1920', 'rare'),
-          a('1929', 'rare'),
-          a('1947', 'rare'),
-          a('1957', 'rare'),
-          a('1960', 'rare'),
-          a('1964', 'rare'),
-          a('1968', 'rare'),
-          a('1973', 'rare'),
-          a('1979', 'rare'),
-          a('1980', 'rare'),
-          a('1986', 'rare'),
-          a('1991', 'rare'),
-          a('1994', 'rare'),
-          a('1997', 'rare'),
-          a('1914', 'schooler'),
-          a('1918', 'schooler'),
-          a('1939', 'schooler'),
-          a('1941', 'schooler'),
-          a('1963', 'schooler'),
-          a('1989', 'schooler'),
-          a('2000', 'schooler'),
-          a('1945', 'plankton'),
-          a('1969', 'plankton')
+          a('Kroller-Muller Museum', 'brillion', ['Kröller-Müller Museum'], 'Hidden inside a Dutch national park, it holds the second-largest Van Gogh collection on Earth.'),
+          a('Pergamon Museum', 'deep_cut'),
+          a('Rijksmuseum', 'deep_cut'),
+          a('Uffizi Gallery', 'deep_cut'),
+          a('Museo del Prado', 'rare'),
+          a('Hermitage Museum', 'rare'),
+          a('Guggenheim Museum', 'rare'),
+          a('Tate Modern', 'rare'),
+          a('Smithsonian', 'schooler'),
+          a('British Museum', 'schooler'),
+          a('Metropolitan Museum of Art', 'schooler', ['The Met']),
+          a('Louvre', 'plankton', ['The Louvre']),
+          a('MoMA', 'plankton', ['Museum of Modern Art'])
         ]
       },
       {
@@ -1779,7 +1756,8 @@ export const PUZZLES = [
         hint: 'Over 40 countries contain the letter M.',
         rule: { type: 'contains_letter', value: 'm' },
         answers: [
-          a('Comoros', 'brillion', [], 'Perfume Islands of the Indian Ocean — One in a Brillion!'),
+          a('Timor-Leste', 'brillion', ['East Timor'], 'One of the youngest nations on Earth, gaining full independence in May 2002.'),
+          a('Comoros', 'deep_cut'),
           a('Marshall Islands', 'deep_cut'),
           a('Mauritania', 'deep_cut'),
           a('Micronesia', 'deep_cut'),
@@ -2085,8 +2063,8 @@ export const PUZZLES = [
         hint: 'Noble gases, halogens, and classic nonmetals (19 elements qualify).',
         rule: { type: 'ends_with_any', value: ['gen', 'on', 'ine'] },
         answers: [
-          a('Astatine', 'brillion', ['At'], 'Radioactive halogen vanishingly rare in nature — 1,000m!'),
-          a('Tennessine', 'deep_cut', ['Ts']),
+          a('Tennessine', 'brillion', ['Ts'], 'Element 117 — synthesized in 2010 and named after Tennessee for Oak Ridge National Laboratory.'),
+          a('Astatine', 'deep_cut', ['At']),
           a('Oganesson', 'deep_cut', ['Og']),
           a('Radon', 'deep_cut', ['Rn']),
           a('Krypton', 'rare', ['Kr']),
@@ -2521,11 +2499,36 @@ export const PUZZLES = [
                           "hint":  "At least 25 sovereign countries contain the letter I.",
                           "answers":  [
                                           {
-                                              "name": "Sao Tome and Principe", "tier": "brillion",
+                                              "name":  "Eswatini",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+                                                              "Swaziland"
+                                                          ],
+                                              "quip":  "One of Africa\u0027s smallest nations, officially renamed from Swaziland to Eswatini in 2018."
+                                          },
+                                          {
+                                              "name":  "Eswatini",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+                                                              "Swaziland"
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Eswatini",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+                                                              "Swaziland"
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Sao Tome and Principe",
+                                              "tier":  "deep_cut",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": "Portuguese explorers sighted these uninhabited Gulf of Guinea islands around 1471; by the 16th century they were the world's top sugar producer."
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "Kiribati",
@@ -2816,11 +2819,12 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "North Macedonia", "tier": "rare",
+                                              "name":  "North Macedonia",
+                                              "tier":  "rare",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": ""
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "Belize",
@@ -3454,12 +3458,36 @@ export const PUZZLES = [
                           "hint":  "Any of the 118 elements containing O.",
                           "answers":  [
                                           {
-                                              "name":  "Praseodymium",
+                                              "name":  "Moscovium",
                                               "tier":  "brillion",
+                                              "aliases":  [
+                                                              "Mc"
+                                                          ],
+                                              "quip":  "Superheavy synthetic element 115, first synthesized in 2003 by a joint Russian-American team in Dubna."
+                                          },
+                                          {
+                                              "name":  "Moscovium",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+                                                              "Mc"
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Moscovium",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+                                                              "Mc"
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Praseodymium",
+                                              "tier":  "deep_cut",
                                               "aliases":  [
                                                               "Pr"
                                                           ],
-                                              "quip":  "Separated from didymium in 1885 by Carl Auer von Welsbach, its name means \"green twin\" — it gives welder's goggles their yellow-green tint."
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "Flerovium",
@@ -3885,11 +3913,12 @@ export const PUZZLES = [
                           "hint":  "PGA, LPGA, and international golf events.",
                           "answers":  [
                                           {
-                                              "name": "Evian Championship", "tier": "brillion",
+                                              "name":  "Evian Championship",
+                                              "tier":  "brillion",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": "Founded in 1994 on the shores of Lake Geneva in France, it became women's golf's fifth official major championship in 2013."
+                                              "quip":  "Founded in 1994 on the shores of Lake Geneva in France, it became women\u0027s golf\u0027s fifth official major championship in 2013."
                                           },
                                           {
                                               "name":  "Scottish Open",
@@ -3916,11 +3945,12 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "Memorial Tournament", "tier": "rare",
+                                              "name":  "Memorial Tournament",
+                                              "tier":  "rare",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": ""
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "Solheim Cup",
@@ -4010,11 +4040,36 @@ export const PUZZLES = [
                           "hint":  "Iconic grab-and-go foods.",
                           "answers":  [
                                           {
-                                              "name": "Vada Pav", "tier": "brillion",
+                                              "name":  "Chorrillana",
+                                              "tier":  "brillion",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": "Invented in 1966 outside Mumbai's Dadar railway station by Ashok Vaidya, this spiced potato fritter in a soft bun became India's ultimate street burger."
+                                              "quip":  "A beloved Valparaiso, Chile street platter of hand-cut fries piled with sliced beef, caramelized onions, and fried eggs."
+                                          },
+                                          {
+                                              "name":  "Chorrillana",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Chorrillana",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Vada Pav",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "Takoyaki",
@@ -4065,11 +4120,12 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "Baozi", "tier": "rare",
+                                              "name":  "Baozi",
+                                              "tier":  "rare",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": ""
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "Samosa",
@@ -4202,19 +4258,21 @@ export const PUZZLES = [
                                       ]
                       },
                       {
-                          "category":  "Calendar \u0026 Years",
-                          "prompt":  "Name a famous leap year in history (divisible by 4, e.g. 2000, 2024).",
-                          "hint":  "Enter a 4-digit leap year.",
+                          "category":  "Arts \u0026 Music",
+                          "prompt":  "Name a famous musical instrument.",
+                          "hint":  "Strings, woodwinds, brass, percussion, or rare folk instruments.",
+                          "wikiBank":  "musical_instruments",
                           "answers":  [
                                           {
-                                              "name": "1584", "tier": "brillion",
+                                              "name":  "Glass Armonica",
+                                              "tier":  "brillion",
                                               "aliases":  [
-
+                                                              "Glass Harmonica"
                                                           ],
-                                              "quip": "The very first leap year observed under Pope Gregory XIII's new Gregorian calendar, introduced in October 1582."
+                                              "quip":  "Invented by Benjamin Franklin in 1761 using nested spinning glass bowls played with wet fingers."
                                           },
                                           {
-                                              "name":  "1604",
+                                              "name":  "Theremin",
                                               "tier":  "deep_cut",
                                               "aliases":  [
 
@@ -4222,7 +4280,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1804",
+                                              "name":  "Hurdy-Gurdy",
                                               "tier":  "deep_cut",
                                               "aliases":  [
 
@@ -4230,7 +4288,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1904",
+                                              "name":  "Erhu",
                                               "tier":  "deep_cut",
                                               "aliases":  [
 
@@ -4238,23 +4296,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1848",
-                                              "tier":  "deep_cut",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1860",
-                                              "tier":  "deep_cut",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1912",
+                                              "name":  "Sitar",
                                               "tier":  "rare",
                                               "aliases":  [
 
@@ -4262,7 +4304,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1936",
+                                              "name":  "Harpsichord",
                                               "tier":  "rare",
                                               "aliases":  [
 
@@ -4270,7 +4312,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1920",
+                                              "name":  "Oboe",
                                               "tier":  "rare",
                                               "aliases":  [
 
@@ -4278,62 +4320,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "1940", "tier": "rare",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip": ""
-                                          },
-                                          {
-                                              "name":  "1948",
-                                              "tier":  "rare",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1944",
-                                              "tier":  "rare",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1776",
-                                              "tier":  "rare",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1960",
-                                              "tier":  "rare",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1964",
-                                              "tier":  "rare",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1976",
-                                              "tier":  "rare",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1968",
+                                              "name":  "Saxophone",
                                               "tier":  "schooler",
                                               "aliases":  [
 
@@ -4341,7 +4328,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1980",
+                                              "name":  "Cello",
                                               "tier":  "schooler",
                                               "aliases":  [
 
@@ -4349,7 +4336,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1988",
+                                              "name":  "Trumpet",
                                               "tier":  "schooler",
                                               "aliases":  [
 
@@ -4357,55 +4344,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1992",
-                                              "tier":  "schooler",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1984",
-                                              "tier":  "schooler",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1996",
-                                              "tier":  "schooler",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "2004",
-                                              "tier":  "schooler",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "2008",
-                                              "tier":  "schooler",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "2012",
-                                              "tier":  "schooler",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "2016",
+                                              "name":  "Piano",
                                               "tier":  "plankton",
                                               "aliases":  [
 
@@ -4413,7 +4352,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "2000",
+                                              "name":  "Guitar",
                                               "tier":  "plankton",
                                               "aliases":  [
 
@@ -4421,15 +4360,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "2020",
-                                              "tier":  "plankton",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "2024",
+                                              "name":  "Violin",
                                               "tier":  "plankton",
                                               "aliases":  [
 
@@ -4444,11 +4375,12 @@ export const PUZZLES = [
                           "hint":  "Pioneers of world architecture.",
                           "answers":  [
                                           {
-                                              "name": "Luis Barragan", "tier": "brillion",
+                                              "name":  "Luis Barragan",
+                                              "tier":  "brillion",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": "Mexican modernist architect who won the 1980 Pritzker Prize for his serene, vividly colored concrete walls and water courtyards."
+                                              "quip":  "Mexican modernist architect who won the 1980 Pritzker Prize for his serene, vividly colored concrete walls and water courtyards."
                                           },
                                           {
                                               "name":  "Tadao Ando",
@@ -4475,11 +4407,12 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "Bjarke Ingels", "tier": "rare",
+                                              "name":  "Bjarke Ingels",
+                                              "tier":  "rare",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": ""
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "Norman Foster",
@@ -4569,11 +4502,12 @@ export const PUZZLES = [
                           "hint":  "Unforgettable antagonists from cinema.",
                           "answers":  [
                                           {
-                                              "name": "Anton Chigurh", "tier": "brillion",
+                                              "name":  "Anton Chigurh",
+                                              "tier":  "brillion",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": "Javier Bardem's chilling hitman in No Country for Old Men (2007) was rated by forensic psychiatrists as cinema's most realistic psychopath."
+                                              "quip":  "Javier Bardem\u0027s chilling hitman in No Country for Old Men (2007) was rated by forensic psychiatrists as cinema\u0027s most realistic psychopath."
                                           },
                                           {
                                               "name":  "Nurse Ratched",
@@ -4624,11 +4558,12 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name": "Agent Smith", "tier": "rare",
+                                              "name":  "Agent Smith",
+                                              "tier":  "rare",
                                               "aliases":  [
 
                                                           ],
-                                              "quip": ""
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "Sauron",
@@ -4758,6 +4693,30 @@ export const PUZZLES = [
                           "hint":  "At least 25 sovereign countries contain the letter L.",
                           "answers":  [
                                           {
+                                              "name":  "Equatorial Guinea",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "The only sovereign nation in Africa where Spanish is an official language."
+                                          },
+                                          {
+                                              "name":  "Equatorial Guinea",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Equatorial Guinea",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
                                               "name":  "Tuvalu",
                                               "tier":  "deep_cut",
                                               "aliases":  [
@@ -4807,11 +4766,11 @@ export const PUZZLES = [
                                           },
                                           {
                                               "name":  "Solomon Islands",
-                                              "tier":  "brillion",
+                                              "tier":  "deep_cut",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "An ultra-niche pick in Geography — only the deepest divers think of Solomon Islands!"
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "Seychelles",
@@ -5253,12 +5212,36 @@ export const PUZZLES = [
                           "hint":  "96 valid elements!",
                           "answers":  [
                                           {
-                                              "name":  "Praseodymium",
+                                              "name":  "Protactinium",
                                               "tier":  "brillion",
+                                              "aliases":  [
+                                                              "Pa"
+                                                          ],
+                                              "quip":  "Element 91 — one of the rarest and most expensive naturally occurring radioactive elements on Earth."
+                                          },
+                                          {
+                                              "name":  "Protactinium",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+                                                              "Pa"
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Protactinium",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+                                                              "Pa"
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Praseodymium",
+                                              "tier":  "deep_cut",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Separated from didymium in 1885, its name means \"green twin\" — used in welder\u0027s goggles."
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "Ytterbium",
@@ -5529,6 +5512,30 @@ export const PUZZLES = [
                           "wikiBank":  "world_foods",
                           "answers":  [
                                           {
+                                              "name":  "Fanesca",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "A rich Ecuadorian Holy Week soup traditionally cooked with 12 grains and salted cod, symbolizing the Twelve Apostles."
+                                          },
+                                          {
+                                              "name":  "Fanesca",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Fanesca",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
                                               "name":  "Vada Pav",
                                               "tier":  "deep_cut",
                                               "aliases":  [
@@ -5538,11 +5545,11 @@ export const PUZZLES = [
                                           },
                                           {
                                               "name":  "Chaat",
-                                              "tier":  "brillion",
+                                              "tier":  "schooler",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "An ultra-niche pick in Food \u0026 Drink — only the deepest divers think of Chaat!"
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "Takoyaki",
@@ -5667,29 +5674,29 @@ export const PUZZLES = [
                                       ]
                       },
                       {
-                          "category":  "Dates \u0026 Holidays",
-                          "prompt":  "Name a leap year in history (divisible by 4, e.g. 2000, 2024).",
-                          "hint":  "5,000+ valid Gregorian leap years.",
-                          "wikiBank":  "leap_years",
+                          "category":  "Myth \u0026 Folklore",
+                          "prompt":  "Name a famous mythological creature or legendary beast.",
+                          "hint":  "Beings from Greek, Norse, Asian, Celtic, or world folklore.",
+                          "wikiBank":  "mythological_creatures",
                           "answers":  [
                                           {
-                                              "name":  "1584",
-                                              "tier":  "deep_cut",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1776",
+                                              "name":  "Bakunawa",
                                               "tier":  "brillion",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "An ultra-niche pick in Dates \u0026 Holidays — only the deepest divers think of 1776!"
+                                              "quip":  "A colossal moon-eating sea serpent dragon from Philippine mythology blamed for lunar eclipses."
                                           },
                                           {
-                                              "name":  "1804",
+                                              "name":  "Qilin",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+                                                              "Kirin"
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Simurgh",
                                               "tier":  "deep_cut",
                                               "aliases":  [
 
@@ -5697,7 +5704,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1848",
+                                              "name":  "Selkie",
                                               "tier":  "deep_cut",
                                               "aliases":  [
 
@@ -5705,15 +5712,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1904",
-                                              "tier":  "deep_cut",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1936",
+                                              "name":  "Manticore",
                                               "tier":  "rare",
                                               "aliases":  [
 
@@ -5721,7 +5720,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1944",
+                                              "name":  "Banshee",
                                               "tier":  "rare",
                                               "aliases":  [
 
@@ -5729,7 +5728,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1948",
+                                              "name":  "Basilisk",
                                               "tier":  "rare",
                                               "aliases":  [
 
@@ -5737,15 +5736,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1964",
-                                              "tier":  "rare",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "1968",
+                                              "name":  "Griffin",
                                               "tier":  "schooler",
                                               "aliases":  [
 
@@ -5753,7 +5744,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1984",
+                                              "name":  "Minotaur",
                                               "tier":  "schooler",
                                               "aliases":  [
 
@@ -5761,7 +5752,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "1996",
+                                              "name":  "Pegasus",
                                               "tier":  "schooler",
                                               "aliases":  [
 
@@ -5769,15 +5760,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "2008",
-                                              "tier":  "schooler",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "2000",
+                                              "name":  "Dragon",
                                               "tier":  "plankton",
                                               "aliases":  [
 
@@ -5785,7 +5768,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "2016",
+                                              "name":  "Unicorn",
                                               "tier":  "plankton",
                                               "aliases":  [
 
@@ -5793,15 +5776,7 @@ export const PUZZLES = [
                                               "quip":  ""
                                           },
                                           {
-                                              "name":  "2020",
-                                              "tier":  "plankton",
-                                              "aliases":  [
-
-                                                          ],
-                                              "quip":  ""
-                                          },
-                                          {
-                                              "name":  "2024",
+                                              "name":  "Phoenix",
                                               "tier":  "plankton",
                                               "aliases":  [
 
@@ -5953,12 +5928,36 @@ export const PUZZLES = [
                           "wikiBank":  "movies",
                           "answers":  [
                                           {
-                                              "name":  "Stalker",
+                                              "name":  "Satantango",
                                               "tier":  "brillion",
+                                              "aliases":  [
+                                                              "Sátántangó"
+                                                          ],
+                                              "quip":  "Bela Tarr\u0027s hypnotic 7-hour 1994 Hungarian black-and-white masterpiece filmed in long unbroken tracking shots."
+                                          },
+                                          {
+                                              "name":  "Satantango",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+                                                              "Sátántangó"
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Satantango",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+                                                              "Sátántangó"
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Stalker",
+                                              "tier":  "deep_cut",
                                               "aliases":  [
 
                                                           ],
-                                              "quip":  "Andrei Tarkovsky\u0027s 1979 sci-fi masterpiece had to be shot almost entirely twice after a Moscow lab accidentally ruined the first negative."
+                                              "quip":  ""
                                           },
                                           {
                                               "name":  "In the Mood for Love",
