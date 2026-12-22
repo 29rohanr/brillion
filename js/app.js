@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=80';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=80';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=80';
-import { BluffingBlightGame } from './blight.js?v=80';
-import { sound } from './sound.js?v=80';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=81';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=81';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=81';
+import { BluffingBlightGame } from './blight.js?v=81';
+import { sound } from './sound.js?v=81';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=80')
+  return fetch('./data/packs.json?v=81')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -1015,13 +1015,14 @@ function finishPuzzle() {
   const newLvl = getLevelInfo(getLifetimeScore(state.save)).current.level;
   state.justLeveledUp = newLvl > prevLvl;
 
-  // Record score into per-Brillion distribution log so this puzzle's Bell Curve shifts dynamically!
+  // Record score globally across ALL players & devices (and locally as instant fallback)!
   recordPuzzleScore(pid, state.score);
+  const globalSubmitPromise = recordGlobalPuzzleScore(pid, state.score);
 
   persistSave(state.save);
   updateHeaderLevelPill();
   updateLandingButtonLabel();
-  renderSummary();
+  renderSummary(globalSubmitPromise);
 }
 
 function updateHeaderLevelPill() {
@@ -1036,7 +1037,7 @@ function updateHeaderLevelPill() {
 // SUMMARY & ARCHIVE & STATS
 // ============================================================================
 
-async function renderSummary() {
+async function renderSummary(pendingGlobalSubmit = null) {
   await preloadPuzzleMegaBanks(state.activePuzzle);
   switchView('summary');
   updateOceanDepth(state.score);
@@ -1070,8 +1071,8 @@ async function renderSummary() {
     els.levelUpBanner.classList.add('hidden');
   }
 
-  // Render dynamic per-Brillion Score Distribution Bell Curve (shifts to actual average; defaults to 350 if none yet!)
-  renderScoreBellCurve(state.score, puzzle.id);
+  // Render live Global Score Distribution Bell Curve across ALL players & devices (defaults to 350 if none yet!)
+  renderScoreBellCurve(state.score, puzzle.id, pendingGlobalSubmit);
 
   els.summaryBreakdown.innerHTML = '';
   state.results.forEach((r, idx) => {
@@ -1228,6 +1229,56 @@ async function renderSummary() {
 }
 
 const PUZZLE_SCORES_KEY = 'brillion_puzzle_scores_v1';
+const GLOBAL_SCORES_NS = 'brillion-scores-29rohanr-v1';
+const SCORE_BUCKET_MIDS = [50, 150, 250, 350, 450, 550, 650, 750, 850, 955];
+
+function scoreToBucket(score) {
+  const s = Math.max(0, Math.min(1010, Math.round(Number(score) || 0)));
+  return Math.min(9, Math.floor(s / 100));
+}
+
+function sanitizePid(puzzleId) {
+  return String(puzzleId || '0').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 36) || '0';
+}
+
+function recordGlobalPuzzleScore(puzzleId, score) {
+  const pid = sanitizePid(puzzleId);
+  const b = scoreToBucket(score);
+  return fetch(`https://abacus.jasoncameron.dev/hit/${GLOBAL_SCORES_NS}/p-${pid}-b${b}`)
+    .then(r => (r.ok ? r.json() : null))
+    .catch(() => null);
+}
+
+async function fetchGlobalPuzzleStats(puzzleId) {
+  const pid = sanitizePid(puzzleId);
+  try {
+    const counts = await Promise.all(
+      SCORE_BUCKET_MIDS.map((_, idx) =>
+        fetch(`https://abacus.jasoncameron.dev/get/${GLOBAL_SCORES_NS}/p-${pid}-b${idx}`)
+          .then(r => (r.ok ? r.json() : null))
+          .then(d => (d && typeof d.value === 'number' && d.value > 0 ? d.value : 0))
+          .catch(() => 0)
+      )
+    );
+    const totalPlays = counts.reduce((a, c) => a + c, 0);
+    if (totalPlays <= 0) return null;
+    let sum = 0;
+    let sumSq = 0;
+    for (let i = 0; i < counts.length; i++) {
+      sum += counts[i] * SCORE_BUCKET_MIDS[i];
+      sumSq += counts[i] * SCORE_BUCKET_MIDS[i] * SCORE_BUCKET_MIDS[i];
+    }
+    const mean = sum / totalPlays;
+    const variance = totalPlays >= 2 ? Math.max(0, (sumSq / totalPlays) - mean * mean) : 22500;
+    return {
+      totalPlays,
+      mean: Math.max(60, Math.min(950, Math.round(mean))),
+      sd: Math.max(85, Math.min(200, Math.round(Math.sqrt(variance) || 145)))
+    };
+  } catch (_) {
+    return null;
+  }
+}
 
 function getPuzzleScoreLog(puzzleId) {
   try {
@@ -1248,31 +1299,14 @@ function recordPuzzleScore(puzzleId, score) {
   } catch (_) {}
 }
 
-function renderScoreBellCurve(score, puzzleId) {
+function drawBellCurveSvg(score, mean, sd, labelText) {
   const wrap = document.getElementById('bell-curve-svg-wrap');
   const pctEl = document.getElementById('bell-percentile');
   const peakLabelEl = document.getElementById('bell-peak-label');
   if (!wrap) return;
 
   const maxScore = 1010;
-  const history = getPuzzleScoreLog(puzzleId);
-  let mean = 350;
-  let sd = 150;
-
-  if (history.length > 0) {
-    const sum = history.reduce((acc, v) => acc + v, 0);
-    mean = Math.max(60, Math.min(maxScore - 60, Math.round(sum / history.length)));
-    if (history.length >= 2) {
-      const variance = history.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / history.length;
-      sd = Math.max(85, Math.min(200, Math.round(Math.sqrt(variance) || 140)));
-    }
-  }
-
-  if (peakLabelEl) {
-    peakLabelEl.textContent = history.length > 0
-      ? `AVG ${mean} (${history.length} ${history.length === 1 ? 'dive' : 'dives'})`
-      : `AVG 350 (baseline)`;
-  }
+  if (peakLabelEl) peakLabelEl.textContent = labelText;
 
   const W = 360;
   const H = 92;
@@ -1297,7 +1331,6 @@ function renderScoreBellCurve(score, puzzleId) {
   const ux = (clamped / maxScore) * W;
   const uy = baseY - gaussian(clamped) * amp;
   const z = (clamped - mean) / sd;
-  // Abramowitz & Stegun fast erf approximation
   const erf = (v) => {
     const sign = v < 0 ? -1 : 1;
     const a = Math.abs(v);
@@ -1332,6 +1365,36 @@ function renderScoreBellCurve(score, puzzleId) {
       <text x="${labelX.toFixed(1)}" y="11" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">YOU · ${score}</text>
     </svg>
   `;
+}
+
+async function renderScoreBellCurve(score, puzzleId, pendingGlobalSubmit = null) {
+  // 1. Instant initial render using local history (or 350 baseline) while global stats load
+  const history = getPuzzleScoreLog(puzzleId);
+  let mean = 350;
+  let sd = 150;
+  if (history.length > 0) {
+    const sum = history.reduce((acc, v) => acc + v, 0);
+    mean = Math.max(60, Math.min(950, Math.round(sum / history.length)));
+    if (history.length >= 2) {
+      const variance = history.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / history.length;
+      sd = Math.max(85, Math.min(200, Math.round(Math.sqrt(variance) || 140)));
+    }
+  }
+  drawBellCurveSvg(score, mean, sd, 'SYNCING GLOBAL AVG...');
+
+  // 2. Wait for this player's global score submit (if any), then load REAL global average across ALL devices!
+  if (pendingGlobalSubmit) {
+    try { await pendingGlobalSubmit; } catch (_) {}
+  }
+  const globalStats = await fetchGlobalPuzzleStats(puzzleId);
+  if (globalStats && globalStats.totalPlays > 0) {
+    const pWord = globalStats.totalPlays === 1 ? 'player' : 'players';
+    drawBellCurveSvg(score, globalStats.mean, globalStats.sd, `GLOBAL AVG ${globalStats.mean} (${globalStats.totalPlays} ${pWord})`);
+  } else if (history.length > 0) {
+    drawBellCurveSvg(score, mean, sd, `AVG ${mean} (${history.length} local)`);
+  } else {
+    drawBellCurveSvg(score, 350, 150, 'AVG 350 (baseline)');
+  }
 }
 
 function copyShareResults() {
