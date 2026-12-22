@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=72';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=72';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=72';
-import { BluffingBlightGame } from './blight.js?v=72';
-import { sound } from './sound.js?v=72';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=73';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=73';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=73';
+import { BluffingBlightGame } from './blight.js?v=73';
+import { sound } from './sound.js?v=73';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=72')
+  return fetch('./data/packs.json?v=73')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -966,6 +966,9 @@ function finishPuzzle() {
   const newLvl = getLevelInfo(getLifetimeScore(state.save)).current.level;
   state.justLeveledUp = newLvl > prevLvl;
 
+  // Record score into per-Brillion distribution log so this puzzle's Bell Curve shifts dynamically!
+  recordPuzzleScore(pid, state.score);
+
   persistSave(state.save);
   updateHeaderLevelPill();
   updateLandingButtonLabel();
@@ -1018,8 +1021,8 @@ async function renderSummary() {
     els.levelUpBanner.classList.add('hidden');
   }
 
-  // Render Score Distribution Bell Curve (peak at most common score ~340, glowing marker at player's score!)
-  renderScoreBellCurve(state.score);
+  // Render dynamic per-Brillion Score Distribution Bell Curve (shifts to actual average; defaults to 350 if none yet!)
+  renderScoreBellCurve(state.score, puzzle.id);
 
   els.summaryBreakdown.innerHTML = '';
   state.results.forEach((r, idx) => {
@@ -1175,14 +1178,53 @@ async function renderSummary() {
   });
 }
 
-function renderScoreBellCurve(score) {
+const PUZZLE_SCORES_KEY = 'brillion_puzzle_scores_v1';
+
+function getPuzzleScoreLog(puzzleId) {
+  try {
+    const all = JSON.parse(localStorage.getItem(PUZZLE_SCORES_KEY) || '{}');
+    return Array.isArray(all[puzzleId]) ? all[puzzleId] : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function recordPuzzleScore(puzzleId, score) {
+  try {
+    const all = JSON.parse(localStorage.getItem(PUZZLE_SCORES_KEY) || '{}');
+    if (!Array.isArray(all[puzzleId])) all[puzzleId] = [];
+    all[puzzleId].push(Number(score) || 0);
+    if (all[puzzleId].length > 500) all[puzzleId] = all[puzzleId].slice(-500);
+    localStorage.setItem(PUZZLE_SCORES_KEY, JSON.stringify(all));
+  } catch (_) {}
+}
+
+function renderScoreBellCurve(score, puzzleId) {
   const wrap = document.getElementById('bell-curve-svg-wrap');
   const pctEl = document.getElementById('bell-percentile');
+  const peakLabelEl = document.getElementById('bell-peak-label');
   if (!wrap) return;
 
   const maxScore = 1010;
-  const mean = 340;
-  const sd = 155;
+  const history = getPuzzleScoreLog(puzzleId);
+  let mean = 350;
+  let sd = 150;
+
+  if (history.length > 0) {
+    const sum = history.reduce((acc, v) => acc + v, 0);
+    mean = Math.max(60, Math.min(maxScore - 60, Math.round(sum / history.length)));
+    if (history.length >= 2) {
+      const variance = history.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / history.length;
+      sd = Math.max(85, Math.min(200, Math.round(Math.sqrt(variance) || 140)));
+    }
+  }
+
+  if (peakLabelEl) {
+    peakLabelEl.textContent = history.length > 0
+      ? `AVG ${mean} (${history.length} ${history.length === 1 ? 'dive' : 'dives'})`
+      : `AVG 350 (baseline)`;
+  }
+
   const W = 360;
   const H = 92;
   const baseY = 82;
