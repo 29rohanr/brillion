@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=77';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=77';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=77';
-import { BluffingBlightGame } from './blight.js?v=77';
-import { sound } from './sound.js?v=77';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=78';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=78';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=78';
+import { BluffingBlightGame } from './blight.js?v=78';
+import { sound } from './sound.js?v=78';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=77')
+  return fetch('./data/packs.json?v=78')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -830,21 +830,30 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     return;
   }
 
-  // Tall 1,580px Sky Ascent Shaft: starts at barren ground (bottom) and rises UPWARD into the bright cosmos!
+  // True proportional Sky Ascent Shaft:
+  // Normal: 1,580px (0m -> 100m at ~14px/m).
+  // 2x Sky Bet armed: 3,020px so Starlight (+170m) & Brillion (+200m) soar proportionally WAY higher above Aurora (+60m)!
   sound.playSplashDive();
   els.sinkOceanStage.classList.remove('hidden');
   const camTrack = document.getElementById('sink-camera-track');
   const stageH = els.sinkOceanStage.clientHeight || 420;
+  const pxPerMeter = 14;
+  const trackH = wasBetArmed ? 3020 : 1580;
+  const startY = trackH - 65;
   const sinkStops = [
-    { id: 'plankton',   yPx: 1420, meters: 10 },
-    { id: 'too_clever', yPx: 1315, meters: 16 },
-    { id: 'schooler',   yPx: 1100, meters: 30 },
-    { id: 'rare',       yPx: 670,  meters: 60 },
-    { id: 'deep_cut',   yPx: 320,  meters: wasBetArmed ? 170 : 85 },
-    { id: 'brillion',   yPx: 110,  meters: wasBetArmed ? 200 : 100 }
-  ];
+    { id: 'plankton',   meters: 10 },
+    { id: 'too_clever', meters: 16 },
+    { id: 'schooler',   meters: 30 },
+    { id: 'rare',       meters: 60 },
+    { id: 'deep_cut',   meters: wasBetArmed ? 170 : 85 },
+    { id: 'brillion',   meters: wasBetArmed ? 200 : 100 }
+  ].map(s => ({ ...s, yPx: Math.round(startY - s.meters * pxPerMeter) }));
 
-  const startBanner = `<div class="sink-start-marker mono">LAUNCHING FROM ${prevDepth.toLocaleString()}m ▲${wasBetArmed ? ' · 🚀 2× BET ARMED' : ''}</div>`;
+  if (camTrack) {
+    camTrack.style.height = `${trackH}px`;
+  }
+
+  const startBanner = `<div class="sink-start-marker mono" style="top:${trackH - 42}px">LAUNCHING FROM ${prevDepth.toLocaleString()}m ▲${wasBetArmed ? ' · 🚀 2× BET ARMED' : ''}</div>`;
   els.sinkLinesLayer.innerHTML = startBanner + sinkStops.map(s => {
     const t = TIERS[s.id];
     const isDoubled = wasBetArmed && (s.id === 'deep_cut' || s.id === 'brillion');
@@ -871,7 +880,6 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     els.sinkingAnswerPill.style.filter = `brightness(${boostedBright.toFixed(2)})`;
   };
 
-  const startY = 1515;
   const targetIdx = sinkStops.findIndex(s => s.id === tierId);
   const targetStop = sinkStops[targetIdx];
   const extraLiftPx = (betOutcome === 'won' || comboBonus > 0) ? 44 : 0;
@@ -879,7 +887,7 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
 
   if (camTrack) {
     camTrack.classList.remove('brillion-slow');
-    const initCam = Math.max(0, Math.min(1580 - stageH, startY - stageH * 0.65));
+    const initCam = Math.max(0, Math.min(trackH - stageH, startY - stageH * 0.65));
     camTrack.style.transform = `translateY(-${initCam.toFixed(1)}px)`;
   }
   applyPillZoneGlow('plankton', 0);
@@ -891,14 +899,15 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
   let lastTs = null;
   let nextCrossIdx = 0;
   let activeZoneId = 'plankton';
+  const maxClimbSpan = Math.max(1350, startY - 120);
 
   const animateContinuousAscent = (ts) => {
     if (lastTs === null) lastTs = ts;
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
 
-    const heightFactor = Math.min(1, (startY - curY) / 1350);
-    let speed = 255 + heightFactor * 430;
+    const heightFactor = Math.min(1, (startY - curY) / maxClimbSpan);
+    let speed = 255 + heightFactor * (wasBetArmed ? 720 : 430);
     const distLeft = curY - endY;
     if (tierId === 'brillion' && distLeft < 190) {
       speed = Math.max(130, speed * (distLeft / 190));
@@ -912,7 +921,7 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     els.sinkingAnswerPill.style.top = `${curY.toFixed(1)}px`;
 
     if (camTrack) {
-      const camOffset = Math.max(0, Math.min(1580 - stageH, curY - stageH * 0.46));
+      const camOffset = Math.max(0, Math.min(trackH - stageH, curY - stageH * 0.46));
       camTrack.style.transform = `translateY(-${camOffset.toFixed(1)}px)`;
     }
 
