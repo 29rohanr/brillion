@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=69';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=69';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=69';
-import { BluffingBlightGame } from './blight.js?v=69';
-import { sound } from './sound.js?v=69';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=70';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=70';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=70';
+import { BluffingBlightGame } from './blight.js?v=70';
+import { sound } from './sound.js?v=70';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=69')
+  return fetch('./data/packs.json?v=70')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -699,6 +699,7 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
   const comboBonus = state.deepCombo >= 2 ? (state.deepCombo - 1) * 10 : 0;
 
   // Original Brillion Pressure Bet (2x Risk/Reward once per dive — requires Deep Cut or Brillion!)
+  const wasBetArmed = Boolean(state.pressureBetArmed);
   const isBetWin = tierId === 'deep_cut' || tierId === 'brillion';
   let earnedPoints = tier.points;
   let betOutcome = null; // 'won' | 'crushed' | null
@@ -816,25 +817,30 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     return;
   }
 
-  // ALWAYS keep TOO CLEVER · 15 on the sinking ocean ladder (even if the prompt has 0 Too Clever answers!)
+  // Proportional ocean depth stops continuing from the previous question's diving point!
+  // Plankton 10m | Too Clever 16m | Schooler 30m | Rare 60m | Deep Cut 85m (170m w/ 2x) | Brillion 100m (200m w/ 2x)
   sound.playSplashDive();
   els.sinkOceanStage.classList.remove('hidden');
   const sinkStops = [
-    { id: 'plankton',   topPct: 16 },
-    { id: 'too_clever', topPct: 29 },
-    { id: 'schooler',   topPct: 45 },
-    { id: 'rare',       topPct: 62 },
-    { id: 'deep_cut',   topPct: 77 },
-    { id: 'brillion',   topPct: 90 }
+    { id: 'plankton',   topPct: 14, meters: 10 },
+    { id: 'too_clever', topPct: 22, meters: 16 },
+    { id: 'schooler',   topPct: 35, meters: 30 },
+    { id: 'rare',       topPct: 56, meters: 60 },
+    { id: 'deep_cut',   topPct: 78, meters: wasBetArmed ? 170 : 85 },
+    { id: 'brillion',   topPct: 95, meters: wasBetArmed ? 200 : 100 }
   ];
 
-  // Draw dashed depth lines for each rank
-  els.sinkLinesLayer.innerHTML = sinkStops.map(s => {
+  const startBanner = `<div class="sink-start-marker mono">CONTINUING FROM ${prevDepth.toLocaleString()}m ▼${wasBetArmed ? ' · ⚓ 2× BET ARMED' : ''}</div>`;
+  els.sinkLinesLayer.innerHTML = startBanner + sinkStops.map(s => {
     const t = TIERS[s.id];
-    return `<div class="sink-depth-line mono" data-stop="${s.id}" style="top:${s.topPct}%">${t.label} · ${t.points}</div>`;
+    const isDoubled = wasBetArmed && (s.id === 'deep_cut' || s.id === 'brillion');
+    const stepDepthDisplay = s.meters * 10;
+    const cumDepth = prevDepth + stepDepthDisplay;
+    const betTag = isDoubled ? ' (2×!)' : '';
+    return `<div class="sink-depth-line mono" data-stop="${s.id}" style="top:${s.topPct}%">${t.label} · +${s.meters}m${betTag} → ${cumDepth.toLocaleString()}m</div>`;
   }).join('');
 
-  els.sinkingAnswerPill.style.top = '6%';
+  els.sinkingAnswerPill.style.top = '7%';
   els.sinkingAnswerPill.style.borderColor = '#f45b84';
   els.sinkingAnswerPill.style.boxShadow = '0 0 20px rgba(244, 91, 132, 0.45)';
   els.sinkingAnswerPill.classList.remove('crackling-pill', 'brillion-slow', 'brillion-flash-pill');
@@ -850,15 +856,18 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
       els.sinkingAnswerPill.classList.add('brillion-slow');
     }
 
-    els.sinkingAnswerPill.style.top = `${stop.topPct}%`;
-    els.hudScore.textContent = String(prevScore + stepTier.points);
-    els.hudDepth.textContent = `${(prevDepth + stepTier.depth).toLocaleString()}m`;
-    updateOceanDepth(prevScore + stepTier.points);
+    // Bonus dive: push slightly deeper when 2x Pressure Bet or Combo Bonus fires!
+    const extraDip = (step === targetIdx && (betOutcome === 'won' || comboBonus > 0)) ? 3 : 0;
+    els.sinkingAnswerPill.style.top = `${Math.min(98, stop.topPct + extraDip)}%`;
+    const livePts = step === targetIdx ? earnedPoints : stepTier.points;
+    els.hudScore.textContent = String(prevScore + livePts);
+    els.hudDepth.textContent = `${((prevScore + livePts) * 10).toLocaleString()}m`;
+    updateOceanDepth(prevScore + livePts);
 
     const lineEl = els.sinkLinesLayer.querySelector(`[data-stop="${stop.id}"]`);
     if (lineEl) lineEl.classList.add('crossed');
 
-    // Tick-tick-tick for every rank passed!
+    // Crisp rapid tick-tick-tick for every rank passed!
     sound.playDescentTick(step);
 
     if (step === targetIdx) {
@@ -866,9 +875,8 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
       els.sinkingAnswerPill.style.boxShadow = `0 0 26px ${stepTier.color}99`;
       if (tierId === 'too_clever') {
         els.sinkingAnswerPill.classList.add('crackling-pill');
-        setTimeout(finalizeReveal, 1150);
+        setTimeout(finalizeReveal, 880);
       } else if (tierId === 'brillion') {
-        // Dramatic golden slowdown, bright flash, and epic Brillion fanfare!
         setTimeout(() => {
           els.sinkingAnswerPill.classList.add('brillion-flash-pill');
           const flash = document.getElementById('brillion-flash-overlay');
@@ -879,10 +887,10 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
           }
           brillionSoundPlayed = true;
           sound.playTier('brillion');
-        }, 420);
-        setTimeout(finalizeReveal, 1450);
+        }, 260);
+        setTimeout(finalizeReveal, 1080);
       } else {
-        setTimeout(finalizeReveal, 380);
+        setTimeout(finalizeReveal, 230);
       }
       return;
     }
@@ -890,14 +898,14 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     step += 1;
     const nextStopId = sinkStops[step]?.id;
     const isEnteringTooClever = tierId === 'too_clever' && nextStopId === 'too_clever';
-    const isApproachingBrillion = tierId === 'brillion' && (nextStopId === 'deep_cut' || nextStopId === 'brillion');
+    const isEnteringBrillion = tierId === 'brillion' && nextStopId === 'brillion';
     const delay = isEnteringTooClever
-      ? 560
-      : (isApproachingBrillion ? (nextStopId === 'brillion' ? 680 : 440) : (230 + step * 35));
+      ? 360
+      : (isEnteringBrillion ? 380 : 125);
     setTimeout(sinkStep, delay);
   };
 
-  setTimeout(sinkStep, tierId === 'too_clever' ? 280 : 130);
+  setTimeout(sinkStep, 75);
 }
 
 function advanceQuestion() {
@@ -996,6 +1004,9 @@ async function renderSummary() {
   } else {
     els.levelUpBanner.classList.add('hidden');
   }
+
+  // Render Score Distribution Bell Curve (peak at most common score ~340, glowing marker at player's score!)
+  renderScoreBellCurve(state.score);
 
   els.summaryBreakdown.innerHTML = '';
   state.results.forEach((r, idx) => {
@@ -1149,6 +1160,74 @@ async function renderSummary() {
     item.appendChild(drawer);
     els.summaryBreakdown.appendChild(item);
   });
+}
+
+function renderScoreBellCurve(score) {
+  const wrap = document.getElementById('bell-curve-svg-wrap');
+  const pctEl = document.getElementById('bell-percentile');
+  if (!wrap) return;
+
+  const maxScore = 1010;
+  const mean = 340;
+  const sd = 155;
+  const W = 360;
+  const H = 92;
+  const baseY = 82;
+  const amp = 62;
+
+  const gaussian = (x) => Math.exp(-0.5 * Math.pow((x - mean) / sd, 2));
+
+  // Build smooth SVG path for the bell curve
+  const pts = [];
+  for (let i = 0; i <= 72; i++) {
+    const s = (i / 72) * maxScore;
+    const px = (s / maxScore) * W;
+    const py = baseY - gaussian(s) * amp;
+    pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+  }
+  const linePath = `M ${pts.join(' L ')}`;
+  const areaPath = `M 0,${baseY} L ${pts.join(' L ')} L ${W},${baseY} Z`;
+
+  // Player marker position + normal CDF percentile
+  const clamped = Math.max(0, Math.min(maxScore, score));
+  const ux = (clamped / maxScore) * W;
+  const uy = baseY - gaussian(clamped) * amp;
+  const z = (clamped - mean) / sd;
+  // Abramowitz & Stegun fast erf approximation
+  const erf = (v) => {
+    const sign = v < 0 ? -1 : 1;
+    const a = Math.abs(v);
+    const t = 1 / (1 + 0.3275911 * a);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a);
+    return sign * y;
+  };
+  const cdf = 0.5 * (1 + erf(z / Math.SQRT2));
+  const topPct = Math.max(1, Math.min(99, Math.round((1 - cdf) * 100)));
+  if (pctEl) {
+    pctEl.textContent = score >= 750 ? `🌟 Top ${topPct}% · Elite Diver!` : `Top ${topPct}% of divers`;
+  }
+
+  const peakX = (mean / maxScore) * W;
+  const labelX = Math.max(34, Math.min(W - 34, ux));
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Score distribution bell curve">
+      <defs>
+        <linearGradient id="bellGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#64748b" stop-opacity="0.35"/>
+          <stop offset="34%" stop-color="#38bdf8" stop-opacity="0.55"/>
+          <stop offset="65%" stop-color="#c084fc" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.7"/>
+        </linearGradient>
+      </defs>
+      <path d="${areaPath}" fill="url(#bellGrad)" />
+      <path d="${linePath}" fill="none" stroke="#7dd3fc" stroke-width="2" />
+      <line x1="${peakX.toFixed(1)}" y1="20" x2="${peakX.toFixed(1)}" y2="${baseY}" stroke="rgba(125,211,252,0.35)" stroke-dasharray="3 3" stroke-width="1" />
+      <line x1="${ux.toFixed(1)}" y1="14" x2="${ux.toFixed(1)}" y2="${baseY}" stroke="#f45b84" stroke-width="2.5" />
+      <circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="4.5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.5" />
+      <text x="${labelX.toFixed(1)}" y="11" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace">YOU · ${score}</text>
+    </svg>
+  `;
 }
 
 function copyShareResults() {

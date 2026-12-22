@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=69" />
+  <link rel="stylesheet" href="styles.css?v=70" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
@@ -234,6 +234,18 @@
             </div>
             <div class="level-bar-track">
               <div id="summary-level-fill" class="level-bar-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Score Distribution Bell Curve -->
+          <div id="summary-bell-box" class="summary-bell-box">
+            <div class="bell-header">
+              <span class="bell-title">📊 DIVER SCORE DISTRIBUTION</span>
+              <span id="bell-percentile" class="bell-percentile mono">Top 50%</span>
+            </div>
+            <div id="bell-curve-svg-wrap" class="bell-curve-svg-wrap"></div>
+            <div class="bell-axis mono">
+              <span>0</span><span>250</span><span class="cyan-text">~340 (Peak)</span><span>700</span><span class="gold-text">1,010</span>
             </div>
           </div>
         </div>
@@ -506,7 +518,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=69"></script>
+  <script type="module" src="js/app.js?v=70"></script>
   <script data-goatcounter="https://hilolaitn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
