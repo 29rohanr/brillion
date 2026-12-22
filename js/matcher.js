@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=64';
-import { getWikiEntriesForQuestion } from './wiki.js?v=64';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=65';
+import { getWikiEntriesForQuestion } from './wiki.js?v=65';
 
 export function normalize(str) {
   if (!str) return '';
@@ -222,7 +222,31 @@ function findInList(normInput, list, getName, getAliases, allowShortForm = true)
       }
     }
   }
-  return best;
+  if (best) return best;
+
+  // Pass 3: universal qualifier/subspecies head-noun autocorrect
+  // e.g. "bengal tiger" -> "Tiger", "siberian tiger" -> "Tiger", "chicken biryani" -> "Biryani", "acoustic guitar" -> "Guitar"
+  // Runs ONLY after exact & fuzzy full-phrase matching so "Snow Leopard" still matches "Snow Leopard" directly!
+  if (allowShortForm && !/^\d+$/.test(normInput)) {
+    const words = normInput.split(' ').filter(Boolean);
+    if (words.length >= 2) {
+      const tailCandidates = [];
+      if (words.length >= 3) tailCandidates.push(words.slice(-2).join(' '));
+      const lastWord = words[words.length - 1];
+      if (lastWord.length >= 4 && !CATEGORY_NOISE_WORDS.has(lastWord) && !SMALL_PREPOSITIONS.has(lastWord)) {
+        tailCandidates.push(lastWord);
+        if (lastWord.length > 4 && lastWord.endsWith('s')) tailCandidates.push(lastWord.slice(0, -1));
+      }
+      for (const tail of tailCandidates) {
+        for (const item of list) {
+          const normCanon = normalize(getName(item));
+          if (normCanon === tail) return { item, matchedText: getName(item) };
+        }
+      }
+    }
+  }
+
+  return null;
 }
 
 export function matchAnswer(userInput, question) {
