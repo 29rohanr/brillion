@@ -25,7 +25,8 @@ const MEGA_LAZY_KEYS = new Set([
   'music_genres', 'musical_instruments', 'architectural_styles',
   'mythological_creatures', 'economists', 'psychologists', 'photographers',
   'voice_actors', 'anime_series', 'wines',
-  'venomous_animals', 'sharks_rays', 'trees', 'flowers', 'primates', 'big_cats'
+  'venomous_animals', 'sharks_rays', 'trees', 'flowers', 'primates', 'big_cats',
+  'world_cities', 'scientists'
 ]);
 
 const lazyPromises = {};
@@ -40,8 +41,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=66').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=66').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=67').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=67').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -65,7 +66,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       const key = rawKey.startsWith('mega:') ? rawKey.slice(5) : rawKey;
       if (!MEGA_LAZY_KEYS.has(key) || Array.isArray(megaStore[key])) continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=66`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=67`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length >= 100) {
@@ -89,6 +90,8 @@ export function inferWikiBankKey(question) {
   if (question.wikiBank) return question.wikiBank;
   const p = (question.prompt || '').toLowerCase();
 
+  if (p.includes('world city') || p.includes('city anywhere')) return 'world_cities';
+  if (p.includes('scientist or researcher')) return 'scientists';
   if (p.includes('venomous animal')) return 'venomous_animals';
   if (p.includes('shark or ray')) return 'sharks_rays';
   if (p.includes('tree species')) return 'trees';
