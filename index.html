@@ -3,54 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brillion — The Daily Deep-Sea Trivia Dive</title>
-  <meta name="description" content="Rarer answers sink deeper and shine brighter. 7 daily questions, 25 seconds each, 6 brilliance tiers from Bare to Pure Brillion. Resets daily at 9:00 PM PT." />
+  <title>Brillion — The Daily Sky-Ascent Trivia Game</title>
+  <meta name="description" content="Rarer answers rise higher and shine brighter! 7 daily questions, 25 seconds each, 6 ranks from Bare ground to Brillion in the stars. Resets daily at 9:00 PM PT." />
   <link rel="canonical" href="https://29rohanr.github.io/brillion/" />
-  <meta property="og:title" content="Brillion — The Daily Deep-Sea Trivia Dive" />
-  <meta property="og:description" content="Rarer answers sink deeper! Play today's 7-question deep-sea trivia dive, Themed Packs, or Bluffing Blight with friends." />
+  <meta property="og:title" content="Brillion — The Daily Sky-Ascent Trivia Game" />
+  <meta property="og:description" content="Rarer answers rise higher and shine brighter! Play today's 7-question sky-ascent trivia, Themed Packs, or Bluffing Blight with friends." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://29rohanr.github.io/brillion/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Brillion — The Daily Deep-Sea Trivia Dive" />
-  <meta name="twitter:description" content="Rarer answers sink deeper! 7 daily trivia questions, 6 rarity tiers, daily reset at 9:00 PM PT." />
+  <meta name="twitter:title" content="Brillion — The Daily Sky-Ascent Trivia Game" />
+  <meta name="twitter:description" content="Rarer answers rise higher and shine brighter! 7 daily trivia questions, 6 sky ranks from Bare to Brillion, daily reset at 9:00 PM PT." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f1c2e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-weight='800' fill='%23ff4d7d' font-family='monospace'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=75" />
+  <link rel="stylesheet" href="styles.css?v=76" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
   <div id="brillion-flash-overlay" class="brillion-flash-overlay" aria-hidden="true"></div>
-  <!-- EXACT KRILLION-STYLE OCEAN SCENE BACKDROP -->
+  <!-- BRILLION SKY-ASCENT BACKDROP: BARREN LAND → CLOUDS → AURORA → STARLIGHT → BRILLION -->
   <div id="ocean-backdrop" class="ocean-backdrop" data-zone="surface">
-    <!-- Sky + Waterline + Pixel Fishing Boat (scrolls up slightly as you descend deeper) -->
+    <!-- Barren Land & Mountain Horizon at the bottom (slides downward as you rise into the sky) -->
     <div id="surface-layer" class="surface-layer">
       <div class="sky-band"></div>
-      <!-- Pixel-art fishing boat with pink flag on the waterline -->
       <div class="boat-wrap" aria-hidden="true">
-        <svg class="pixel-boat" viewBox="0 0 96 64" width="128" height="85" shape-rendering="crispEdges">
-          <!-- Pink flag -->
-          <rect x="24" y="6" width="16" height="4" fill="#f45b84" />
-          <rect x="26" y="10" width="14" height="4" fill="#e14672" />
-          <rect x="28" y="14" width="12" height="4" fill="#f45b84" />
-          <!-- Mast -->
-          <rect x="40" y="4" width="4" height="32" fill="#172536" />
-          <!-- Cabin -->
-          <rect x="30" y="28" width="28" height="14" fill="#172536" />
-          <rect x="36" y="32" width="5" height="5" fill="#7aa4bd" />
-          <rect x="46" y="32" width="5" height="5" fill="#7aa4bd" />
-          <!-- Hull -->
-          <rect x="6" y="42" width="84" height="6" fill="#101c2a" />
-          <rect x="10" y="48" width="76" height="6" fill="#0d1724" />
-          <rect x="16" y="54" width="64" height="6" fill="#09111c" />
+        <svg class="pixel-boat" viewBox="0 0 320 64" width="640" height="128" shape-rendering="crispEdges">
+          <!-- Distant barren mesas & ridges -->
+          <polygon points="0,64 0,44 28,28 56,42 92,22 128,44 166,34 204,18 242,40 278,26 320,42 320,64" fill="#1c1929" />
+          <polygon points="0,64 0,52 44,38 82,52 138,36 184,50 232,34 286,48 320,44 320,64" fill="#13101d" />
+          <!-- Small glowing sky-beacon launchpad in the barren valley -->
+          <rect x="150" y="46" width="20" height="4" fill="#334155" />
+          <rect x="156" y="42" width="8" height="4" fill="#fbbf24" />
+          <rect x="158" y="34" width="4" height="8" fill="#fef08a" opacity="0.7" />
         </svg>
       </div>
-      <!-- Crisp dark waterline edge -->
       <div class="waterline-bar"></div>
     </div>
 
-    <!-- Deep ocean water with swimming pixel fish & glowing pink brill -->
+    <!-- Animated sky canvas with twinkling stars, drifting clouds & glowing shooting star -->
     <canvas id="ocean-canvas"></canvas>
     <div class="scanlines"></div>
   </div>
@@ -59,8 +50,8 @@
   <header class="topbar">
     <div class="brand" id="btn-home" role="button" tabindex="0" aria-label="Brillion Home">
       <span class="brand-name">BRILLION</span>
-      <span class="brand-tag" id="header-edition">Daily Dive</span>
-      <span class="level-pill mono" id="header-level-pill" title="Your Diver Level">LVL 1</span>
+      <span class="brand-tag" id="header-edition">Daily Ascent</span>
+      <span class="level-pill mono" id="header-level-pill" title="Your Sky Rank Level">LVL 1</span>
     </div>
 
     <nav class="nav-actions">
@@ -83,20 +74,20 @@
       <div class="hero-card krill-card">
         <div class="edition-pill">
           <span class="pulse-dot"></span>
-          <span id="landing-edition-label">BRILLION #10 · TODAY'S DIVE</span>
+          <span id="landing-edition-label">BRILLION #11 · TODAY'S ASCENT</span>
         </div>
 
         <h1 class="hero-title">BRILLION</h1>
-        <p class="hero-tagline">▼ rarer answers sink deeper ▼</p>
+        <p class="hero-tagline">▲ rarer answers rise higher ▲</p>
 
         <p class="hero-subtitle">
-          7 daily prompts · 25 seconds each. Obvious picks stay dim near the surface as
-          <strong>Bare</strong> — obscure gems sink deeper and shine brighter all the way to
-          <strong class="gold-text">Pure Brillion</strong>.
+          7 daily prompts · 25 seconds each. Obvious picks stay dim on the
+          <strong>Bare</strong> ground — rarer gems rise higher and shine brighter through the sky all the way to
+          <strong class="gold-text">Brillion</strong>.
         </p>
 
         <div class="hero-actions">
-          <button id="btn-start-daily" class="btn-primary btn-lg">Start Today's Dive ↓</button>
+          <button id="btn-start-daily" class="btn-primary btn-lg">Start Today's Ascent ↑</button>
           <button id="btn-open-packs-hero" class="btn-secondary btn-lg">📦 Themed Packs</button>
           <button id="btn-open-blight-hero" class="btn-blight btn-lg">☣️ Bluffing Blight</button>
           <button id="btn-open-archive-hero" class="btn-secondary btn-lg">🗂️ Archive</button>
@@ -114,7 +105,7 @@
       <!-- Top Beveled HUD: DEPTH | 7 squares + PROMPT X OF 7 | SCORE -->
       <div class="krill-hud">
         <div class="hud-box">
-          <span class="hud-box-label">DEPTH</span>
+          <span class="hud-box-label">ALTITUDE</span>
           <span class="hud-box-val cyan-text mono" id="hud-depth">0m</span>
         </div>
 
@@ -163,44 +154,44 @@
               autocorrect="off"
               aria-label="Your Answer"
             />
-            <button type="submit" id="btn-submit" class="btn-primary">DIVE ↓</button>
+            <button type="submit" id="btn-submit" class="btn-primary">RISE ↑</button>
           </div>
           <p id="retry-feedback" class="retry-feedback hidden" role="status"></p>
           <div class="input-footer">
-            <span class="sink-caption">▼ rarer answers sink deeper ▼</span>
+            <span class="sink-caption">▲ rarer answers rise higher ▲</span>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
-              <button type="button" id="btn-pressure-bet" class="btn-pressure-bet" title="Once per dive: Double points & depth ONLY if you hit Luminous or Pure Brillion — Gleam, Glimmer, Flashy & Bare crush to 0!">⚓ Pressure Bet (2× · Luminous+)</button>
-              <button type="button" id="btn-sonar-hint" class="btn-sonar-hint hidden" title="Supporter Perk: 1 free Sonar Hint per dive">📡 Sonar Hint (1)</button>
+              <button type="button" id="btn-pressure-bet" class="btn-pressure-bet" title="Once per ascent: Double points & altitude ONLY if you reach Starlight or Brillion — Aurora, Cloud, Spark & Bare drop to 0!">🚀 Sky Bet (2× · Starlight+)</button>
+              <button type="button" id="btn-sonar-hint" class="btn-sonar-hint hidden" title="Supporter Perk: 1 free Radar Hint per ascent">📡 Radar Hint (1)</button>
               <button type="button" id="btn-skip" class="btn-ghost-sm">Skip</button>
             </div>
           </div>
         </form>
       </div>
 
-      <!-- Open-Ocean Sinking Answer Stage & Floating Reveal (sinks in the ACTUAL ocean water, outside the card!) -->
+      <!-- Open-Sky Rising Answer Stage & Floating Reveal (rises directly up into the bright sky!) -->
       <div id="reveal-panel" class="reveal-panel hidden">
         <div id="sink-ocean-stage" class="sink-ocean-stage">
           <div id="sink-camera-track" class="sink-camera-track">
             <div id="sink-lines-layer" class="sink-lines-layer"></div>
-            <div id="sinking-answer-pill" class="sinking-answer-pill" style="top: 48px">
+            <div id="sinking-answer-pill" class="sinking-answer-pill" style="top: 1515px">
               <span class="sink-bubble b1" aria-hidden="true"></span>
               <span class="sink-bubble b2" aria-hidden="true"></span>
               <span class="sink-bubble b3" aria-hidden="true"></span>
               <span id="reveal-user-answer" class="sink-answer-text">—</span>
-              <span class="sink-krill" aria-hidden="true">🦐</span>
+              <span class="sink-krill" aria-hidden="true">✨</span>
             </div>
           </div>
         </div>
 
         <div id="reveal-result-box" class="reveal-result-box hidden">
           <div id="reveal-rank-art" class="reveal-rank-art" aria-hidden="true"></div>
-          <h3 id="reveal-tier-badge" class="reveal-rank-title">GLEAM</h3>
+          <h3 id="reveal-tier-badge" class="reveal-rank-title">AURORA</h3>
           <div id="reveal-final-answer" class="reveal-final-answer">"WINNIPEG"</div>
-          <div id="reveal-points" class="reveal-points mono">+60 PTS · sink 600m</div>
+          <div id="reveal-points" class="reveal-points mono">+60 PTS · rise 600m</div>
           <p id="reveal-quip" class="reveal-sub-quip"></p>
 
           <button id="btn-next" class="btn-descend">
-            DESCEND ▼
+            ASCEND ▲
           </button>
         </div>
       </div>
@@ -210,15 +201,15 @@
     <section id="view-summary" class="view">
       <div class="summary-card krill-card">
         <div class="summary-header">
-          <span class="edition-pill" id="summary-edition">BRILLION #10</span>
+          <span class="edition-pill" id="summary-edition">BRILLION #11</span>
           <div class="summary-rank-emoji" id="summary-rank-emoji">🌟</div>
-          <h2 class="summary-rank-title" id="summary-rank-title">Pure Brillion</h2>
-          <p class="summary-zone" id="summary-zone">Hadal Trench</p>
+          <h2 class="summary-rank-title" id="summary-rank-title">Brillion</h2>
+          <p class="summary-zone" id="summary-zone">Pure Brilliance · Zenith</p>
 
           <div class="summary-stats-row">
             <div class="summary-stat">
               <span class="stat-big cyan-text mono" id="summary-depth">0m</span>
-              <span class="stat-sub">Total Depth (max 10,100m)</span>
+              <span class="stat-sub">Total Altitude (max 10,100m)</span>
             </div>
             <div class="summary-divider"></div>
             <div class="summary-stat">
@@ -242,7 +233,7 @@
           <!-- Score Distribution Bell Curve -->
           <div id="summary-bell-box" class="summary-bell-box">
             <div class="bell-header">
-              <span class="bell-title">📊 DIVER SCORE DISTRIBUTION</span>
+              <span class="bell-title">📊 PLAYER SCORE DISTRIBUTION</span>
               <span id="bell-percentile" class="bell-percentile mono">Top 50%</span>
             </div>
             <div id="bell-curve-svg-wrap" class="bell-curve-svg-wrap"></div>
@@ -284,7 +275,7 @@
         </div>
 
         <p class="blight-rules-brief">
-          Hidden fuse · 3 Hearts · No repeats. Play a <strong>Legit</strong> answer (Luminous pulls shave <strong>-2s</strong> off the fuse!),
+          Hidden fuse · 3 Hearts · No repeats. Play a <strong>Legit</strong> answer (Starlight pulls shave <strong>-2s</strong> off the fuse!),
           <strong>🎭 BLUFF</strong> a fake word when panicked, or <strong>🚨 CALL BLIGHT</strong> to catch a bluffer!
         </p>
 
@@ -427,7 +418,7 @@
         <div class="perks-grid">
           <div class="perk-item"><span>📦</span><div><strong>+125 Bonus Pack Brillions</strong><p>Unlocks all 30 games in every Themed Pack (5 free → 30 per pack).</p></div></div>
           <div class="perk-item"><span>🎨</span><div><strong>4 Exclusive Ocean Themes</strong><p>Switch between Classic, Sunset Reef, Bioluminescent &amp; Hadal Gold.</p></div></div>
-          <div class="perk-item"><span>📡</span><div><strong>1 Free Sonar Hint / Dive</strong><p>Ping the ocean once per dive to reveal the starting letter &amp; length of a Gleam/Luminous pick.</p></div></div>
+          <div class="perk-item"><span>📡</span><div><strong>1 Free Radar Hint / Ascent</strong><p>Scan the sky once per game to reveal the starting letter &amp; length of an Aurora/Starlight pick.</p></div></div>
           <div class="perk-item"><span>⚡</span><div><strong>1.25× Diver Level XP Boost</strong><p>Climb all 12 Deep-Sea Diver Levels 25% faster on every completed dive.</p></div></div>
           <div class="perk-item"><span>👑</span><div><strong>Golden Supporter Crown</strong><p>Exclusive crown badge on your header, Stats card &amp; Share Results.</p></div></div>
           <div class="perk-item"><span>☣️</span><div><strong>Bluffing Blight VIP Shield</strong><p>Start Solo vs. Bots matches with 4 Hearts (❤️❤️❤️❤️) &amp; golden 👑 avatar.</p></div></div>
@@ -496,7 +487,7 @@
         <button class="modal-close" data-close="modal-help" aria-label="Close">✕</button>
       </div>
       <div class="help-body">
-        <p><strong>Brillion</strong> is a daily deep-sea trivia game: <strong>7 questions</strong>, <strong>25 seconds</strong> each. Rarer answers sink deeper into the ocean!</p>
+        <p><strong>Brillion</strong> is a daily sky-ascent trivia game: <strong>7 questions</strong>, <strong>25 seconds</strong> each. Rarer answers rise higher from the barren ground and shine brighter in the sky!</p>
         <ul class="help-list">
           <li><strong>Q1:</strong> Geography (Countries, States, or Cities — 25+ valid answers!)</li>
           <li><strong>Q2:</strong> Chemical Element</li>
@@ -507,20 +498,20 @@
           <li><strong>Q7:</strong> Pop Culture, Movies, or Miscellaneous</li>
         </ul>
         <div class="help-tiers">
-          <div class="help-tier-row"><span>🌟 Pure Brillion</span><span class="mono gold-text">100 pts · 1,000m</span></div>
-          <div class="help-tier-row"><span>🪼 Luminous</span><span class="mono purple-text">85 pts · 850m</span></div>
-          <div class="help-tier-row"><span>🦑 Gleam</span><span class="mono pink-text">60 pts · 600m</span></div>
-          <div class="help-tier-row"><span>🐟 Glimmer</span><span class="mono blue-text">30 pts · 300m</span></div>
-          <div class="help-tier-row"><span>⚡ Flashy (trivia trap!)</span><span class="mono orange-text">15 pts · 150m</span></div>
-          <div class="help-tier-row"><span>🫧 Bare</span><span class="mono gray-text">10 pts · 100m</span></div>
+          <div class="help-tier-row"><span>🌟 Brillion</span><span class="mono gold-text">100 pts · 1,000m</span></div>
+          <div class="help-tier-row"><span>🌠 Starlight</span><span class="mono purple-text">85 pts · 850m</span></div>
+          <div class="help-tier-row"><span>🌈 Aurora</span><span class="mono pink-text">60 pts · 600m</span></div>
+          <div class="help-tier-row"><span>☁️ Cloud</span><span class="mono blue-text">30 pts · 300m</span></div>
+          <div class="help-tier-row"><span>⚡ Spark (trivia trap!)</span><span class="mono orange-text">15 pts · 150m</span></div>
+          <div class="help-tier-row"><span>🪨 Bare (barren ground)</span><span class="mono gray-text">10 pts · 100m</span></div>
         </div>
-        <p class="help-footnote" style="margin-bottom:8px;color:#fcd34d"><strong>⚓ Pressure Bet (Once per Dive):</strong> Arm before submitting for <strong>2× points &amp; depth</strong> — ONLY works on <strong>Luminous</strong> or <strong>Pure Brillion</strong>! Anything shallower (<strong>Gleam, Glimmer, Flashy, or Bare</strong>) crushes your bet to <strong>0 pts</strong>.</p>
+        <p class="help-footnote" style="margin-bottom:8px;color:#fcd34d"><strong>🚀 Sky Bet (Once per Game):</strong> Arm before submitting for <strong>2× points &amp; altitude</strong> — ONLY works on <strong>Starlight</strong> or <strong>Brillion</strong>! Anything lower (<strong>Aurora, Cloud, Spark, or Bare</strong>) drops your bet to <strong>0 pts</strong>.</p>
         <p class="help-footnote">Resets daily at <strong>9:00 PM PT</strong>. Play past puzzles anytime in the <strong>Archive</strong>.</p>
       </div>
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=75"></script>
+  <script type="module" src="js/app.js?v=76"></script>
   <script data-goatcounter="https://hilolaitn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -19,7 +19,7 @@
 export const TIERS = {
   brillion: {
     id: 'brillion',
-    label: 'PURE BRILLION',
+    label: 'BRILLION',
     shortLabel: 'Brillion',
     points: 100,
     depth: 1000,
@@ -27,55 +27,55 @@ export const TIERS = {
     color: '#fde047',
     bg: 'rgba(253, 224, 71, 0.2)',
     border: 'rgba(253, 224, 71, 0.72)',
-    description: 'Blindingly rare. The crown jewel at the bottom of the trench.'
+    description: 'Blinding brilliance at the very peak of the sky.'
   },
   deep_cut: {
     id: 'deep_cut',
-    label: 'LUMINOUS',
-    shortLabel: 'Luminous',
+    label: 'STARLIGHT',
+    shortLabel: 'Starlight',
     points: 85,
     depth: 850,
-    emoji: '🪼',
+    emoji: '🌠',
     color: '#d896ff',
     bg: 'rgba(216, 150, 255, 0.18)',
     border: 'rgba(216, 150, 255, 0.6)',
-    description: 'Radiant deep-sea pull. Way below the sunlight.'
+    description: 'Blazing high in deep space. Way above the clouds.'
   },
   rare: {
     id: 'rare',
-    label: 'GLEAM',
-    shortLabel: 'Gleam',
+    label: 'AURORA',
+    shortLabel: 'Aurora',
     points: 60,
     depth: 600,
-    emoji: '🦑',
+    emoji: '🌈',
     color: '#ff5c93',
     bg: 'rgba(255, 92, 147, 0.17)',
     border: 'rgba(255, 92, 147, 0.55)',
-    description: 'A sharp gleam cutting through the midnight water.'
+    description: 'Shining bright in the high sky above the clouds.'
   },
   schooler: {
     id: 'schooler',
-    label: 'GLIMMER',
-    shortLabel: 'Glimmer',
+    label: 'CLOUD',
+    shortLabel: 'Cloud',
     points: 30,
     depth: 300,
-    emoji: '🐟',
+    emoji: '☁️',
     color: '#38bdf8',
     bg: 'rgba(56, 189, 248, 0.16)',
     border: 'rgba(56, 189, 248, 0.45)',
-    description: 'A soft glimmer drifting in the twilight currents.'
+    description: 'Lifting off the ground into the low clouds.'
   },
   too_clever: {
     id: 'too_clever',
-    label: 'FLASHY',
-    shortLabel: 'Flashy',
+    label: 'SPARK',
+    shortLabel: 'Spark',
     points: 15,
     depth: 150,
     emoji: '⚡',
     color: '#ff7a00',
     bg: 'rgba(255, 122, 0, 0.18)',
     border: 'rgba(255, 145, 0, 0.65)',
-    description: 'Trying to look slick — everyone had the same bright idea.'
+    description: 'Trivia trap! A flashy spark that fizzled low.'
   },
   plankton: {
     id: 'plankton',
@@ -83,15 +83,15 @@ export const TIERS = {
     shortLabel: 'Bare',
     points: 10,
     depth: 100,
-    emoji: '🫧',
+    emoji: '🪨',
     color: '#94a3b8',
     bg: 'rgba(148, 163, 184, 0.14)',
     border: 'rgba(148, 163, 184, 0.36)',
-    description: 'Barely beneath the surface. The answer everyone blurts out.'
+    description: 'Barren ground. The obvious answer everyone stays stuck on.'
   },
   miss: {
     id: 'miss',
-    label: 'NOTHING LANDED',
+    label: 'GROUNDED',
     shortLabel: 'Miss',
     points: 0,
     depth: 0,
@@ -99,16 +99,16 @@ export const TIERS = {
     color: '#64748b',
     bg: 'rgba(100, 116, 139, 0.15)',
     border: 'rgba(100, 116, 139, 0.4)',
-    description: 'Nothing landed this round.'
+    description: 'Never left the ground this round.'
   }
 };
 
 export const RANK_BANDS = [
-  { min: 450, id: 'brillion', title: 'PURE BRILLION', zone: 'Hadal Trench', emoji: '🌟', color: '#fde047' },
-  { min: 351, id: 'deep_cut', title: 'LUMINOUS', zone: 'Abyssal Zone', emoji: '🪼', color: '#d896ff' },
-  { min: 251, id: 'rare', title: 'GLEAM', zone: 'Midnight Zone', emoji: '🦑', color: '#ff5c93' },
-  { min: 151, id: 'schooler', title: 'GLIMMER', zone: 'Twilight Zone', emoji: '🐟', color: '#38bdf8' },
-  { min: 0, id: 'plankton', title: 'BARE', zone: 'Sunlit Zone', emoji: '🫧', color: '#94a3b8' }
+  { min: 450, id: 'brillion', title: 'BRILLION', zone: 'Pure Brilliance · Zenith', emoji: '🌟', color: '#fde047' },
+  { min: 351, id: 'deep_cut', title: 'STARLIGHT', zone: 'Starfield · Deep Space', emoji: '🌠', color: '#d896ff' },
+  { min: 251, id: 'rare', title: 'AURORA', zone: 'Aurora Sky · Stratosphere', emoji: '🌈', color: '#ff5c93' },
+  { min: 151, id: 'schooler', title: 'CLOUD', zone: 'Cloud Layer · Low Sky', emoji: '☁️', color: '#38bdf8' },
+  { min: 0, id: 'plankton', title: 'BARE', zone: 'Barren Ground', emoji: '🪨', color: '#94a3b8' }
 ];
 
 export function getRankBand(score) {

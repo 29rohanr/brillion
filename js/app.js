@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=75';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=75';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=75';
-import { BluffingBlightGame } from './blight.js?v=75';
-import { sound } from './sound.js?v=75';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=76';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=76';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=76';
+import { BluffingBlightGame } from './blight.js?v=76';
+import { sound } from './sound.js?v=76';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -15,18 +15,18 @@ const DONATE_CHECKOUT_URL = 'https://ko-fi.com/';
 const LAUNCH_DATE_ET = '2026-12-11';
 
 const DIVER_LEVELS = [
-  { level: 1,  minPts: 0,     title: 'Tidepool Rookie',   emoji: '🐚' },
-  { level: 2,  minPts: 250,   title: 'Coral Snorkeler',   emoji: '🤿' },
-  { level: 3,  minPts: 600,   title: 'Reef Scout',        emoji: '🐠' },
-  { level: 4,  minPts: 1100,  title: 'Kelp Navigator',    emoji: '🌿' },
-  { level: 5,  minPts: 1800,  title: 'Twilight Explorer', emoji: '🐟' },
-  { level: 6,  minPts: 2700,  title: 'Sonar Specialist',  emoji: '📡' },
-  { level: 7,  minPts: 3800,  title: 'Midnight Hunter',   emoji: '🦑' },
-  { level: 8,  minPts: 5200,  title: 'Trench Captain',    emoji: '⚓' },
-  { level: 9,  minPts: 7000,  title: 'Abyssal Legend',    emoji: '🪼' },
-  { level: 10, minPts: 9500,  title: 'Bathyscaphe Ace',   emoji: '🚢' },
-  { level: 11, minPts: 12500, title: 'Mariana Master',    emoji: '🔱' },
-  { level: 12, minPts: 16000, title: 'One in a Brillion', emoji: '🌟' }
+  { level: 1,  minPts: 0,     title: 'Groundling',        emoji: '🪨' },
+  { level: 2,  minPts: 250,   title: 'Dust Drifter',      emoji: '🌬️' },
+  { level: 3,  minPts: 600,   title: 'Cloud Hopper',      emoji: '☁️' },
+  { level: 4,  minPts: 1100,  title: 'Sky Climber',       emoji: '🌤️' },
+  { level: 5,  minPts: 1800,  title: 'Jetstream Ace',     emoji: '✈️' },
+  { level: 6,  minPts: 2700,  title: 'Aurora Chaser',     emoji: '🌈' },
+  { level: 7,  minPts: 3800,  title: 'Stratosphere Pro',  emoji: '🎈' },
+  { level: 8,  minPts: 5200,  title: 'Orbit Breaker',     emoji: '🚀' },
+  { level: 9,  minPts: 7000,  title: 'Starlight Seeker',  emoji: '🌠' },
+  { level: 10, minPts: 9500,  title: 'Nebula Voyager',    emoji: '🌌' },
+  { level: 11, minPts: 12500, title: 'Supernova Master',  emoji: '💫' },
+  { level: 12, minPts: 16000, title: 'Pure Brillion',     emoji: '🌟' }
 ];
 
 function getLifetimeScore(save) {
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=75')
+  return fetch('./data/packs.json?v=76')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -444,9 +444,9 @@ function updateOceanDepth(score) {
 
   els.backdrop.setAttribute('data-zone', zone);
 
-  // Gently slide the sky + boat upward as you sink deeper into the ocean
+  // Gently slide the barren ground horizon DOWNWARD as you rise higher into the sky!
   const shiftPct = Math.min(100, (score / 450) * 100);
-  els.surfaceLayer.style.transform = `translateY(-${shiftPct}%)`;
+  els.surfaceLayer.style.transform = `translateY(${shiftPct}%)`;
 }
 
 function openModal(el) { el.classList.remove('hidden'); }
@@ -524,7 +524,7 @@ function loadQuestion(idx) {
   if (els.btnPressureBet) {
     els.btnPressureBet.classList.remove('armed');
     els.btnPressureBet.disabled = Boolean(state.pressureBetUsed);
-    els.btnPressureBet.textContent = state.pressureBetUsed ? '⚓ Bet Used' : '⚓ Pressure Bet (2× · Luminous+)';
+    els.btnPressureBet.textContent = state.pressureBetUsed ? '🚀 Bet Used' : '🚀 Sky Bet (2× · Starlight+)';
   }
   els.cardKicker.textContent = `PROMPT ${idx + 1} OF 7 · ${q.category.toUpperCase()}`;
   els.hudDepth.textContent = `${state.depth.toLocaleString()}m`;
@@ -753,21 +753,26 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
   const getRankSvg = (tid) => {
     switch (tid) {
       case 'brillion':
-        return `<svg viewBox="0 0 32 32" width="58" height="58"><rect x="14" y="3" width="4" height="4" fill="#fbbf24"/><rect x="8" y="8" width="16" height="4" fill="#fcd34d"/><rect x="6" y="12" width="20" height="8" fill="#fbbf24"/><rect x="10" y="20" width="12" height="4" fill="#f59e0b"/><rect x="12" y="14" width="3" height="3" fill="#0f1c2e"/><rect x="17" y="14" width="3" height="3" fill="#0f1c2e"/></svg>`;
+        // Radiant golden 8-point Brillion star
+        return `<svg viewBox="0 0 32 32" width="60" height="60"><polygon points="16,2 19,12 30,16 19,20 16,30 13,20 2,16 13,12" fill="#fde047"/><polygon points="16,7 18,13 25,16 18,19 16,25 14,19 7,16 14,13" fill="#ffffff"/></svg>`;
       case 'deep_cut':
-        return `<svg viewBox="0 0 32 32" width="56" height="56"><rect x="10" y="5" width="12" height="8" fill="#c084fc"/><rect x="8" y="13" width="16" height="5" fill="#a855f7"/><rect x="9" y="18" width="3" height="9" fill="#c084fc"/><rect x="15" y="18" width="3" height="10" fill="#a855f7"/><rect x="21" y="18" width="3" height="8" fill="#c084fc"/></svg>`;
+        // Blazing violet-white Starlight comet
+        return `<svg viewBox="0 0 32 32" width="58" height="58"><polygon points="22,4 24,10 30,12 24,14 22,20 20,14 14,12 20,10" fill="#e9d5ff"/><rect x="8" y="16" width="8" height="3" fill="#d896ff"/><rect x="4" y="21" width="10" height="3" fill="#c084fc"/><rect x="2" y="26" width="6" height="2" fill="#a855f7"/></svg>`;
       case 'rare':
-        return `<svg viewBox="0 0 32 32" width="56" height="56"><rect x="13" y="4" width="6" height="4" fill="#f45b84"/><rect x="10" y="8" width="12" height="9" fill="#f45b84"/><rect x="12" y="12" width="2" height="2" fill="#0f1c2e"/><rect x="18" y="12" width="2" height="2" fill="#0f1c2e"/><rect x="9" y="17" width="3" height="10" fill="#e14672"/><rect x="14" y="17" width="4" height="11" fill="#f45b84"/><rect x="20" y="17" width="3" height="10" fill="#e14672"/></svg>`;
+        // Glowing Aurora sky ribbons
+        return `<svg viewBox="0 0 32 32" width="58" height="58"><rect x="4" y="18" width="24" height="4" fill="#ff5c93"/><rect x="6" y="13" width="20" height="4" fill="#f472b6"/><rect x="9" y="8" width="14" height="4" fill="#38bdf8"/><rect x="12" y="4" width="8" height="3" fill="#a7f3d0"/></svg>`;
       case 'schooler':
-        return `<svg viewBox="0 0 32 32" width="56" height="56"><rect x="8" y="10" width="14" height="8" fill="#38bdf8"/><rect x="6" y="12" width="4" height="4" fill="#7dd3fc"/><rect x="22" y="9" width="4" height="10" fill="#0ea5e9"/><rect x="11" y="12" width="2" height="2" fill="#0f1c2e"/></svg>`;
+        // Crisp sky-blue pixel Cloud
+        return `<svg viewBox="0 0 32 32" width="56" height="56"><rect x="11" y="10" width="10" height="5" fill="#7dd3fc"/><rect x="7" y="14" width="18" height="6" fill="#38bdf8"/><rect x="5" y="18" width="22" height="5" fill="#0ea5e9"/></svg>`;
       case 'too_clever':
-        // Bright crackling orange lightning/spark cluster!
-        return `<svg viewBox="0 0 32 32" width="58" height="58"><polygon points="18,2 7,17 15,17 12,30 25,13 17,13" fill="#ff7a00"/><polygon points="17,6 10,16 16,16 14,25 22,14 16,14" fill="#ffcc00"/><rect x="4" y="8" width="3" height="3" fill="#ffaa00"/><rect x="25" y="20" width="3" height="3" fill="#ffaa00"/><rect x="24" y="6" width="2" height="2" fill="#ff7a00"/><rect x="6" y="22" width="2" height="2" fill="#ff7a00"/></svg>`;
+        // Bright crackling orange Spark bolt!
+        return `<svg viewBox="0 0 32 32" width="58" height="58"><polygon points="18,2 7,17 15,17 12,30 25,13 17,13" fill="#ff7a00"/><polygon points="17,6 10,16 16,16 14,25 22,14 16,14" fill="#ffcc00"/><rect x="4" y="8" width="3" height="3" fill="#ffaa00"/><rect x="25" y="20" width="3" height="3" fill="#ffaa00"/></svg>`;
       case 'plankton':
-        return `<svg viewBox="0 0 32 32" width="54" height="54"><circle cx="14" cy="14" r="6" fill="none" stroke="#94a3b8" stroke-width="2"/><circle cx="21" cy="21" r="3" fill="none" stroke="#94a3b8" stroke-width="1.5"/><circle cx="10" cy="22" r="2" fill="#94a3b8"/></svg>`;
+        // Barren ground rock silhouette
+        return `<svg viewBox="0 0 32 32" width="54" height="54"><polygon points="4,26 10,14 18,17 24,11 28,26" fill="#64748b"/><polygon points="10,14 14,26 4,26" fill="#94a3b8"/></svg>`;
       default:
-        // Nothing landed — faint surface ripple
-        return `<svg viewBox="0 0 32 32" width="54" height="54"><rect x="6" y="15" width="20" height="2" fill="#64748b"/><rect x="10" y="20" width="12" height="2" fill="#475569"/></svg>`;
+        // Grounded flat horizon
+        return `<svg viewBox="0 0 32 32" width="54" height="54"><rect x="4" y="18" width="24" height="3" fill="#64748b"/><rect x="9" y="23" width="14" height="2" fill="#475569"/></svg>`;
     }
   };
 
@@ -797,9 +802,9 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
       ? `"${matched.name}"`
       : `"${trimmed}"`;
 
-    let ptsLine = `+${earnedPoints} PTS · sink ${earnedDepth.toLocaleString()}m`;
-    if (betOutcome === 'won') ptsLine = `⚓ PRESSURE BET 2×! +${earnedPoints} PTS · ${earnedDepth.toLocaleString()}m`;
-    else if (betOutcome === 'crushed') ptsLine = `💥 PRESSURE CRUSHED! 0 PTS (needed Luminous or Brillion)`;
+    let ptsLine = `+${earnedPoints} PTS · rise ${earnedDepth.toLocaleString()}m`;
+    if (betOutcome === 'won') ptsLine = `🚀 SKY BET 2×! +${earnedPoints} PTS · ${earnedDepth.toLocaleString()}m`;
+    else if (betOutcome === 'crushed') ptsLine = `💥 SKY BET DROPPED! 0 PTS (needed Starlight or Brillion)`;
     if (comboBonus > 0) ptsLine += ` · 🔥 ${state.deepCombo}× COMBO (+${comboBonus})`;
 
     els.revealPoints.textContent = ptsLine;
@@ -814,33 +819,32 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     }
 
     els.revealQuip.textContent = record.quip || tier.description;
-    els.btnNext.textContent = state.qIndex === 6 ? 'VIEW CATCH ▼' : 'DESCEND ▼';
+    els.btnNext.textContent = state.qIndex === 6 ? 'VIEW SUMMIT ▲' : 'ASCEND ▲';
     els.revealResultBox.classList.remove('hidden');
     setTimeout(() => els.btnNext.focus(), 60);
   };
 
-  // If no answer / Nothing landed -> show clean Nothing Landed reveal right away!
+  // If no answer / Grounded -> show clean Grounded reveal right away!
   if (tierId === 'miss') {
     finalizeReveal();
     return;
   }
 
-  // Deep scrolling ocean shaft (1,580px tall): ranks are WAY more spread apart, answer zooms fast
-  // while camera follows smoothly and total dive pacing is ~2x slower!
+  // Tall 1,580px Sky Ascent Shaft: starts at barren ground (bottom) and rises UPWARD into the bright cosmos!
   sound.playSplashDive();
   els.sinkOceanStage.classList.remove('hidden');
   const camTrack = document.getElementById('sink-camera-track');
   const stageH = els.sinkOceanStage.clientHeight || 420;
   const sinkStops = [
-    { id: 'plankton',   yPx: 160,  meters: 10 },
-    { id: 'too_clever', yPx: 265,  meters: 16 },
-    { id: 'schooler',   yPx: 480,  meters: 30 },
-    { id: 'rare',       yPx: 910,  meters: 60 },
-    { id: 'deep_cut',   yPx: 1260, meters: wasBetArmed ? 170 : 85 },
-    { id: 'brillion',   yPx: 1470, meters: wasBetArmed ? 200 : 100 }
+    { id: 'plankton',   yPx: 1420, meters: 10 },
+    { id: 'too_clever', yPx: 1315, meters: 16 },
+    { id: 'schooler',   yPx: 1100, meters: 30 },
+    { id: 'rare',       yPx: 670,  meters: 60 },
+    { id: 'deep_cut',   yPx: 320,  meters: wasBetArmed ? 170 : 85 },
+    { id: 'brillion',   yPx: 110,  meters: wasBetArmed ? 200 : 100 }
   ];
 
-  const startBanner = `<div class="sink-start-marker mono">CONTINUING FROM ${prevDepth.toLocaleString()}m ▼${wasBetArmed ? ' · ⚓ 2× BET ARMED' : ''}</div>`;
+  const startBanner = `<div class="sink-start-marker mono">LAUNCHING FROM ${prevDepth.toLocaleString()}m ▲${wasBetArmed ? ' · 🚀 2× BET ARMED' : ''}</div>`;
   els.sinkLinesLayer.innerHTML = startBanner + sinkStops.map(s => {
     const t = TIERS[s.id];
     const isDoubled = wasBetArmed && (s.id === 'deep_cut' || s.id === 'brillion');
@@ -850,10 +854,6 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     return `<div class="sink-depth-line zone-${s.id} mono" data-stop="${s.id}" style="top:${s.yPx}px">${t.label} · +${s.meters}m${betTag} → ${cumDepth.toLocaleString()}m</div>`;
   }).join('');
 
-  if (camTrack) {
-    camTrack.classList.remove('brillion-slow');
-    camTrack.style.transform = 'translateY(0px)';
-  }
   const ZONE_GLOW = {
     plankton:   { border: '#94a3b8', bg: 'rgba(15, 23, 42, 0.72)', shadow: '0 0 12px rgba(148, 163, 184, 0.35)', bright: 0.95 },
     too_clever: { border: '#ff8800', bg: 'rgba(42, 22, 6, 0.80)',  shadow: '0 0 22px rgba(255, 136, 0, 0.75)',   bright: 1.08 },
@@ -862,42 +862,44 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     deep_cut:   { border: '#d896ff', bg: 'rgba(38, 14, 58, 0.88)', shadow: '0 0 40px rgba(216, 150, 255, 1), 0 0 78px rgba(192, 132, 252, 0.78), 0 0 115px rgba(233, 213, 255, 0.42)', bright: 1.38 },
     brillion:   { border: '#fef08a', bg: 'rgba(58, 42, 6, 0.92)',  shadow: '0 0 46px #fde047, 0 0 92px #f59e0b, 0 0 140px rgba(254, 240, 138, 0.85)', bright: 1.6 }
   };
-  const applyPillZoneGlow = (zoneId, depthFrac = 0) => {
+  const applyPillZoneGlow = (zoneId, heightFrac = 0) => {
     const g = ZONE_GLOW[zoneId] || ZONE_GLOW.plankton;
-    const boostedBright = Math.min(1.68, g.bright + depthFrac * 0.08);
+    const boostedBright = Math.min(1.68, g.bright + heightFrac * 0.08);
     els.sinkingAnswerPill.style.borderColor = g.border;
     els.sinkingAnswerPill.style.background = g.bg;
     els.sinkingAnswerPill.style.boxShadow = g.shadow;
     els.sinkingAnswerPill.style.filter = `brightness(${boostedBright.toFixed(2)})`;
   };
-  applyPillZoneGlow('plankton', 0);
-  els.sinkingAnswerPill.style.top = '52px';
-  els.sinkingAnswerPill.classList.remove('crackling-pill', 'brillion-slow', 'brillion-flash-pill');
 
+  const startY = 1515;
   const targetIdx = sinkStops.findIndex(s => s.id === tierId);
   const targetStop = sinkStops[targetIdx];
-  const targetTier = TIERS[tierId];
-  const extraDipPx = (betOutcome === 'won' || comboBonus > 0) ? 44 : 0;
-  const startY = 52;
-  const endY = Math.min(1530, targetStop.yPx + extraDipPx);
+  const extraLiftPx = (betOutcome === 'won' || comboBonus > 0) ? 44 : 0;
+  const endY = Math.max(48, targetStop.yPx - extraLiftPx);
 
-  // Continuous 60fps underwater dive: starts slow near the surface and smoothly accelerates as you get deeper!
-  // Zero page-jumping or pauses between ranks — one fluid camera descent!
+  if (camTrack) {
+    camTrack.classList.remove('brillion-slow');
+    const initCam = Math.max(0, Math.min(1580 - stageH, startY - stageH * 0.65));
+    camTrack.style.transform = `translateY(-${initCam.toFixed(1)}px)`;
+  }
+  applyPillZoneGlow('plankton', 0);
+  els.sinkingAnswerPill.style.top = `${startY}px`;
+  els.sinkingAnswerPill.classList.remove('crackling-pill', 'brillion-slow', 'brillion-flash-pill');
+
+  // Continuous 60fps upward sky ascent: starts slow near barren ground, accelerates higher, glows brighter every zone!
   let curY = startY;
   let lastTs = null;
   let nextCrossIdx = 0;
   let activeZoneId = 'plankton';
 
-  const animateContinuousDive = (ts) => {
+  const animateContinuousAscent = (ts) => {
     if (lastTs === null) lastTs = ts;
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
 
-    // Progress-based speed: starts gentle (~250 px/s) and accelerates deeper (up to ~680 px/s),
-    // then gently eases right as it approaches the final landing depth (extra dramatic on Brillion / Flashy!)
-    const depthFactor = Math.min(1, (curY - startY) / 1350);
-    let speed = 255 + depthFactor * 430;
-    const distLeft = endY - curY;
+    const heightFactor = Math.min(1, (startY - curY) / 1350);
+    let speed = 255 + heightFactor * 430;
+    const distLeft = curY - endY;
     if (tierId === 'brillion' && distLeft < 190) {
       speed = Math.max(130, speed * (distLeft / 190));
     } else if (tierId === 'too_clever' && distLeft < 95) {
@@ -906,22 +908,22 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
       speed = Math.max(150, speed * (distLeft / 70));
     }
 
-    curY = Math.min(endY, curY + speed * dt);
+    curY = Math.max(endY, curY - speed * dt);
     els.sinkingAnswerPill.style.top = `${curY.toFixed(1)}px`;
 
     if (camTrack) {
-      const camOffset = Math.max(0, Math.min(1580 - stageH, curY - stageH * 0.54));
+      const camOffset = Math.max(0, Math.min(1580 - stageH, curY - stageH * 0.46));
       camTrack.style.transform = `translateY(-${camOffset.toFixed(1)}px)`;
     }
 
-    // Light up each depth line, intensify the pill's brightness, & play tick smoothly as we pass each zone!
-    while (nextCrossIdx <= targetIdx && curY >= sinkStops[nextCrossIdx].yPx - 2) {
+    // Light up each sky altitude line & intensify brightness the exact instant we rise past it!
+    while (nextCrossIdx <= targetIdx && curY <= sinkStops[nextCrossIdx].yPx + 2) {
       const crossedStop = sinkStops[nextCrossIdx];
       const stepTier = TIERS[crossedStop.id];
       const lineEl = els.sinkLinesLayer.querySelector(`[data-stop="${crossedStop.id}"]`);
       if (lineEl) lineEl.classList.add('crossed');
       activeZoneId = crossedStop.id;
-      applyPillZoneGlow(activeZoneId, depthFactor);
+      applyPillZoneGlow(activeZoneId, heightFactor);
       const livePts = nextCrossIdx === targetIdx ? earnedPoints : stepTier.points;
       els.hudScore.textContent = String(prevScore + livePts);
       els.hudDepth.textContent = `${((prevScore + livePts) * 10).toLocaleString()}m`;
@@ -930,12 +932,12 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
       nextCrossIdx += 1;
     }
 
-    if (curY < endY - 0.5) {
-      requestAnimationFrame(animateContinuousDive);
+    if (curY > endY + 0.5) {
+      requestAnimationFrame(animateContinuousAscent);
       return;
     }
 
-    // Landed cleanly at final depth with full zone radiance!
+    // Reached final altitude with full zone radiance!
     applyPillZoneGlow(tierId, 1);
     if (tierId === 'too_clever') {
       els.sinkingAnswerPill.classList.add('crackling-pill');
@@ -956,7 +958,7 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     }
   };
 
-  requestAnimationFrame(animateContinuousDive);
+  requestAnimationFrame(animateContinuousAscent);
 }
 
 function advanceQuestion() {
@@ -1297,7 +1299,7 @@ function renderScoreBellCurve(score, puzzleId) {
   const cdf = 0.5 * (1 + erf(z / Math.SQRT2));
   const topPct = Math.max(1, Math.min(99, Math.round((1 - cdf) * 100)));
   if (pctEl) {
-    pctEl.textContent = score >= 750 ? `🌟 Top ${topPct}% · Elite Diver!` : `Top ${topPct}% of divers`;
+    pctEl.textContent = score >= 750 ? `🌟 Top ${topPct}% · Sky Legend!` : `Top ${topPct}% of players`;
   }
 
   const peakX = (mean / maxScore) * W;
@@ -1329,8 +1331,8 @@ function copyShareResults() {
   const grid = state.results.map(r => TIERS[r.tierId].emoji).join('');
   const crown = isSupporterUnlocked() ? '👑 ' : '';
   const text = [
-    `${crown}🦐 Brillion #${puzzle.id} — ${band.emoji} ${band.title}`,
-    `Depth: ${(state.score * 10).toLocaleString()}m (${state.score}/1,010)`,
+    `${crown}🌟 Brillion #${puzzle.id} — ${band.emoji} ${band.title}`,
+    `Altitude: ${(state.score * 10).toLocaleString()}m (${state.score}/1,010)`,
     grid,
     window.location.href.split('#')[0]
   ].join('\n');
@@ -1377,9 +1379,9 @@ function renderStatsModal() {
   const avgDepth = st.gamesPlayed ? Math.round(st.totalDepth / st.gamesPlayed) : 0;
   const lvlInfo = getLevelInfo(getLifetimeScore(state.save));
   els.statsKpiGrid.innerHTML = `
-    <div class="kpi-box"><span class="kpi-val mono">${st.gamesPlayed}</span><span class="kpi-label">Dives Completed</span></div>
+    <div class="kpi-box"><span class="kpi-val mono">${st.gamesPlayed}</span><span class="kpi-label">Ascents Completed</span></div>
     <div class="kpi-box"><span class="kpi-val mono gold-text">${st.bestScore}</span><span class="kpi-label">Best Score / 1,010</span></div>
-    <div class="kpi-box"><span class="kpi-val mono cyan-text">${avgDepth.toLocaleString()}m</span><span class="kpi-label">Average Depth</span></div>
+    <div class="kpi-box"><span class="kpi-val mono cyan-text">${avgDepth.toLocaleString()}m</span><span class="kpi-label">Average Altitude</span></div>
     <div class="kpi-box"><span class="kpi-val mono green-text">${st.streak} 🔥</span><span class="kpi-label">Daily Streak (Best: ${st.bestStreak})</span></div>
   `;
   if (els.statsLevelCard) {
@@ -1414,8 +1416,8 @@ function renderStatsModal() {
 
 function updateLandingButtonLabel() {
   const todayDone = Boolean(state.save.completed[state.todayNum]);
-  els.landingEditionLabel.textContent = `BRILLION #${state.todayNum} · TODAY'S DIVE`;
-  els.btnStartDaily.textContent = todayDone ? "View Today's Results →" : "Start Today's Dive ↓";
+  els.landingEditionLabel.textContent = `BRILLION #${state.todayNum} · TODAY'S ASCENT`;
+  els.btnStartDaily.textContent = todayDone ? "View Today's Results →" : "Start Today's Ascent ↑";
 }
 
 function escapeHtml(str) {
@@ -1427,7 +1429,7 @@ function escapeHtml(str) {
 }
 
 // ============================================================================
-// RETRO PIXEL OCEAN CANVAS (Dark swimming pixel fish + glowing pink brill!)
+// RETRO PIXEL SKY & STARFIELD CANVAS (Twinkling stars, drifting clouds & comet!)
 // ============================================================================
 
 function initOceanCanvas() {
@@ -1442,52 +1444,65 @@ function initOceanCanvas() {
   resize();
   window.addEventListener('resize', resize);
 
-  // Small dark pixel fish swimming horizontally in the ocean below the waterline
-  const fish = Array.from({ length: 14 }, () => ({
+  // Twinkling pixel stars scattered across the upper sky
+  const stars = Array.from({ length: 48 }, () => ({
     x: Math.random() * window.innerWidth,
-    y: window.innerHeight * (0.36 + Math.random() * 0.58),
-    vx: (Math.random() < 0.5 ? -1 : 1) * (0.25 + Math.random() * 0.45),
-    size: 4 + Math.floor(Math.random() * 4)
+    y: Math.random() * window.innerHeight * 0.78,
+    size: Math.random() < 0.25 ? 3 : 2,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.02 + Math.random() * 0.04
   }));
 
-  // Glowing pink krill/brill bobbing off to the right (just like the screenshot!)
+  // Soft drifting pixel clouds across the mid-sky
+  const clouds = Array.from({ length: 8 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: window.innerHeight * (0.18 + Math.random() * 0.45),
+    vx: 0.14 + Math.random() * 0.22,
+    w: 36 + Math.floor(Math.random() * 34),
+    h: 10 + Math.floor(Math.random() * 6)
+  }));
+
+  // Glowing golden-pink Brillion star floating peacefully in the upper right sky
   let t = 0;
 
   function frame() {
     t += 0.03;
     ctx.clearRect(0, 0, w, h);
 
-    // Draw dark pixel fish silhouettes
-    for (const f of fish) {
-      f.x += f.vx;
-      if (f.x < -30) f.x = w + 30;
-      if (f.x > w + 30) f.x = -30;
-      ctx.fillStyle = 'rgba(5, 16, 28, 0.55)';
-      const s = f.size;
-      ctx.fillRect(Math.round(f.x), Math.round(f.y), s * 2.5, s);
-      // tiny tail
-      const tailX = f.vx > 0 ? f.x - s : f.x + s * 2.5;
-      ctx.fillRect(Math.round(tailX), Math.round(f.y - s * 0.3), s * 0.8, s * 1.6);
+    // Draw twinkling pixel stars
+    for (const s of stars) {
+      const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t * (s.speed * 45) + s.phase));
+      ctx.fillStyle = `rgba(254, 249, 195, ${alpha.toFixed(2)})`;
+      ctx.fillRect(Math.round(s.x % w), Math.round(s.y % h), s.size, s.size);
     }
 
-    // Draw glowing pink pixel brill on the right side of the ocean
-    const bx = w * 0.85 + Math.sin(t * 0.7) * 8;
-    const by = h * 0.44 + Math.cos(t * 1.1) * 10;
-    const glow = ctx.createRadialGradient(bx, by, 2, bx, by, 28);
-    glow.addColorStop(0, 'rgba(255, 62, 127, 0.45)');
-    glow.addColorStop(1, 'rgba(255, 62, 127, 0)');
+    // Draw drifting soft pixel clouds
+    for (const c of clouds) {
+      c.x += c.vx;
+      if (c.x > w + 90) c.x = -90;
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.09)';
+      ctx.fillRect(Math.round(c.x), Math.round(c.y), c.w, c.h);
+      ctx.fillRect(Math.round(c.x + c.w * 0.2), Math.round(c.y - c.h * 0.5), c.w * 0.6, c.h * 0.6);
+    }
+
+    // Draw radiant golden Brillion star beacon in the upper-right sky
+    const bx = w * 0.85 + Math.sin(t * 0.6) * 8;
+    const by = h * 0.28 + Math.cos(t * 0.9) * 8;
+    const glow = ctx.createRadialGradient(bx, by, 2, bx, by, 32);
+    glow.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+    glow.addColorStop(0.5, 'rgba(244, 91, 132, 0.22)');
+    glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
     ctx.fillStyle = glow;
     ctx.beginPath();
-    ctx.arc(bx, by, 28, 0, Math.PI * 2);
+    ctx.arc(bx, by, 32, 0, Math.PI * 2);
     ctx.fill();
 
-    // Pixel shrimp/brill body
-    ctx.fillStyle = '#ff3e7f';
-    ctx.fillRect(Math.round(bx - 6), Math.round(by - 5), 12, 5);
-    ctx.fillRect(Math.round(bx + 2), Math.round(by), 6, 5);
-    ctx.fillRect(Math.round(bx - 4), Math.round(by + 3), 10, 4);
-    ctx.fillStyle = '#ffc2d6';
-    ctx.fillRect(Math.round(bx - 3), Math.round(by - 3), 3, 3);
+    // Crisp pixel star core
+    ctx.fillStyle = '#fde047';
+    ctx.fillRect(Math.round(bx - 2), Math.round(by - 7), 4, 14);
+    ctx.fillRect(Math.round(bx - 7), Math.round(by - 2), 14, 4);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(Math.round(bx - 2), Math.round(by - 2), 4, 4);
 
     requestAnimationFrame(frame);
   }
@@ -1653,10 +1668,10 @@ function boot() {
       if (state.pressureBetUsed || state.awaitingNext) return;
       state.pressureBetArmed = !state.pressureBetArmed;
       els.btnPressureBet.classList.toggle('armed', state.pressureBetArmed);
-      els.btnPressureBet.textContent = state.pressureBetArmed ? '⚓ ARMED · LUMINOUS+ = 2×!' : '⚓ Pressure Bet (2× · Luminous+)';
+      els.btnPressureBet.textContent = state.pressureBetArmed ? '🚀 ARMED · STARLIGHT+ = 2×!' : '🚀 Sky Bet (2× · Starlight+)';
       if (state.pressureBetArmed) {
         els.retryFeedback.style.color = '#fcd34d';
-        els.retryFeedback.textContent = '⚓ Pressure Bet armed: Luminous or Pure Brillion = 2× points! Gleam, Glimmer, Flashy, or Bare = 0 pts.';
+        els.retryFeedback.textContent = '🚀 Sky Bet armed: Starlight or Brillion = 2× points! Aurora, Cloud, Spark, or Bare = 0 pts.';
         els.retryFeedback.classList.remove('hidden');
       } else {
         els.retryFeedback.classList.add('hidden');
@@ -1680,7 +1695,7 @@ function boot() {
       els.btnSonarHint.textContent = '📡 Sonar Used';
       sound.playKeyClick();
       els.retryFeedback.style.color = '#38bdf8';
-      els.retryFeedback.textContent = `📡 Sonar Ping: Try a Gleam/Luminous pick starting with "${pick[0].toUpperCase()}" (${pick.length} chars)!`;
+      els.retryFeedback.textContent = `📡 Radar Ping: Try an Aurora/Starlight pick starting with "${pick[0].toUpperCase()}" (${pick.length} chars)!`;
       els.retryFeedback.classList.remove('hidden');
       els.answerInput.focus();
     });

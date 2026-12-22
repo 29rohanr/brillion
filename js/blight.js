@@ -6,10 +6,10 @@
 // Bluff UX: Never gives away valid answers — if your guess isn't in the database,
 // asks "Not in our database — do you want to BLUFF with '<word>'?"
 
-import { COUNTRIES, US_STATES, CAPITALS, ELEMENTS } from './knowledge.js?v=75';
-import { getWikiBanksSync } from './wiki.js?v=75';
-import { normalize } from './matcher.js?v=75';
-import { sound } from './sound.js?v=75';
+import { COUNTRIES, US_STATES, CAPITALS, ELEMENTS } from './knowledge.js?v=76';
+import { getWikiBanksSync } from './wiki.js?v=76';
+import { normalize } from './matcher.js?v=76';
+import { sound } from './sound.js?v=76';
 
 const PUBLIC_LOBBY_PEER_ID = 'brillion-public-lobby-v1';
 
@@ -806,7 +806,7 @@ export class BluffingBlightGame {
     if (this.fuseMs < 8000) this.fuseMs = 8000;
     if (!isBluff && isDeep) {
       this.fuseMs = Math.max(5500, this.fuseMs - 2000);
-      this.addLog(`${actor.avatar} ${actor.name} played "${displayText}" (🔥 LUMINOUS HEAT: -2s fuse!)`, 'move');
+      this.addLog(`${actor.avatar} ${actor.name} played "${displayText}" (🌠 STARLIGHT HEAT: -2s fuse!)`, 'move');
     } else {
       this.addLog(`${actor.avatar} ${actor.name} played "${displayText}" → passed the Spore!`, 'move');
     }
