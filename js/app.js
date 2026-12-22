@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=81';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=81';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=81';
-import { BluffingBlightGame } from './blight.js?v=81';
-import { sound } from './sound.js?v=81';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=82';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=82';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=82';
+import { BluffingBlightGame } from './blight.js?v=82';
+import { sound } from './sound.js?v=82';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=81')
+  return fetch('./data/packs.json?v=82')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -1229,24 +1229,62 @@ async function renderSummary(pendingGlobalSubmit = null) {
 }
 
 const PUZZLE_SCORES_KEY = 'brillion_puzzle_scores_v1';
-const GLOBAL_SCORES_NS = 'brillion-scores-29rohanr-v1';
-const SCORE_BUCKET_MIDS = [50, 150, 250, 350, 450, 550, 650, 750, 850, 955];
+const GLOBAL_SYNCED_KEY = 'brillion_global_synced_v2';
+const GLOBAL_SCORES_NS = 'brillion-scores-29rohanr-v2';
+// 21 fine-grained 50-point score buckets (0, 50, 100, ..., 1000) for accurate cross-device global average & spread!
+const SCORE_BUCKET_MIDS = [
+  0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500,
+  550, 600, 650, 700, 750, 800, 850, 900, 950, 1000
+];
 
 function scoreToBucket(score) {
   const s = Math.max(0, Math.min(1010, Math.round(Number(score) || 0)));
-  return Math.min(9, Math.floor(s / 100));
+  return Math.min(20, Math.round(s / 50));
 }
 
 function sanitizePid(puzzleId) {
   return String(puzzleId || '0').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 36) || '0';
 }
 
+function getSyncedMap() {
+  try { return JSON.parse(localStorage.getItem(GLOBAL_SYNCED_KEY) || '{}') || {}; }
+  catch (_) { return {}; }
+}
+
+function markSynced(pid) {
+  try {
+    const m = getSyncedMap();
+    m[pid] = true;
+    localStorage.setItem(GLOBAL_SYNCED_KEY, JSON.stringify(m));
+  } catch (_) {}
+}
+
+// Records a player's score globally ONCE per device per puzzle (so replays don't skew the worldwide average!)
 function recordGlobalPuzzleScore(puzzleId, score) {
   const pid = sanitizePid(puzzleId);
+  const synced = getSyncedMap();
+  if (synced[pid]) return Promise.resolve(null);
   const b = scoreToBucket(score);
   return fetch(`https://abacus.jasoncameron.dev/hit/${GLOBAL_SCORES_NS}/p-${pid}-b${b}`)
-    .then(r => (r.ok ? r.json() : null))
+    .then(r => {
+      if (r.ok) markSynced(pid);
+      return r.ok ? r.json() : null;
+    })
     .catch(() => null);
+}
+
+// Auto-sync any previously completed puzzles on this device (e.g. played before global sync existed)
+function syncCompletedScoresToGlobal() {
+  const completed = state.save?.completed || {};
+  const synced = getSyncedMap();
+  const jobs = [];
+  for (const [pid, rec] of Object.entries(completed)) {
+    const clean = sanitizePid(pid);
+    if (!synced[clean] && rec && typeof rec.score === 'number') {
+      jobs.push(recordGlobalPuzzleScore(clean, rec.score));
+    }
+  }
+  return Promise.all(jobs);
 }
 
 async function fetchGlobalPuzzleStats(puzzleId) {
@@ -1272,7 +1310,7 @@ async function fetchGlobalPuzzleStats(puzzleId) {
     const variance = totalPlays >= 2 ? Math.max(0, (sumSq / totalPlays) - mean * mean) : 22500;
     return {
       totalPlays,
-      mean: Math.max(60, Math.min(950, Math.round(mean))),
+      mean: Math.max(40, Math.min(970, Math.round(mean))),
       sd: Math.max(85, Math.min(200, Math.round(Math.sqrt(variance) || 145)))
     };
   } catch (_) {
@@ -1368,30 +1406,20 @@ function drawBellCurveSvg(score, mean, sd, labelText) {
 }
 
 async function renderScoreBellCurve(score, puzzleId, pendingGlobalSubmit = null) {
-  // 1. Instant initial render using local history (or 350 baseline) while global stats load
-  const history = getPuzzleScoreLog(puzzleId);
-  let mean = 350;
-  let sd = 150;
-  if (history.length > 0) {
-    const sum = history.reduce((acc, v) => acc + v, 0);
-    mean = Math.max(60, Math.min(950, Math.round(sum / history.length)));
-    if (history.length >= 2) {
-      const variance = history.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / history.length;
-      sd = Math.max(85, Math.min(200, Math.round(Math.sqrt(variance) || 140)));
-    }
-  }
-  drawBellCurveSvg(score, mean, sd, 'SYNCING GLOBAL AVG...');
+  // 1. Instant initial baseline render while live global stats sync
+  drawBellCurveSvg(score, 350, 150, 'LOADING GLOBAL AVG...');
 
-  // 2. Wait for this player's global score submit (if any), then load REAL global average across ALL devices!
+  // 2. Ensure this player's score for this puzzle is synced once globally, then fetch the shared global average!
   if (pendingGlobalSubmit) {
     try { await pendingGlobalSubmit; } catch (_) {}
+  } else if (state.save?.completed?.[puzzleId]) {
+    try { await recordGlobalPuzzleScore(puzzleId, state.save.completed[puzzleId].score); } catch (_) {}
   }
+
   const globalStats = await fetchGlobalPuzzleStats(puzzleId);
   if (globalStats && globalStats.totalPlays > 0) {
     const pWord = globalStats.totalPlays === 1 ? 'player' : 'players';
     drawBellCurveSvg(score, globalStats.mean, globalStats.sd, `GLOBAL AVG ${globalStats.mean} (${globalStats.totalPlays} ${pWord})`);
-  } else if (history.length > 0) {
-    drawBellCurveSvg(score, mean, sd, `AVG ${mean} (${history.length} local)`);
   } else {
     drawBellCurveSvg(score, 350, 150, 'AVG 350 (baseline)');
   }
@@ -1589,6 +1617,7 @@ function boot() {
   loadWikiBanks();
   loadPacks();
   initOceanCanvas();
+  syncCompletedScoresToGlobal();
   applySavedTheme();
   updateHeaderLevelPill();
   updateLandingButtonLabel();
