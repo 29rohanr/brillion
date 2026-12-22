@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=62';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=62';
-import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=62';
-import { BluffingBlightGame } from './blight.js?v=62';
-import { sound } from './sound.js?v=62';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=63';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=63';
+import { loadWikiBanks, preloadPuzzleMegaBanks } from './wiki.js?v=63';
+import { BluffingBlightGame } from './blight.js?v=63';
+import { sound } from './sound.js?v=63';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -283,7 +283,7 @@ function isSupporterUnlocked() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=62')
+  return fetch('./data/packs.json?v=63')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -546,24 +546,6 @@ function loadQuestion(idx) {
   els.answerInput.classList.remove('shake');
   els.answerInput.value = '';
   els.answerInput.disabled = false;
-  if (els.btnPressureBet) {
-    els.btnPressureBet.addEventListener('click', () => {
-      if (state.pressureBetUsed || state.awaitingNext) return;
-      state.pressureBetArmed = !state.pressureBetArmed;
-      els.btnPressureBet.classList.toggle('armed', state.pressureBetArmed);
-      els.btnPressureBet.textContent = state.pressureBetArmed ? '⚓ ARMED · DEEP CUT+ = 2×!' : '⚓ Pressure Bet (2× · Deep Cut+)';
-      if (state.pressureBetArmed) {
-        els.retryFeedback.style.color = '#fcd34d';
-        els.retryFeedback.textContent = '⚓ Pressure Bet armed: Deep Cut or Brillion = 2× points! Rare, Schooler, Too Clever, or Plankton = 0 pts.';
-        els.retryFeedback.classList.remove('hidden');
-      } else {
-        els.retryFeedback.classList.add('hidden');
-      }
-      sound.playKeyClick();
-      els.answerInput.focus();
-    });
-  }
-
   if (els.btnSonarHint) {
     if (isSupporterUnlocked()) {
       els.btnSonarHint.classList.remove('hidden');
