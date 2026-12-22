@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=76';
-import { getWikiEntriesForQuestion } from './wiki.js?v=76';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=77';
+import { getWikiEntriesForQuestion } from './wiki.js?v=77';
 
 export function normalize(str) {
   if (!str) return '';
@@ -132,9 +132,50 @@ function stripYearsAndPrepositions(normStr) {
   return words.join(' ').trim();
 }
 
+const listExactIndexCache = new WeakMap();
+
+function getExactIndexForHugeList(list, getName) {
+  let idx = listExactIndexCache.get(list);
+  if (idx) return idx;
+  idx = new Map();
+  for (let i = 0; i < list.length; i++) {
+    const item = list[i];
+    const normCanon = normalize(getName(item));
+    if (normCanon && !idx.has(normCanon)) idx.set(normCanon, item);
+  }
+  listExactIndexCache.set(list, idx);
+  return idx;
+}
+
 function findInList(normInput, list, getName, getAliases, allowShortForm = true) {
   const normInputNoArt = stripLeadingArticle(normInput);
   const normInputCore = stripYearsAndPrepositions(normInput);
+
+  // Fast O(1) exact index for huge banks (e.g. 151,767 world cities!)
+  if (list.length > 5000) {
+    const exactMap = getExactIndexForHugeList(list, getName);
+    const direct = exactMap.get(normInput) || (allowShortForm && normInputNoArt.length >= 2 ? exactMap.get(normInputNoArt) : null);
+    if (direct) return { item: direct, matchedText: getName(direct) };
+    // Fast bounded fuzzy check on huge lists (checks matching first letter + close length only)
+    const limitIn = maxAllowedDistance(normInput);
+    if (limitIn > 0) {
+      let bestHuge = null;
+      let bestHugeDist = Infinity;
+      const firstCh = normInput[0];
+      for (const [normCand, item] of exactMap.entries()) {
+        if (normCand[0] !== firstCh) continue;
+        if (Math.abs(normCand.length - normInput.length) > limitIn) continue;
+        const dist = levenshtein(normInput, normCand);
+        if (dist <= limitIn && dist < bestHugeDist) {
+          bestHugeDist = dist;
+          bestHuge = { item, matchedText: getName(item) };
+          if (dist === 1) break;
+        }
+      }
+      if (bestHuge) return bestHuge;
+    }
+    return null;
+  }
 
   // Pass 1: exact normalized match (also matches ignoring leading "the "/"a "/"an ", e.g. "grinch" -> "The Grinch")
   for (const item of list) {
@@ -386,7 +427,9 @@ export function getBrillionTwist(question, puzzleId = 1, qIndex = 0) {
     ...allRaw.too_clever,
     ...allRaw.plankton
   ];
-  if (allNames.length < 25) return null;
+  const promptLower = (question.prompt || '').toLowerCase();
+  // Never shrink small closed sets (<= 55 items, e.g. all 50 US state capitals or 50 US states) with an extra twist
+  if (allNames.length <= 55 || promptLower.includes('state capital')) return null;
 
   const preservesAll5Tiers = (tw) =>
     allRaw.brillion.some(n => tw.test(n)) &&
@@ -395,7 +438,6 @@ export function getBrillionTwist(question, puzzleId = 1, qIndex = 0) {
     allRaw.schooler.some(n => tw.test(n)) &&
     allRaw.plankton.some(n => tw.test(n));
 
-  const promptLower = (question.prompt || '').toLowerCase();
   if (promptLower.includes('4-digit') || promptLower.includes('leap year') || promptLower.includes('20th century')) {
     const yearTwists = [
       { id: 'after_1920', label: 'Must be after the year 1920', test: (s) => Number(String(s).replace(/\D/g, '')) > 1920 },

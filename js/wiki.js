@@ -41,8 +41,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=76').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=76').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=77').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=77').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -66,7 +66,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       const key = rawKey.startsWith('mega:') ? rawKey.slice(5) : rawKey;
       if (!MEGA_LAZY_KEYS.has(key) || Array.isArray(megaStore[key])) continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=76`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=77`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length >= 100) {
@@ -292,19 +292,30 @@ export function getWikiEntriesForQuestion(question) {
   // Check if a mega-bank exists for this key (either explicit "mega:movies" or matching key like "golf_tournaments")
   const megaKey = key.startsWith('mega:') ? key.slice(5) : key;
   if (Array.isArray(megaStore[megaKey]) && megaStore[megaKey].length >= 40) {
+    if (!window.__BRILLION_FORMATTED_MEGA__) window.__BRILLION_FORMATTED_MEGA__ = new Map();
+    if (window.__BRILLION_FORMATTED_MEGA__.has(megaKey)) return window.__BRILLION_FORMATTED_MEGA__.get(megaKey);
     const arr = megaStore[megaKey];
     const n = arr.length;
     const out = new Array(n);
+    const isHugeCities = megaKey === 'world_cities' && n > 50000;
     for (let i = 0; i < n; i++) {
       const name = formatLabel(String(arr[i] || ''));
-      const pct = i / n;
       let tier = 'deep_cut';
-      if (pct < 0.03) tier = 'plankton';
-      else if (pct < 0.15) tier = 'schooler';
-      else if (pct < 0.45) tier = 'rare';
-      else tier = 'deep_cut';
+      if (isHugeCities) {
+        if (i < 1200) tier = 'plankton';
+        else if (i < 5500) tier = 'schooler';
+        else if (i < 25000) tier = 'rare';
+        else tier = 'deep_cut';
+      } else {
+        const pct = i / n;
+        if (pct < 0.03) tier = 'plankton';
+        else if (pct < 0.15) tier = 'schooler';
+        else if (pct < 0.45) tier = 'rare';
+        else tier = 'deep_cut';
+      }
       out[i] = { name, tier, aliases: [], quip: '' };
     }
+    window.__BRILLION_FORMATTED_MEGA__.set(megaKey, out);
     return out;
   }
 
