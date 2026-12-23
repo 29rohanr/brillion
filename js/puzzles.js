@@ -4371,8 +4371,8 @@ export const PUZZLES = [
                       },
                       {
                           "category":  "Famous People",
-                          "prompt":  "Name a famous architect.",
-                          "hint":  "Pioneers of world architecture.",
+                          "prompt":  "Name a famous architect whose last name starts with \"B\", \"G\", or \"M\".",
+                          "hint":  "Narrowed challenge — 2,000+ verified architects!",
                           "answers":  [
                                           {
                                               "name":  "Luis Barragan",
@@ -4494,7 +4494,15 @@ export const PUZZLES = [
                                                           ],
                                               "quip":  ""
                                           }
-                                      ]
+                                      ],
+                          "rule":  {
+                                       "type":  "last_name_starts_with_any",
+                                       "value":  [
+                                                     "b",
+                                                     "g",
+                                                     "m"
+                                                 ]
+                                   }
                       },
                       {
                           "category":  "Pop Culture \u0026 Movies",
@@ -5507,8 +5515,8 @@ export const PUZZLES = [
                       },
                       {
                           "category":  "Food \u0026 Drink",
-                          "prompt":  "Name a dish, street food, or traditional meal from anywhere in the world.",
-                          "hint":  "7,500+ verified global foods \u0026 dishes.",
+                          "prompt":  "Name a traditional dish, soup, or meal starting with \"F\", \"C\", or \"B\".",
+                          "hint":  "Narrowed challenge — 3,000+ verified world dishes!",
                           "wikiBank":  "world_foods",
                           "answers":  [
                                           {
@@ -5671,7 +5679,15 @@ export const PUZZLES = [
                                                           ],
                                               "quip":  ""
                                           }
-                                      ]
+                                      ],
+                          "rule":  {
+                                       "type":  "starts_with_any",
+                                       "value":  [
+                                                     "f",
+                                                     "c",
+                                                     "b"
+                                                 ]
+                                   }
                       },
                       {
                           "category":  "Myth \u0026 Folklore",
@@ -5787,8 +5803,8 @@ export const PUZZLES = [
                       },
                       {
                           "category":  "Famous People",
-                          "prompt":  "Name a famous actor or actress (Hollywood or international).",
-                          "hint":  "11,900+ actors worldwide.",
+                          "prompt":  "Name a famous film or stage actor whose last name starts with \"M\", \"H\", or \"S\".",
+                          "hint":  "Narrowed challenge — 5,000+ verified actors!",
                           "wikiBank":  "actors",
                           "answers":  [
                                           {
@@ -5919,7 +5935,15 @@ export const PUZZLES = [
                                                           ],
                                               "quip":  ""
                                           }
-                                      ]
+                                      ],
+                          "rule":  {
+                                       "type":  "last_name_starts_with_any",
+                                       "value":  [
+                                                     "m",
+                                                     "h",
+                                                     "s"
+                                                 ]
+                                   }
                       },
                       {
                           "category":  "Pop Culture \u0026 Movies",

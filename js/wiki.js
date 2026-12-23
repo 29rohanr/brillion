@@ -1,3 +1,5 @@
+import { satisfiesRule } from './knowledge.js?v=88';
+
 // Wikidata Massive Answer Bank Loader & Sitelink-Based Rarity Ranker
 // Loads ./data/wiki_banks.json (thousands of verified Wikipedia/Wikidata entities)
 // and assigns rarity tiers dynamically from each entity's Wikipedia sitelink percentile.
@@ -41,8 +43,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=87').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=87').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=88').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=88').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -67,7 +69,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       if (!MEGA_LAZY_KEYS.has(key)) continue;
       if (Array.isArray(megaStore[key]) && key !== 'movies') continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=87`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=88`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length > (megaStore[key]?.length || 99)) {
@@ -470,11 +472,28 @@ export async function verifyLiveWithWikidata(rawInput, question) {
       // Accept exact label match, alias match, or close prefix/substring match (e.g. "Ontario" -> "Ontario, California")
       const isMatch = normLbl === normIn || aliasMatch || normLbl.startsWith(normIn + ' ') || normIn.startsWith(normLbl + ' ');
       if (isMatch) {
+        if (question.rule && !satisfiesRule(label, question.rule)) continue;
+        // Check real Wikipedia sitelink count so mega-famous answers (e.g. FIFA World Cup = 180+ langs) rank BARE, NOT Starlight!
+        let liveTier = 'deep_cut';
+        try {
+          if (item.id) {
+            const sUrl = `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(item.id)}&props=sitelinks&format=json&origin=*`;
+            const sResp = await fetch(sUrl);
+            if (sResp.ok) {
+              const sData = await sResp.json();
+              const slCount = Object.keys(sData?.entities?.[item.id]?.sitelinks || {}).length;
+              if (slCount >= 75) liveTier = 'plankton';
+              else if (slCount >= 38) liveTier = 'schooler';
+              else if (slCount >= 16) liveTier = 'rare';
+              else liveTier = 'deep_cut';
+            }
+          }
+        } catch (_) {}
         return {
           name: label,
-          tier: 'deep_cut',
+          tier: liveTier,
           aliases: [trimmed],
-          quip: `${label} — ${desc} (verified live via Wikidata!)`
+          quip: `${label} — ${desc}.`
         };
       }
     }
