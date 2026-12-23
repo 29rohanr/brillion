@@ -1,4 +1,4 @@
-import { satisfiesRule } from './knowledge.js?v=89';
+import { satisfiesRule } from './knowledge.js?v=90';
 
 // Wikidata Massive Answer Bank Loader & Sitelink-Based Rarity Ranker
 // Loads ./data/wiki_banks.json (thousands of verified Wikipedia/Wikidata entities)
@@ -43,8 +43,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=89').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=89').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=90').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=90').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -69,7 +69,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       if (!MEGA_LAZY_KEYS.has(key)) continue;
       if (Array.isArray(megaStore[key]) && key !== 'movies') continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=89`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=90`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length > (megaStore[key]?.length || 99)) {
@@ -433,7 +433,15 @@ const LIVE_DESC_PATTERNS = {
   rocks_minerals:       /\b(mineral|rock|gemstone|ore|crystal|stone)\b/i,
   dinosaurs:            /\b(dinosaur|genus of|theropod|sauropod|ornithischian|ceratopsian|reptile)\b/i,
   weather:              /\b(weather|meteorolog|storm|wind|cloud|cyclone|hurricane|tornado|rain|snow|tsunami|flood|drought|ice|lightning|atmospher)\b/i,
-  venomous_animals:     /\b(snake|viper|cobra|spider|scorpion|jellyfish|octopus|snail|fish|lizard|wasp|bee|hornet|ant|centipede|venomous|species of)\b/i
+  venomous_animals:     /\b(snake|viper|cobra|spider|scorpion|jellyfish|octopus|snail|fish|lizard|wasp|bee|hornet|ant|centipede|venomous|species of)\b/i,
+  musical_instruments:  /\b(musical instrument|brass instrument|string instrument|woodwind|percussion|aerophone|chordophone|idiophone|membranophone|keyboard instrument|drum|flute|horn|lute|harp|pipe|synthesizer)\b/i,
+  mythological_creatures: /\b(mytholog|legendary creature|folklore|monster|spirit|demon|dragon|deity|beast|fairy|yokai)\b/i,
+  spacecraft:           /\b(spacecraft|space probe|space telescope|rover|lander|orbiter|satellite|space mission|rocket|launch vehicle)\b/i,
+  trees:                /\b(species of plant|species of tree|tree|genus of plants|conifer|oak|pine|maple|palm)\b/i,
+  flowers:              /\b(species of plant|flowering plant|flower|genus of plants|orchid|rose|lily)\b/i,
+  desserts:             /\b(dessert|pastry|cake|pie|cookie|confection|sweet|pudding|ice cream|candy)\b/i,
+  beverages:            /\b(drink|beverage|cocktail|tea|coffee|soda|juice|liquor|beer|wine|spirit)\b/i,
+  street_foods:         /\b(dish|street food|snack|food|cuisine|sandwich|noodle|dumpling|flatbread|pastry)\b/i
 };
 
 export async function verifyLiveWithWikidata(rawInput, question) {
