@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=86';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=86';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=86';
-import { BluffingBlightGame } from './blight.js?v=86';
-import { sound } from './sound.js?v=86';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=87';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=87';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=87';
+import { BluffingBlightGame } from './blight.js?v=87';
+import { sound } from './sound.js?v=87';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -311,7 +311,7 @@ function loadCreatorVaultIfLocal() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=86')
+  return fetch('./data/packs.json?v=87')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -580,7 +580,7 @@ function loadQuestion(idx) {
     if (isSupporterUnlocked()) {
       els.btnSonarHint.classList.remove('hidden');
       els.btnSonarHint.disabled = state.sonarHintsLeft <= 0;
-      els.btnSonarHint.textContent = state.sonarHintsLeft > 0 ? `📡 Sonar Hint (${state.sonarHintsLeft})` : '📡 Sonar Used';
+      els.btnSonarHint.textContent = state.sonarHintsLeft > 0 ? `📡 Radar Hint (${state.sonarHintsLeft})` : '📡 Radar Used';
     } else {
       els.btnSonarHint.classList.add('hidden');
     }
@@ -1875,15 +1875,18 @@ function boot() {
       const q = state.activePuzzle?.questions?.[state.qIndex];
       if (!q) return;
       const grouped = getAllTieredAnswers(q, state.activeTwist);
-      const pool = [...(grouped.deep_cut || []), ...(grouped.rare || []), ...(grouped.schooler || [])];
-      if (!pool.length) return;
-      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const brPool = grouped.brillion && grouped.brillion.length
+        ? grouped.brillion
+        : (q.answers?.filter(a => a.tier === 'brillion').map(a => a.name) || []);
+      const pick = brPool[0] || (grouped.deep_cut || [])[0];
+      if (!pick) return;
       state.sonarHintsLeft -= 1;
       els.btnSonarHint.disabled = true;
-      els.btnSonarHint.textContent = '📡 Sonar Used';
+      els.btnSonarHint.textContent = '📡 Radar Used';
       sound.playKeyClick();
-      els.retryFeedback.style.color = '#38bdf8';
-      els.retryFeedback.textContent = `📡 Radar Ping: Try an Aurora/Starlight pick starting with "${pick[0].toUpperCase()}" (${pick.length} chars)!`;
+      const wordCount = pick.trim().split(/\s+/).filter(Boolean).length;
+      els.retryFeedback.style.color = '#fde047';
+      els.retryFeedback.textContent = `🌟 Radar Ping: The BRILLION starts with "${pick[0].toUpperCase()}" (${pick.length} chars · ${wordCount} ${wordCount === 1 ? 'word' : 'words'})!`;
       els.retryFeedback.classList.remove('hidden');
       els.answerInput.focus();
     });
