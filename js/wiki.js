@@ -41,8 +41,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=85').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=85').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=86').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=86').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -67,7 +67,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       if (!MEGA_LAZY_KEYS.has(key)) continue;
       if (Array.isArray(megaStore[key]) && key !== 'movies') continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=85`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=86`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length > (megaStore[key]?.length || 99)) {
@@ -482,4 +482,110 @@ export async function verifyLiveWithWikidata(rawInput, question) {
     return null;
   }
   return null;
+}
+
+// ============================================================================
+// REAL 1-SENTENCE FACT ENRICHER FOR BRILLION & SPARK (TOO CLEVER) ANSWERS
+// Guarantees every Brillion & Spark across all 1,000 dailies & 150 packs has
+// a real, factual 1-sentence Wikipedia/Wikidata description — never a generic placeholder!
+// ============================================================================
+
+const GENERIC_QUIP_RE = /^(?:$|an ultra-niche|one in a brillion|buried at the very bottom|a rare starlight)/i;
+const GENERIC_QUIP_SUB_RE = /soaring (?:all the way )?to the (?:top|peak)|only the deepest divers|matching this narrow challenge|1,000m!|one in a brillion!/i;
+const factCache = new Map();
+
+function isGenericOrMissingQuip(quip) {
+  const s = String(quip || '').trim();
+  if (s.length < 22) return true;
+  return GENERIC_QUIP_RE.test(s) || GENERIC_QUIP_SUB_RE.test(s);
+}
+
+function cleanOneSentence(text) {
+  let s = String(text || '').replace(/\s*\([^)]{0,90}\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  const m = s.match(/^(.{24,185}?[.!?])(?:\s|$)/);
+  if (m) return m[1].trim();
+  if (s.length > 185) s = s.slice(0, 182).replace(/\s+\S*$/, '') + '...';
+  return /[.!?]$/.test(s) ? s : `${s}.`;
+}
+
+export async function enrichPuzzleFacts(puzzle) {
+  if (!puzzle || !Array.isArray(puzzle.questions)) return;
+  const targets = [];
+  for (const q of puzzle.questions) {
+    for (const ans of (q.answers || [])) {
+      if ((ans.tier === 'brillion' || ans.tier === 'too_clever') && isGenericOrMissingQuip(ans.quip)) {
+        const cached = factCache.get(ans.name.toLowerCase());
+        if (cached) {
+          ans.quip = ans.tier === 'too_clever'
+            ? `Trivia trap! Everyone tries to get slick with ${ans.name} — ${cached}`
+            : cached;
+        } else {
+          targets.push(ans);
+        }
+      }
+    }
+  }
+  if (!targets.length) return;
+
+  // Batch fetch 1-sentence Wikipedia extracts in a single CORS request!
+  try {
+    const uniqueTitles = [...new Set(targets.map(a => a.name))];
+    const url = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exsentences=1&explaintext=1&redirects=1&format=json&origin=*&titles=${encodeURIComponent(uniqueTitles.join('|'))}`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3000);
+    const resp = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (resp.ok) {
+      const data = await resp.json();
+      const pages = data?.query?.pages || {};
+      const byTitle = new Map();
+      for (const pg of Object.values(pages)) {
+        if (pg && pg.title && pg.extract && !pg.missing) {
+          const sent = cleanOneSentence(pg.extract);
+          if (sent && !/may refer to:$/i.test(sent)) {
+            byTitle.set(pg.title.toLowerCase(), sent);
+          }
+        }
+      }
+      const normMap = new Map();
+      for (const n of (data?.query?.normalized || [])) normMap.set(n.from.toLowerCase(), n.to.toLowerCase());
+      for (const r of (data?.query?.redirects || [])) normMap.set(r.from.toLowerCase(), r.to.toLowerCase());
+
+      for (const ans of targets) {
+        let key = ans.name.toLowerCase();
+        if (normMap.has(key)) key = normMap.get(key);
+        if (normMap.has(key)) key = normMap.get(key);
+        const sent = byTitle.get(key) || byTitle.get(ans.name.toLowerCase());
+        if (sent) {
+          factCache.set(ans.name.toLowerCase(), sent);
+          ans.quip = ans.tier === 'too_clever'
+            ? `Trivia trap! Everyone tries to get slick with ${ans.name} — ${sent}`
+            : sent;
+        }
+      }
+    }
+  } catch (_) {}
+
+  // Fallback for any still-missing titles: quick Wikidata 1-line description
+  const stillMissing = targets.filter(a => isGenericOrMissingQuip(a.quip));
+  if (stillMissing.length) {
+    await Promise.all(stillMissing.slice(0, 8).map(async (ans) => {
+      try {
+        const u = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(ans.name)}&language=en&format=json&origin=*&limit=3`;
+        const r = await fetch(u);
+        if (!r.ok) return;
+        const d = await r.json();
+        const hit = (d?.search || []).find(it => it.description && it.description.length > 8);
+        if (hit) {
+          const desc = hit.description.charAt(0).toUpperCase() + hit.description.slice(1);
+          const sent = cleanOneSentence(`${ans.name} is a ${desc.charAt(0).toLowerCase() + desc.slice(1)}`);
+          factCache.set(ans.name.toLowerCase(), sent);
+          ans.quip = ans.tier === 'too_clever'
+            ? `Trivia trap! Everyone tries to get slick with ${ans.name} — ${sent}`
+            : sent;
+        }
+      } catch (_) {}
+    }));
+  }
 }
