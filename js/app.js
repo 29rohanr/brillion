@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=83';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=83';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=83';
-import { BluffingBlightGame } from './blight.js?v=83';
-import { sound } from './sound.js?v=83';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=84';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=84';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata } from './wiki.js?v=84';
+import { BluffingBlightGame } from './blight.js?v=84';
+import { sound } from './sound.js?v=84';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -278,12 +278,40 @@ function switchView(name) {
   if (name !== 'blight' && blightGame) blightGame.stop();
 }
 
+function isCreatorLocalhost() {
+  const h = window.location.hostname;
+  return h === '127.0.0.1' || h === 'localhost';
+}
+
 function isSupporterUnlocked() {
-  return localStorage.getItem(SUPPORTER_KEY) === 'true';
+  return isCreatorLocalhost() || localStorage.getItem(SUPPORTER_KEY) === 'true';
+}
+
+function loadCreatorVaultIfLocal() {
+  if (!isCreatorLocalhost()) return Promise.resolve(false);
+  return fetch('/__creator__/upcoming_990.json')
+    .then(r => (r.ok ? r.json() : null))
+    .then(list => {
+      if (!Array.isArray(list) || !list.length) return false;
+      const existingIds = new Set(PUZZLES.map(p => p.id));
+      for (const pz of list) {
+        if (pz && typeof pz.id === 'number' && !existingIds.has(pz.id)) {
+          PUZZLES.push(pz);
+          existingIds.add(pz.id);
+        }
+      }
+      PUZZLES.sort((a, b) => a.id - b.id);
+      window.__BRILLION_CREATOR_MODE__ = true;
+      if (els.headerEdition) {
+        els.headerEdition.textContent = `👑 Creator (${PUZZLES.length})`;
+      }
+      return true;
+    })
+    .catch(() => false);
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=83')
+  return fetch('./data/packs.json?v=84')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -1445,32 +1473,85 @@ function copyShareResults() {
 
 function renderArchiveModal() {
   els.archiveGrid.innerHTML = '';
-  const nums = getAvailableArchiveNumbers();
-  for (const num of nums) {
-    const puzzle = getPuzzleByNumber(num);
-    const saved = state.save.completed[num];
-    const isToday = num === state.todayNum;
-    const tile = document.createElement('button');
-    tile.className = `archive-tile${isToday ? ' today' : ''}`;
-    let scoreLine = '<span class="archive-score" style="color:#7f97b4">Not played yet →</span>';
-    if (saved) {
-      const band = getRankBand(saved.score);
-      scoreLine = `<span class="archive-score" style="color:${band.color}">${band.emoji} ${(saved.score * 10).toLocaleString()}m (${saved.score}/1,010)</span>`;
+  const allNums = getAvailableArchiveNumbers();
+  const isCreator = Boolean(window.__BRILLION_CREATOR_MODE__);
+
+  const renderTiles = (numsToRender) => {
+    // Keep the quick-jump bar at the top if present
+    els.archiveGrid.querySelectorAll('.archive-tile, .archive-empty-note').forEach(el => el.remove());
+    const slice = numsToRender.slice(0, 120);
+    for (const num of slice) {
+      const puzzle = getPuzzleByNumber(num);
+      const saved = state.save.completed[num];
+      const isToday = num === state.todayNum;
+      const isFuture = num > state.todayNum;
+      const tile = document.createElement('button');
+      tile.className = `archive-tile${isToday ? ' today' : ''}`;
+      let scoreLine = '<span class="archive-score" style="color:#7f97b4">Not played yet →</span>';
+      if (saved) {
+        const band = getRankBand(saved.score);
+        scoreLine = `<span class="archive-score" style="color:${band.color}">${band.emoji} ${(saved.score * 10).toLocaleString()}m (${saved.score}/1,010)</span>`;
+      }
+      const badgeTxt = isToday ? 'TODAY' : (isFuture ? 'FUTURE' : (saved ? 'DONE' : 'PLAY'));
+      tile.innerHTML = `
+        <div class="archive-top">
+          <span class="archive-num">#${num}</span>
+          <span class="archive-badge${saved ? ' done' : ''}"${isFuture ? ' style="color:#fde047;border-color:rgba(253,224,71,0.5)"' : ''}>${badgeTxt}</span>
+        </div>
+        <span class="archive-date">${puzzle.date || 'Daily Ascent'}</span>
+        ${scoreLine}
+      `;
+      tile.addEventListener('click', () => {
+        closeModal(els.modalArchive);
+        startPuzzle(num, false);
+      });
+      els.archiveGrid.appendChild(tile);
     }
-    tile.innerHTML = `
-      <div class="archive-top">
-        <span class="archive-num">#${num}</span>
-        <span class="archive-badge${saved ? ' done' : ''}">${isToday ? 'TODAY' : (saved ? 'DONE' : 'PLAY')}</span>
-      </div>
-      <span class="archive-date">${puzzle.date || 'Daily Dive'}</span>
-      ${scoreLine}
+    if (numsToRender.length > slice.length) {
+      const note = document.createElement('div');
+      note.className = 'archive-empty-note';
+      note.style.cssText = 'grid-column:1/-1;text-align:center;font-size:12px;color:#94a3b8;padding:8px';
+      note.textContent = `Showing ${slice.length} of ${numsToRender.length.toLocaleString()} Brillions — type any # (1–${PUZZLES.length}) above to jump right to it!`;
+      els.archiveGrid.appendChild(note);
+    }
+  };
+
+  if (isCreator) {
+    const bar = document.createElement('div');
+    bar.style.cssText = 'grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;margin-bottom:6px;border-radius:10px;background:rgba(253,224,71,0.08);border:1px solid rgba(253,224,71,0.35)';
+    bar.innerHTML = `
+      <span class="mono" style="font-size:11.5px;color:#fde047;font-weight:800">👑 CREATOR VAULT (${PUZZLES.length} BRILLIONS · LOCALHOST ONLY)</span>
+      <input type="number" id="creator-jump-num" min="1" max="${PUZZLES.length}" placeholder="Jump to # (1-${PUZZLES.length})" style="flex:1;min-width:150px;padding:6px 10px;border-radius:6px;border:1px solid #334155;background:#0a1422;color:#fff;font-family:var(--font-mono);font-size:12px" />
+      <button type="button" id="creator-jump-go" class="btn-primary" style="padding:6px 12px;font-size:12px">Play # →</button>
+      <button type="button" id="creator-filter-pub" class="btn-ghost-sm">Published (#1–${state.todayNum})</button>
+      <button type="button" id="creator-filter-fut" class="btn-ghost-sm">Future (#${state.todayNum + 1}–${PUZZLES.length})</button>
     `;
-    tile.addEventListener('click', () => {
+    els.archiveGrid.appendChild(bar);
+
+    const inp = bar.querySelector('#creator-jump-num');
+    const go = () => {
+      const n = Math.max(1, Math.min(PUZZLES.length, parseInt(inp.value, 10) || 0));
+      if (!n) return;
       closeModal(els.modalArchive);
-      startPuzzle(num, false);
+      startPuzzle(n, false);
+    };
+    bar.querySelector('#creator-jump-go').addEventListener('click', go);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    inp.addEventListener('input', () => {
+      const q = inp.value.trim();
+      if (!q) { renderTiles(allNums); return; }
+      renderTiles(allNums.filter(n => String(n).includes(q)));
     });
-    els.archiveGrid.appendChild(tile);
+    bar.querySelector('#creator-filter-pub').addEventListener('click', () => {
+      renderTiles(allNums.filter(n => n <= state.todayNum));
+    });
+    bar.querySelector('#creator-filter-fut').addEventListener('click', () => {
+      const fut = allNums.filter(n => n > state.todayNum).reverse();
+      renderTiles(fut);
+    });
   }
+
+  renderTiles(allNums);
   openModal(els.modalArchive);
 }
 
@@ -1616,6 +1697,7 @@ function initOceanCanvas() {
 function boot() {
   loadWikiBanks();
   loadPacks();
+  loadCreatorVaultIfLocal();
   initOceanCanvas();
   syncCompletedScoresToGlobal();
   applySavedTheme();
