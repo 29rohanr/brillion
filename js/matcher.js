@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=91';
-import { getWikiEntriesForQuestion } from './wiki.js?v=91';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=92';
+import { getWikiEntriesForQuestion } from './wiki.js?v=92';
 
 export function normalize(str) {
   if (!str) return '';
@@ -524,6 +524,30 @@ function getAllTieredAnswersRaw(question) {
     }
   }
 
+  return ensureAll5Tiers(grouped);
+}
+
+// Mathematical 5-tier invariant: EVERY question MUST have Brillion, Starlight (deep_cut),
+// Aurora (rare), Cloud (schooler), AND Bare (plankton) whenever >= 5 valid answers exist!
+function ensureAll5Tiers(grouped) {
+  const required = ['brillion', 'deep_cut', 'rare', 'schooler', 'plankton'];
+  const total = required.reduce((acc, k) => acc + (grouped[k]?.length || 0), 0);
+  if (total < 5) return grouped;
+
+  const donors = ['deep_cut', 'rare', 'schooler', 'plankton'];
+  for (const tid of required) {
+    if (grouped[tid].length > 0) continue;
+    // Borrow 1 answer from the largest available donor tier (from the obscure end for brillion/deep_cut, common end for plankton/schooler)
+    const bestDonor = donors
+      .filter(d => d !== tid && grouped[d].length > 1)
+      .sort((a, b) => grouped[b].length - grouped[a].length)[0];
+    if (bestDonor) {
+      const taken = (tid === 'brillion' || tid === 'deep_cut')
+        ? grouped[bestDonor].pop()
+        : grouped[bestDonor].shift();
+      if (taken) grouped[tid].push(taken);
+    }
+  }
   return grouped;
 }
 
@@ -535,5 +559,5 @@ export function getAllTieredAnswers(question, twist = null) {
   for (const [tier, list] of Object.entries(raw)) {
     out[tier] = list.filter(name => twist.test(name));
   }
-  return out;
+  return ensureAll5Tiers(out);
 }
