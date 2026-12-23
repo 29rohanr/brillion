@@ -1,4 +1,4 @@
-import { satisfiesRule } from './knowledge.js?v=90';
+import { satisfiesRule } from './knowledge.js?v=91';
 
 // Wikidata Massive Answer Bank Loader & Sitelink-Based Rarity Ranker
 // Loads ./data/wiki_banks.json (thousands of verified Wikipedia/Wikidata entities)
@@ -43,8 +43,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=90').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=90').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=91').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=91').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -69,7 +69,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       if (!MEGA_LAZY_KEYS.has(key)) continue;
       if (Array.isArray(megaStore[key]) && key !== 'movies') continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=90`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=91`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length > (megaStore[key]?.length || 99)) {
@@ -594,20 +594,25 @@ export async function enrichPuzzleFacts(puzzle) {
     }
   } catch (_) {}
 
-  // Fallback for any still-missing titles: quick Wikidata 1-line description
+  // Fallback for any still-missing titles: quick Wikidata 1-line description (STRICT exact label match so "Stock" never matches "Stockholm"!)
   const stillMissing = targets.filter(a => isGenericOrMissingQuip(a.quip));
   if (stillMissing.length) {
     await Promise.all(stillMissing.slice(0, 8).map(async (ans) => {
       try {
-        const u = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(ans.name)}&language=en&format=json&origin=*&limit=3`;
+        const u = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(ans.name)}&language=en&format=json&origin=*&limit=8`;
         const r = await fetch(u);
         if (!r.ok) return;
         const d = await r.json();
-        const hit = (d?.search || []).find(it => it.description && it.description.length > 8);
+        const targetLow = ans.name.trim().toLowerCase();
+        const hit = (d?.search || []).find(it =>
+          it.label && it.label.trim().toLowerCase() === targetLow &&
+          it.description && it.description.length > 8 &&
+          !/Wikimedia disambiguation page/i.test(it.description)
+        );
         if (hit) {
-          const desc = hit.description.charAt(0).toUpperCase() + hit.description.slice(1);
-          const sent = cleanOneSentence(`${ans.name} is a ${desc.charAt(0).toLowerCase() + desc.slice(1)}`);
-          factCache.set(ans.name.toLowerCase(), sent);
+          const desc = hit.description.trim();
+          const sent = cleanOneSentence(`${ans.name} — ${desc.charAt(0).toUpperCase() + desc.slice(1)}`);
+          factCache.set(targetLow, sent);
           ans.quip = ans.tier === 'too_clever'
             ? `Trivia trap! Everyone tries to get slick with ${ans.name} — ${sent}`
             : sent;
