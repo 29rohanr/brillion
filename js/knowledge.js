@@ -235,6 +235,48 @@ export function satisfiesRule(text, rule) {
       const [st, ct] = String(rule.value).toLowerCase().split(',');
       return cleanLower.startsWith(st) && lettersOnly.includes(ct);
     }
+    case 'contains_word_any': {
+      const words = cleanLower.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+      const wordSet = new Set(words);
+      return rule.value.some(w => {
+        const lw = String(w).toLowerCase().trim();
+        return lw.includes(' ') ? cleanLower.includes(lw) : wordSet.has(lw);
+      });
+    }
+    case 'starts_with_any':
+      return rule.value.some(s => cleanLower.startsWith(String(s).toLowerCase()));
+    case 'word_count_min':
+      return cleanLower.split(/\s+/).filter(Boolean).length >= Number(rule.value);
+    case 'contains_any_letter':
+      return rule.value.some(ch => lettersOnly.includes(String(ch).toLowerCase()));
+    case 'last_name_starts_with_any': {
+      const parts = cleanLower.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+      if (parts.length < 2) return false;
+      const last = parts[parts.length - 1];
+      return rule.value.some(s => last.startsWith(String(s).toLowerCase()));
+    }
+    case 'first_name_starts_with_any': {
+      const parts = cleanLower.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+      if (parts.length < 2) return false;
+      const first = parts[0];
+      return rule.value.some(s => first.startsWith(String(s).toLowerCase()));
+    }
+    case 'last_name_min_len': {
+      const parts = cleanLower.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+      if (parts.length < 2) return false;
+      return parts[parts.length - 1].length >= Number(rule.value);
+    }
+    case 'last_name_ends_with_any': {
+      const parts = cleanLower.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+      if (parts.length < 2) return false;
+      const last = parts[parts.length - 1];
+      return rule.value.some(s => last.endsWith(String(s).toLowerCase()));
+    }
+    case 'second_word_starts_with_any': {
+      const parts = cleanLower.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+      if (parts.length < 2) return false;
+      return rule.value.some(s => parts[1].startsWith(String(s).toLowerCase()));
+    }
     default:
       return false;
   }
