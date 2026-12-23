@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=88" />
+  <link rel="stylesheet" href="styles.css?v=89" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
@@ -241,10 +241,24 @@
               <span>0</span><span>250</span><span id="bell-peak-label" class="cyan-text">AVG 350</span><span>700</span><span class="gold-text">1,010</span>
             </div>
           </div>
+
+          <!-- Opt-In Global Leaderboard (Cross-Device!) -->
+          <div id="summary-leaderboard-box" class="summary-leaderboard-box">
+            <div class="lb-header">
+              <span class="lb-title">🏆 GLOBAL LEADERBOARD</span>
+              <span id="lb-count" class="lb-count mono">Loading...</span>
+            </div>
+            <form id="lb-optin-form" class="lb-optin-row" autocomplete="off">
+              <input type="text" id="lb-username-input" class="lb-username-input" maxlength="18" placeholder="Opt in: choose a username..." aria-label="Leaderboard Username" />
+              <button type="submit" id="btn-lb-submit" class="btn-primary lb-submit-btn">Post Score ↑</button>
+            </form>
+            <div id="lb-status" class="lb-status hidden"></div>
+            <div id="lb-list" class="lb-list"></div>
+          </div>
         </div>
 
         <div class="summary-actions">
-          <button id="btn-share" class="btn-primary btn-lg">📋 Share Dive Results</button>
+          <button id="btn-share" class="btn-primary btn-lg">📋 Share Results</button>
           <button id="btn-summary-archive" class="btn-secondary btn-lg">🗂️ Archive</button>
           <button id="btn-replay" class="btn-ghost">↻ Replay</button>
         </div>
@@ -511,7 +525,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=88"></script>
+  <script type="module" src="js/app.js?v=89"></script>
   <script data-goatcounter="https://hilolaitn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

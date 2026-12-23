@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=88';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=88';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=88';
-import { BluffingBlightGame } from './blight.js?v=88';
-import { sound } from './sound.js?v=88';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=89';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=89';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=89';
+import { BluffingBlightGame } from './blight.js?v=89';
+import { sound } from './sound.js?v=89';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -311,7 +311,7 @@ function loadCreatorVaultIfLocal() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=88')
+  return fetch('./data/packs.json?v=89')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -1104,8 +1104,9 @@ async function renderSummary(pendingGlobalSubmit = null) {
     els.levelUpBanner.classList.add('hidden');
   }
 
-  // Render live Global Score Distribution Bell Curve across ALL players & devices (defaults to 350 if none yet!)
+  // Render live Global Score Distribution Bell Curve + Opt-In Global Leaderboard
   renderScoreBellCurve(state.score, puzzle.id, pendingGlobalSubmit);
+  renderGlobalLeaderboard(puzzle.id, state.score);
 
   els.summaryBreakdown.innerHTML = '';
   state.results.forEach((r, idx) => {
@@ -1456,6 +1457,151 @@ async function renderScoreBellCurve(score, puzzleId, pendingGlobalSubmit = null)
   } else {
     drawBellCurveSvg(score, 350, 150, 'AVG 350 (baseline)');
   }
+}
+
+// ============================================================================
+// OPT-IN GLOBAL LEADERBOARD (Cross-Device, Custom Username!)
+// ============================================================================
+
+const LEADERBOARD_ENDPOINT = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a2a0cbf5dd6329';
+const LEADERBOARD_USER_KEY = 'brillion_username_v1';
+const LEADERBOARD_UID_KEY = 'brillion_uid_v1';
+
+function getOrCreatePlayerUid() {
+  let uid = localStorage.getItem(LEADERBOARD_UID_KEY);
+  if (!uid) {
+    uid = 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    localStorage.setItem(LEADERBOARD_UID_KEY, uid);
+  }
+  return uid;
+}
+
+async function fetchLeaderboardDoc() {
+  try {
+    const r = await fetch(LEADERBOARD_ENDPOINT);
+    if (!r.ok) return { p: {} };
+    const j = await r.json();
+    return (j && j.data && typeof j.data === 'object') ? j.data : { p: {} };
+  } catch (_) {
+    return { p: {} };
+  }
+}
+
+async function saveLeaderboardScore(puzzleId, username, score) {
+  const pid = sanitizePid(puzzleId);
+  const uid = getOrCreatePlayerUid();
+  const cleanName = String(username || '').replace(/[^a-zA-Z0-9 _.-]/g, '').trim().slice(0, 18);
+  if (!cleanName) return null;
+  localStorage.setItem(LEADERBOARD_USER_KEY, cleanName);
+
+  const doc = await fetchLeaderboardDoc();
+  if (!doc.p || typeof doc.p !== 'object') doc.p = {};
+  const list = Array.isArray(doc.p[pid]) ? doc.p[pid] : [];
+  const crown = isSupporterUnlocked() ? 1 : 0;
+  const clampedScore = Math.max(0, Math.min(1010, Math.round(Number(score) || 0)));
+
+  const existingIdx = list.findIndex(e => e.id === uid);
+  if (existingIdx >= 0) {
+    list[existingIdx] = {
+      id: uid,
+      u: cleanName,
+      s: Math.max(list[existingIdx].s || 0, clampedScore),
+      c: crown
+    };
+  } else {
+    list.push({ id: uid, u: cleanName, s: clampedScore, c: crown });
+  }
+  list.sort((a, b) => (b.s || 0) - (a.s || 0));
+  doc.p[pid] = list.slice(0, 30);
+
+  const putRes = await fetch(LEADERBOARD_ENDPOINT, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'brillion-lb', data: doc })
+  });
+  if (!putRes.ok) return null;
+  return doc.p[pid];
+}
+
+function drawLeaderboardRows(listEl, countEl, entries) {
+  const myUid = getOrCreatePlayerUid();
+  if (countEl) {
+    countEl.textContent = entries.length
+      ? `${entries.length} ${entries.length === 1 ? 'player' : 'players'} ranked`
+      : 'Be the first to opt in!';
+  }
+  if (!entries.length) {
+    listEl.innerHTML = `<div class="lb-empty">No opted-in scores for this Brillion yet. Enter a username above to claim #1!</div>`;
+    return;
+  }
+  listEl.innerHTML = entries.map((ent, idx) => {
+    const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+    const band = getRankBand(ent.s || 0);
+    const isMe = ent.id === myUid;
+    const crown = ent.c ? '👑 ' : '';
+    return `
+      <div class="lb-row${isMe ? ' me' : ''}">
+        <div class="lb-row-left">
+          <span class="lb-rank mono">${medal}</span>
+          <span class="lb-name">${crown}${escapeHtml(ent.u || 'Player')}</span>
+        </div>
+        <div class="lb-row-right mono">
+          <span style="color:${band.color};font-weight:800">${band.emoji} ${ent.s}</span>
+          <span style="color:#7f97b4;font-size:11px">${((ent.s || 0) * 10).toLocaleString()}m</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function renderGlobalLeaderboard(puzzleId, score) {
+  const listEl = document.getElementById('lb-list');
+  const countEl = document.getElementById('lb-count');
+  const form = document.getElementById('lb-optin-form');
+  const input = document.getElementById('lb-username-input');
+  const statusEl = document.getElementById('lb-status');
+  if (!listEl || !form || !input) return;
+
+  const savedUser = localStorage.getItem(LEADERBOARD_USER_KEY) || '';
+  if (savedUser && !input.value) input.value = savedUser;
+  if (statusEl) statusEl.classList.add('hidden');
+  listEl.innerHTML = `<div class="lb-empty">Loading global leaderboard...</div>`;
+
+  const pid = sanitizePid(puzzleId);
+  const doc = await fetchLeaderboardDoc();
+  const entries = Array.isArray(doc?.p?.[pid]) ? doc.p[pid] : [];
+  drawLeaderboardRows(listEl, countEl, entries);
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const uname = input.value.trim();
+    if (!uname) {
+      if (statusEl) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Please enter a username first!';
+        statusEl.classList.remove('hidden');
+      }
+      input.focus();
+      return;
+    }
+    const btn = document.getElementById('btn-lb-submit');
+    if (btn) { btn.disabled = true; btn.textContent = 'Posting...'; }
+    const updated = await saveLeaderboardScore(puzzleId, uname, score);
+    if (btn) { btn.disabled = false; btn.textContent = 'Post Score ↑'; }
+    if (updated) {
+      drawLeaderboardRows(listEl, countEl, updated);
+      if (statusEl) {
+        statusEl.style.color = '#34d399';
+        statusEl.textContent = `🏆 Posted "${uname}" (${score} pts) to the Global Leaderboard!`;
+        statusEl.classList.remove('hidden');
+      }
+      sound.playTier('rare');
+    } else if (statusEl) {
+      statusEl.style.color = '#f87171';
+      statusEl.textContent = 'Could not reach leaderboard right now — please try again.';
+      statusEl.classList.remove('hidden');
+    }
+  };
 }
 
 function copyShareResults() {
