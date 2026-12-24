@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=103';
-import { getWikiEntriesForQuestion } from './wiki.js?v=103';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=104';
+import { getWikiEntriesForQuestion } from './wiki.js?v=104';
 
 export function normalize(str) {
   if (!str) return '';

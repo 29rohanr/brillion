@@ -1,4 +1,4 @@
-import { satisfiesRule } from './knowledge.js?v=103';
+import { satisfiesRule } from './knowledge.js?v=104';
 
 // Wikidata Massive Answer Bank Loader & Sitelink-Based Rarity Ranker
 // Loads ./data/wiki_banks.json (thousands of verified Wikipedia/Wikidata entities)
@@ -45,8 +45,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=103').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=103').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=104').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=104').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -71,7 +71,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       if (!MEGA_LAZY_KEYS.has(key)) continue;
       if (Array.isArray(megaStore[key]) && key !== 'movies') continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=103`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=104`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length > (megaStore[key]?.length || 99)) {
