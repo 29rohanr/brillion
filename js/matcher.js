@@ -3,8 +3,8 @@
 // 2. Exhaustive fallback validator against ALL 197 countries, 50 US states, 195 world capitals,
 //    and 118 chemical elements whenever a question has a rule (so NO valid answer is ever missed!).
 
-import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=101';
-import { getWikiEntriesForQuestion } from './wiki.js?v=101';
+import { DOMAINS, obscurityToTier, satisfiesRule } from './knowledge.js?v=102';
+import { getWikiEntriesForQuestion } from './wiki.js?v=102';
 
 export function normalize(str) {
   if (!str) return '';
@@ -331,6 +331,33 @@ export function matchAnswer(userInput, question) {
   if (wikiEntries.length) {
     const wikiHit = findInList(normInput, wikiEntries, x => x.name, x => x.aliases, allowShortForm);
     if (wikiHit) return wikiHit.item;
+  }
+
+  // 4. Last-name-only pass for People questions (e.g. "Shakespeare" -> "William Shakespeare", "Einstein" -> "Albert Einstein")
+  const pLow = (question.prompt || '').toLowerCase();
+  const isPersonQ = /\b(poet|playwright|author|novelist|actor|actress|director|painter|artist|composer|musician|singer|architect|scientist|researcher|philosopher|mathematician|inventor|explorer|monarch|emperor|queen|chef|comedian|designer|biologist|economist|psychologist|photographer|basketball|tennis|player|guard|president|general|founder|astronaut|laureate|guitarist|rap|hip-hop|jazz|person|people|last name|first name)\b/.test(pLow);
+  if (isPersonQ && !normInput.includes(' ') && normInput.length >= 4 && !/^\d+$/.test(normInput)) {
+    const findByLastName = (list, allowTypo = false) => {
+      let bestFuzzy = null;
+      for (const item of list) {
+        const parts = normalize(item.name).split(' ').filter(Boolean);
+        if (parts.length < 2) continue;
+        const last = parts[parts.length - 1];
+        if (last === normInput) return item;
+        if (allowTypo && !bestFuzzy && normInput.length >= 6 && Math.abs(last.length - normInput.length) <= 1 && levenshtein(normInput, last) === 1) {
+          bestFuzzy = item;
+        }
+      }
+      return bestFuzzy;
+    };
+    const exactCur = findByLastName(curatedPool, false);
+    if (exactCur) return exactCur;
+    const exactWiki = findByLastName(wikiEntries, false);
+    if (exactWiki) return exactWiki;
+    const fuzzyCur = findByLastName(curatedPool, true);
+    if (fuzzyCur) return fuzzyCur;
+    const fuzzyWiki = findByLastName(wikiEntries, true);
+    if (fuzzyWiki) return fuzzyWiki;
   }
 
   return null;
