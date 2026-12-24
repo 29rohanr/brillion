@@ -1,4 +1,4 @@
-import { satisfiesRule } from './knowledge.js?v=100';
+import { satisfiesRule } from './knowledge.js?v=101';
 
 // Wikidata Massive Answer Bank Loader & Sitelink-Based Rarity Ranker
 // Loads ./data/wiki_banks.json (thousands of verified Wikipedia/Wikidata entities)
@@ -29,7 +29,8 @@ const MEGA_LAZY_KEYS = new Set([
   'voice_actors', 'anime_series', 'wines',
   'venomous_animals', 'sharks_rays', 'trees', 'flowers', 'primates', 'big_cats',
   'world_cities', 'scientists', 'movies',
-  'scientists_over_80', 'scientists_in_war', 'scientists_female', 'scientists_nobel'
+  'scientists_over_80', 'scientists_in_war', 'scientists_female', 'scientists_nobel',
+  'basketball_nba', 'basketball_tall', 'basketball_guards'
 ]);
 
 const lazyPromises = {};
@@ -44,8 +45,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=100').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=100').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=101').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=101').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -70,7 +71,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       if (!MEGA_LAZY_KEYS.has(key)) continue;
       if (Array.isArray(megaStore[key]) && key !== 'movies') continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=100`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=101`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length > (megaStore[key]?.length || 99)) {
@@ -95,6 +96,9 @@ export function inferWikiBankKey(question) {
   if (question.wikiBank) return question.wikiBank;
   const p = (question.prompt || '').toLowerCase();
 
+  if (p.includes('played in the nba')) return 'basketball_nba';
+  if (p.includes('basketball player') && (p.includes('6\'7') || p.includes('2.00m') || p.includes('taller'))) return 'basketball_tall';
+  if (p.includes('point guard') || p.includes('shooting guard')) return 'basketball_guards';
   if (p.includes('world city') || p.includes('city anywhere')) return 'world_cities';
   if (p.includes('scientist') && p.includes('over 80')) return 'scientists_over_80';
   if (p.includes('scientist') && p.includes('war')) return 'scientists_in_war';
