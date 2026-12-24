@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=96';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=96';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=96';
-import { BluffingBlightGame } from './blight.js?v=96';
-import { sound } from './sound.js?v=96';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=97';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=97';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=97';
+import { BluffingBlightGame } from './blight.js?v=97';
+import { sound } from './sound.js?v=97';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -311,7 +311,7 @@ function loadCreatorVaultIfLocal() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=96')
+  return fetch('./data/packs.json?v=97')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -1263,21 +1263,22 @@ async function renderSummary(pendingGlobalSubmit = null) {
 }
 
 const PUZZLE_SCORES_KEY = 'brillion_puzzle_scores_v1';
-const GLOBAL_SYNCED_KEY = 'brillion_global_synced_v2';
-const GLOBAL_SCORES_NS = 'brillion-scores-29rohanr-v2';
-// 21 fine-grained 50-point score buckets (0, 50, 100, ..., 1000) for accurate cross-device global average & spread!
-const SCORE_BUCKET_MIDS = [
-  0, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500,
-  550, 600, 650, 700, 750, 800, 850, 900, 950, 1000
-];
-
-function scoreToBucket(score) {
-  const s = Math.max(0, Math.min(1010, Math.round(Number(score) || 0)));
-  return Math.min(20, Math.round(s / 50));
-}
+const GLOBAL_SYNCED_KEY = 'brillion_global_synced_v3';
+const LEADERBOARD_ENDPOINT = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a2a0cbf5dd6329';
+const LEADERBOARD_USER_KEY = 'brillion_username_v1';
+const LEADERBOARD_UID_KEY = 'brillion_uid_v1';
 
 function sanitizePid(puzzleId) {
   return String(puzzleId || '0').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 36) || '0';
+}
+
+function getOrCreatePlayerUid() {
+  let uid = localStorage.getItem(LEADERBOARD_UID_KEY);
+  if (!uid) {
+    uid = 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    localStorage.setItem(LEADERBOARD_UID_KEY, uid);
+  }
+  return uid;
 }
 
 function getSyncedMap() {
@@ -1293,55 +1294,101 @@ function markSynced(pid) {
   } catch (_) {}
 }
 
-// Records a player's score globally ONCE per device per puzzle (so replays don't skew the worldwide average!)
-function recordGlobalPuzzleScore(puzzleId, score) {
-  const pid = sanitizePid(puzzleId);
-  const synced = getSyncedMap();
-  if (synced[pid]) return Promise.resolve(null);
-  const b = scoreToBucket(score);
-  return fetch(`https://abacus.jasoncameron.dev/hit/${GLOBAL_SCORES_NS}/p-${pid}-b${b}`)
-    .then(r => {
-      if (r.ok) markSynced(pid);
-      return r.ok ? r.json() : null;
-    })
-    .catch(() => null);
+async function fetchLeaderboardDoc() {
+  try {
+    const r = await fetch(LEADERBOARD_ENDPOINT, { cache: 'no-store' });
+    if (!r.ok) return { p: {}, s: {} };
+    const j = await r.json();
+    const d = (j && j.data && typeof j.data === 'object') ? j.data : {};
+    if (!d.p || typeof d.p !== 'object') d.p = {};
+    if (!d.s || typeof d.s !== 'object') d.s = {};
+    return d;
+  } catch (_) {
+    return { p: {}, s: {} };
+  }
 }
 
-// Auto-sync any previously completed puzzles on this device (e.g. played before global sync existed)
-function syncCompletedScoresToGlobal() {
+// Records a player's EXACT anonymous score globally ONCE per device per puzzle (1 single reliable request!)
+async function recordGlobalPuzzleScore(puzzleId, score) {
+  const pid = sanitizePid(puzzleId);
+  const synced = getSyncedMap();
+  if (synced[pid]) return null;
+  const uid = getOrCreatePlayerUid();
+  const clamped = Math.max(0, Math.min(1010, Math.round(Number(score) || 0)));
+  try {
+    const doc = await fetchLeaderboardDoc();
+    if (!doc.s[pid] || typeof doc.s[pid] !== 'object') doc.s[pid] = {};
+    doc.s[pid][uid] = clamped;
+    const putRes = await fetch(LEADERBOARD_ENDPOINT, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'brillion-lb', data: doc })
+    });
+    if (putRes.ok) markSynced(pid);
+    return doc;
+  } catch (_) {
+    return null;
+  }
+}
+
+// Auto-sync any previously completed puzzles on this device (in 1 batched write!)
+async function syncCompletedScoresToGlobal() {
   const completed = state.save?.completed || {};
   const synced = getSyncedMap();
-  const jobs = [];
+  const pending = [];
   for (const [pid, rec] of Object.entries(completed)) {
     const clean = sanitizePid(pid);
     if (!synced[clean] && rec && typeof rec.score === 'number') {
-      jobs.push(recordGlobalPuzzleScore(clean, rec.score));
+      pending.push([clean, Math.max(0, Math.min(1010, Math.round(rec.score)))]);
     }
   }
-  return Promise.all(jobs);
+  if (!pending.length) return;
+  const uid = getOrCreatePlayerUid();
+  try {
+    const doc = await fetchLeaderboardDoc();
+    for (const [clean, sc] of pending) {
+      if (!doc.s[clean] || typeof doc.s[clean] !== 'object') doc.s[clean] = {};
+      doc.s[clean][uid] = sc;
+    }
+    const putRes = await fetch(LEADERBOARD_ENDPOINT, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'brillion-lb', data: doc })
+    });
+    if (putRes.ok) {
+      for (const [clean] of pending) markSynced(clean);
+    }
+  } catch (_) {}
 }
 
+// Computes the EXACT global average & standard deviation across ALL players (both anonymous + opted-in leaderboard!)
 async function fetchGlobalPuzzleStats(puzzleId) {
   const pid = sanitizePid(puzzleId);
   try {
-    const counts = await Promise.all(
-      SCORE_BUCKET_MIDS.map((_, idx) =>
-        fetch(`https://abacus.jasoncameron.dev/get/${GLOBAL_SCORES_NS}/p-${pid}-b${idx}`)
-          .then(r => (r.ok ? r.json() : null))
-          .then(d => (d && typeof d.value === 'number' && d.value > 0 ? d.value : 0))
-          .catch(() => 0)
-      )
-    );
-    const totalPlays = counts.reduce((a, c) => a + c, 0);
-    if (totalPlays <= 0) return null;
-    let sum = 0;
-    let sumSq = 0;
-    for (let i = 0; i < counts.length; i++) {
-      sum += counts[i] * SCORE_BUCKET_MIDS[i];
-      sumSq += counts[i] * SCORE_BUCKET_MIDS[i] * SCORE_BUCKET_MIDS[i];
+    const doc = await fetchLeaderboardDoc();
+    const byUid = {};
+    // Merge all anonymous global scores for this puzzle
+    const anonMap = doc.s?.[pid];
+    if (anonMap && typeof anonMap === 'object') {
+      for (const [u, sc] of Object.entries(anonMap)) {
+        if (typeof sc === 'number' && Number.isFinite(sc)) byUid[u] = sc;
+      }
     }
+    // Also merge any opted-in leaderboard scores (deduped by uid so nobody is double-counted!)
+    const lbList = Array.isArray(doc.p?.[pid]) ? doc.p[pid] : [];
+    for (const ent of lbList) {
+      if (ent && ent.id && typeof ent.s === 'number' && Number.isFinite(ent.s)) {
+        byUid[ent.id] = ent.s;
+      }
+    }
+    const vals = Object.values(byUid);
+    const totalPlays = vals.length;
+    if (totalPlays <= 0) return null;
+    const sum = vals.reduce((a, b) => a + b, 0);
     const mean = sum / totalPlays;
-    const variance = totalPlays >= 2 ? Math.max(0, (sumSq / totalPlays) - mean * mean) : 22500;
+    const variance = totalPlays >= 2
+      ? vals.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / totalPlays
+      : 22500;
     return {
       totalPlays,
       mean: Math.max(40, Math.min(970, Math.round(mean))),
@@ -1463,30 +1510,6 @@ async function renderScoreBellCurve(score, puzzleId, pendingGlobalSubmit = null)
 // OPT-IN GLOBAL LEADERBOARD (Cross-Device, Custom Username!)
 // ============================================================================
 
-const LEADERBOARD_ENDPOINT = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a2a0cbf5dd6329';
-const LEADERBOARD_USER_KEY = 'brillion_username_v1';
-const LEADERBOARD_UID_KEY = 'brillion_uid_v1';
-
-function getOrCreatePlayerUid() {
-  let uid = localStorage.getItem(LEADERBOARD_UID_KEY);
-  if (!uid) {
-    uid = 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-    localStorage.setItem(LEADERBOARD_UID_KEY, uid);
-  }
-  return uid;
-}
-
-async function fetchLeaderboardDoc() {
-  try {
-    const r = await fetch(LEADERBOARD_ENDPOINT);
-    if (!r.ok) return { p: {} };
-    const j = await r.json();
-    return (j && j.data && typeof j.data === 'object') ? j.data : { p: {} };
-  } catch (_) {
-    return { p: {} };
-  }
-}
-
 async function saveLeaderboardScore(puzzleId, username, score) {
   const pid = sanitizePid(puzzleId);
   const uid = getOrCreatePlayerUid();
@@ -1496,9 +1519,12 @@ async function saveLeaderboardScore(puzzleId, username, score) {
 
   const doc = await fetchLeaderboardDoc();
   if (!doc.p || typeof doc.p !== 'object') doc.p = {};
+  if (!doc.s || typeof doc.s !== 'object') doc.s = {};
+  if (!doc.s[pid] || typeof doc.s[pid] !== 'object') doc.s[pid] = {};
   const list = Array.isArray(doc.p[pid]) ? doc.p[pid] : [];
   const crown = isSupporterUnlocked() ? 1 : 0;
   const clampedScore = Math.max(0, Math.min(1010, Math.round(Number(score) || 0)));
+  doc.s[pid][uid] = clampedScore;
 
   const existingIdx = list.findIndex(e => e.id === uid);
   if (existingIdx >= 0) {
@@ -1520,6 +1546,9 @@ async function saveLeaderboardScore(puzzleId, username, score) {
     body: JSON.stringify({ name: 'brillion-lb', data: doc })
   });
   if (!putRes.ok) return null;
+  markSynced(pid);
+  // Refresh the Bell Curve immediately with the updated global average too!
+  renderScoreBellCurve(clampedScore, puzzleId);
   return doc.p[pid];
 }
 
