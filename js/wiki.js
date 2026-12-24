@@ -1,4 +1,4 @@
-import { satisfiesRule } from './knowledge.js?v=99';
+import { satisfiesRule } from './knowledge.js?v=100';
 
 // Wikidata Massive Answer Bank Loader & Sitelink-Based Rarity Ranker
 // Loads ./data/wiki_banks.json (thousands of verified Wikipedia/Wikidata entities)
@@ -28,7 +28,8 @@ const MEGA_LAZY_KEYS = new Set([
   'mythological_creatures', 'economists', 'psychologists', 'photographers',
   'voice_actors', 'anime_series', 'wines',
   'venomous_animals', 'sharks_rays', 'trees', 'flowers', 'primates', 'big_cats',
-  'world_cities', 'scientists', 'movies'
+  'world_cities', 'scientists', 'movies',
+  'scientists_over_80', 'scientists_in_war', 'scientists_female', 'scientists_nobel'
 ]);
 
 const lazyPromises = {};
@@ -43,8 +44,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=99').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=99').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=100').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=100').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -69,7 +70,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       if (!MEGA_LAZY_KEYS.has(key)) continue;
       if (Array.isArray(megaStore[key]) && key !== 'movies') continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=99`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=100`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length > (megaStore[key]?.length || 99)) {
@@ -95,6 +96,10 @@ export function inferWikiBankKey(question) {
   const p = (question.prompt || '').toLowerCase();
 
   if (p.includes('world city') || p.includes('city anywhere')) return 'world_cities';
+  if (p.includes('scientist') && p.includes('over 80')) return 'scientists_over_80';
+  if (p.includes('scientist') && p.includes('war')) return 'scientists_in_war';
+  if (p.includes('female scientist')) return 'scientists_female';
+  if (p.includes('nobel prize-winning scientist')) return 'scientists_nobel';
   if (p.includes('scientist or researcher')) return 'scientists';
   if (p.includes('venomous animal')) return 'venomous_animals';
   if (p.includes('shark or ray')) return 'sharks_rays';
