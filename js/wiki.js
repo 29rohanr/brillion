@@ -1,4 +1,4 @@
-import { satisfiesRule } from './knowledge.js?v=102';
+import { satisfiesRule } from './knowledge.js?v=103';
 
 // Wikidata Massive Answer Bank Loader & Sitelink-Based Rarity Ranker
 // Loads ./data/wiki_banks.json (thousands of verified Wikipedia/Wikidata entities)
@@ -45,8 +45,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=102').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=102').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=103').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=103').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -71,7 +71,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       if (!MEGA_LAZY_KEYS.has(key)) continue;
       if (Array.isArray(megaStore[key]) && key !== 'movies') continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=102`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=103`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length > (megaStore[key]?.length || 99)) {
@@ -389,7 +389,7 @@ const LIVE_DESC_PATTERNS = {
   video_games:          /\b(video game|computer game|arcade game|rpg|platformer|shooter)\b/i,
   board_games:          /\b(board game|tabletop game|strategy game)\b/i,
   card_games:           /\b(card game|trick-taking|playing cards)\b/i,
-  books_novels:         /\b(novel|book|novella|literary work|fiction|poem|play|epic|tragedy|comedy|memoir|biography|anthology)\b/i,
+  books_novels:         /\b(novel|book|novella|literary work|fiction|non-fiction|nonfiction|poem|play|epic|tragedy|comedy|memoir|autobiography|biography|anthology|essay|treatise)\b/i,
   poets_playwrights:    /\b(poet|playwright|dramatist|writer|author|lyricist|bard|novelist|librettist)\b/i,
   famous_songs:         /\b(song|single|ballad|track|anthem|composition)\b/i,
   musicals:             /\b(musical|opera|stage|broadway)\b/i,
@@ -465,17 +465,19 @@ export async function verifyLiveWithWikidata(rawInput, question) {
   if (!descRegex) return null;
 
   const queryHintMap = {
-    books_novels: 'novel',
-    movies: 'film',
-    poets_playwrights: 'poet',
-    architects: 'architect',
-    musical_instruments: 'instrument'
+    books_novels: ['book', 'novel', 'memoir'],
+    movies: ['film'],
+    poets_playwrights: ['poet', 'playwright'],
+    architects: ['architect'],
+    musical_instruments: ['instrument']
   };
 
   try {
     const normIn = trimmed.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
     const queries = [trimmed];
-    if (queryHintMap[key]) queries.push(`${trimmed} ${queryHintMap[key]}`);
+    if (queryHintMap[key]) {
+      for (const h of queryHintMap[key]) queries.push(`${trimmed} ${h}`);
+    }
 
     let results = [];
     for (const qStr of queries) {
