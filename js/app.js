@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=97';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=97';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=97';
-import { BluffingBlightGame } from './blight.js?v=97';
-import { sound } from './sound.js?v=97';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=98';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=98';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=98';
+import { BluffingBlightGame } from './blight.js?v=98';
+import { sound } from './sound.js?v=98';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -311,7 +311,7 @@ function loadCreatorVaultIfLocal() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=97')
+  return fetch('./data/packs.json?v=98')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -697,21 +697,20 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     return;
   }
 
-  // KRILLION PRE-SUBMIT AUTOCORRECT CONFIRMATION (as shown in the video!):
-  // If user's input was autocorrected (e.g. "grinch" -> "The Grinch", "tomato" -> "Tomato Soup", "kazakstan" -> "Kazakhstan"),
-  // fill the input with the corrected name and ask to submit again to confirm (or edit)!
+  // PRE-SUBMIT AUTOCORRECT PREVIEW:
+  // If user's input was autocorrected (typo, missing article/word, or Wikidata canonicalization),
+  // show what it autocorrected to inside the input box; pressing Enter again submits it!
   if (!timedOut && !skipped && matched) {
     const cleanSurface = (s) => String(s || '')
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .toLowerCase().replace(/[’'`]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
     const surfIn = cleanSurface(trimmed);
     const surfCanon = cleanSurface(matched.name);
-    const isExactAlias = (matched.aliases || []).some(al => cleanSurface(al) === surfIn);
-    if (surfIn !== surfCanon && !isExactAlias) {
+    if (surfIn !== surfCanon) {
       sound.playKeyClick();
       els.answerInput.value = matched.name;
-      els.retryFeedback.style.color = '#7dd3fc';
-      els.retryFeedback.textContent = `"${trimmed}" → "${matched.name}" · submit again to confirm · or edit`;
+      els.retryFeedback.style.color = '#fde047';
+      els.retryFeedback.textContent = `✨ Autocorrected: "${trimmed}" → "${matched.name}" — press Enter to submit!`;
       els.retryFeedback.classList.remove('hidden');
       els.answerInput.focus();
       els.answerInput.setSelectionRange(matched.name.length, matched.name.length);
