@@ -1,4 +1,4 @@
-import { satisfiesRule } from './knowledge.js?v=110';
+import { satisfiesRule } from './knowledge.js?v=111';
 
 // Wikidata Massive Answer Bank Loader & Sitelink-Based Rarity Ranker
 // Loads ./data/wiki_banks.json (thousands of verified Wikipedia/Wikidata entities)
@@ -30,7 +30,8 @@ const MEGA_LAZY_KEYS = new Set([
   'venomous_animals', 'sharks_rays', 'trees', 'flowers', 'primates', 'big_cats',
   'world_cities', 'scientists', 'movies',
   'scientists_over_80', 'scientists_in_war', 'scientists_female', 'scientists_nobel',
-  'basketball_nba', 'basketball_tall', 'basketball_guards'
+  'basketball_nba', 'basketball_tall', 'basketball_guards',
+  'everyday_objects'
 ]);
 
 const lazyPromises = {};
@@ -45,8 +46,8 @@ export function loadWikiBanks() {
   if (loadPromise) return loadPromise;
 
   loadPromise = Promise.all([
-    fetch('./data/wiki_banks.json?v=110').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/mega_banks.json?v=110').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch('./data/wiki_banks.json?v=111').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/mega_banks.json?v=111').then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ]).then(([wikiData, megaData]) => {
     banksCache = wikiData || {};
     megaCache = megaData || {};
@@ -71,7 +72,7 @@ export function preloadPuzzleMegaBanks(puzzle) {
       if (!MEGA_LAZY_KEYS.has(key)) continue;
       if (Array.isArray(megaStore[key]) && key !== 'movies') continue;
       if (!lazyPromises[key]) {
-        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=110`)
+        lazyPromises[key] = fetch(`./data/mega/${key}.json?v=111`)
           .then(r => (r.ok ? r.json() : null))
           .then(arr => {
             if (Array.isArray(arr) && arr.length > (megaStore[key]?.length || 99)) {
@@ -96,6 +97,7 @@ export function inferWikiBankKey(question) {
   if (question.wikiBank) return question.wikiBank;
   const p = (question.prompt || '').toLowerCase();
 
+  if (p.includes('suitcase') || p.includes('closet') || p.includes('wardrobe') || p.includes('kitchen drawer') || p.includes('backpack') || p.includes('medicine cabinet') || p.includes('toolbox') || p.includes('office desk') || p.includes('camping or hiking') || p.includes('everyday object')) return 'everyday_objects';
   if (p.includes('played in the nba')) return 'basketball_nba';
   if (p.includes('basketball player') && (p.includes('6\'7') || p.includes('2.00m') || p.includes('taller'))) return 'basketball_tall';
   if (p.includes('point guard') || p.includes('shooting guard')) return 'basketball_guards';
@@ -451,7 +453,8 @@ const LIVE_DESC_PATTERNS = {
   flowers:              /\b(species of plant|flowering plant|flower|genus of plants|orchid|rose|lily)\b/i,
   desserts:             /\b(dessert|pastry|cake|pie|cookie|confection|sweet|pudding|ice cream|candy)\b/i,
   beverages:            /\b(drink|beverage|cocktail|tea|coffee|soda|juice|liquor|beer|wine|spirit)\b/i,
-  street_foods:         /\b(dish|street food|snack|food|cuisine|sandwich|noodle|dumpling|flatbread|pastry)\b/i
+  street_foods:         /\b(dish|street food|snack|food|cuisine|sandwich|noodle|dumpling|flatbread|pastry)\b/i,
+  everyday_objects:     /\b(clothing|garment|footwear|headgear|accessory|tool|utensil|cookware|kitchenware|appliance|container|bag|luggage|stationery|toiletries|cosmetic|hygiene|furniture|household|camping|equipment|device|implement|fastener|item|object)\b/i
 };
 
 export async function verifyLiveWithWikidata(rawInput, question) {

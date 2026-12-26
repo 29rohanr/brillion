@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=110" />
+  <link rel="stylesheet" href="styles.css?v=111" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
@@ -161,6 +161,30 @@
       </div>
 
       <div id="game-challenge-pill" class="game-challenge-pill mono hidden"></div>
+
+      <!-- 2-Category Choice Card (Pick 1 of 2 categories before the 25s timer starts!) -->
+      <div class="category-choice-card krill-card hidden" id="category-choice-card">
+        <div class="card-top-meta">
+          <span class="card-prompt-kicker mono" id="choice-kicker">PROMPT 1 OF 7 · CHOOSE YOUR CATEGORY</span>
+          <span class="choice-timer-note mono">TIMER PAUSED</span>
+        </div>
+        <h2 class="choice-heading">Pick Your Category for Round <span id="choice-round-num">1</span></h2>
+        <p class="choice-sub">Choose whichever category you feel best about — your 25-second timer starts as soon as you pick!</p>
+        <div class="choice-grid">
+          <button type="button" id="btn-choice-a" class="choice-option-btn opt-a">
+            <span class="choice-badge mono">OPTION A</span>
+            <span id="choice-a-emoji" class="choice-emoji">🌍</span>
+            <span id="choice-a-cat" class="choice-cat-name">World Geography</span>
+            <span class="choice-cta mono">PLAY THIS ↑</span>
+          </button>
+          <button type="button" id="btn-choice-b" class="choice-option-btn opt-b">
+            <span class="choice-badge mono">OPTION B</span>
+            <span id="choice-b-emoji" class="choice-emoji">🧳</span>
+            <span id="choice-b-cat" class="choice-cat-name">Everyday Objects</span>
+            <span class="choice-cta mono">PLAY THIS ↑</span>
+          </button>
+        </div>
+      </div>
 
       <!-- Prompt Card (Dark navy scanline card over ocean) -->
       <div class="question-card krill-card" id="question-card">
@@ -543,13 +567,13 @@
         <button class="modal-close" data-close="modal-help" aria-label="Close">✕</button>
       </div>
       <div class="help-body">
-        <p><strong>Brillion</strong> is a daily sky-ascent trivia game: <strong>7 questions</strong>, <strong>25 seconds</strong> each. Rarer answers rise higher from the barren ground and shine brighter in the sky!</p>
+        <p><strong>Brillion</strong> is a daily sky-ascent trivia game: <strong>7 questions</strong>, <strong>25 seconds</strong> each. Before every round, <strong>choose 1 of 2 categories</strong> — then give your rarest valid answer to rise higher and shine brighter!</p>
         <ul class="help-list">
           <li><strong>Q1:</strong> Geography (Countries, States, or Cities — 25+ valid answers!)</li>
           <li><strong>Q2:</strong> Chemical Element</li>
           <li><strong>Q3:</strong> Sports</li>
           <li><strong>Q4:</strong> Foods &amp; Drinks</li>
-          <li><strong>Q5:</strong> Days, Holidays, Years, Months, Festivals, or Religions</li>
+          <li><strong>Q5:</strong> Everyday Objects &amp; Items (Suitcase, Closet, Kitchen, Toolbox, etc.) or World Culture</li>
           <li><strong>Q6:</strong> Famous People (outside sports &amp; the periodic table)</li>
           <li><strong>Q7:</strong> Pop Culture, Movies, or Miscellaneous</li>
         </ul>
@@ -589,7 +613,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=110"></script>
+  <script type="module" src="js/app.js?v=111"></script>
   <script data-goatcounter="https://hilolaitn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

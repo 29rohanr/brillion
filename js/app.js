@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=110';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=110';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=110';
-import { BluffingBlightGame } from './blight.js?v=110';
-import { sound } from './sound.js?v=110';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=111';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=111';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=111';
+import { BluffingBlightGame } from './blight.js?v=111';
+import { sound } from './sound.js?v=111';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -51,6 +51,8 @@ function getLevelInfo(totalPts) {
 }
 
 let packsData = [];
+let altChoicesData = [];
+let altChoicesPromise = null;
 let blightGame = null;
 let lastBlightMode = 'bots';
 let lastBlightNames = [];
@@ -164,7 +166,10 @@ const state = {
   timerId: null,
   awaitingNext: false,
   activeChallenge: null,
-  isReplayRun: false
+  isReplayRun: false,
+  roundPairs: [],
+  chosenQuestions: [],
+  chosenSides: []
 };
 
 const els = {
@@ -222,6 +227,15 @@ const els = {
   hudDepth: document.getElementById('hud-depth'),
   hudScore: document.getElementById('hud-score'),
   diveDots: document.getElementById('dive-dots'),
+  categoryChoiceCard: document.getElementById('category-choice-card'),
+  choiceKicker: document.getElementById('choice-kicker'),
+  choiceRoundNum: document.getElementById('choice-round-num'),
+  btnChoiceA: document.getElementById('btn-choice-a'),
+  btnChoiceB: document.getElementById('btn-choice-b'),
+  choiceAEmoji: document.getElementById('choice-a-emoji'),
+  choiceACat: document.getElementById('choice-a-cat'),
+  choiceBEmoji: document.getElementById('choice-b-emoji'),
+  choiceBCat: document.getElementById('choice-b-cat'),
   questionCard: document.getElementById('question-card'),
   cardKicker: document.getElementById('card-kicker'),
 
@@ -320,7 +334,7 @@ function loadCreatorVaultIfLocal() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=110')
+  return fetch('./data/packs.json?v=111')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -338,6 +352,127 @@ function applySavedTheme() {
   document.querySelectorAll('.theme-chip-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.theme === saved);
   });
+}
+
+function loadAltChoices() {
+  if (altChoicesPromise) return altChoicesPromise;
+  altChoicesPromise = fetch('./data/alt_choices.json?v=111')
+    .then(r => (r.ok ? r.json() : []))
+    .then(data => { altChoicesData = Array.isArray(data) ? data : []; return altChoicesData; })
+    .catch(() => { altChoicesData = []; return []; });
+  return altChoicesPromise;
+}
+
+function getCategoryEmoji(cat) {
+  const c = String(cat || '').toLowerCase();
+  if (c.includes('object') || c.includes('item')) return '🧳';
+  if (c.includes('geo') || c.includes('world')) return '🌍';
+  if (c.includes('element') || c.includes('chem') || c.includes('science') || c.includes('space')) return '🧪';
+  if (c.includes('sport')) return '⚽';
+  if (c.includes('food') || c.includes('drink') || c.includes('cuisine')) return '🍽️';
+  if (c.includes('nature') || c.includes('wild') || c.includes('animal')) return '🌿';
+  if (c.includes('music') || c.includes('art')) return '🎵';
+  if (c.includes('book') || c.includes('lit')) return '📚';
+  if (c.includes('film') || c.includes('movie') || c.includes('pop')) return '🎬';
+  if (c.includes('game')) return '🎲';
+  if (c.includes('myth') || c.includes('folk')) return '🐉';
+  if (c.includes('people') || c.includes('famous') || c.includes('history')) return '🌟';
+  if (c.includes('date') || c.includes('holiday')) return '🗓️';
+  return '✨';
+}
+
+function buildRoundPairs(puzzle) {
+  const qs = puzzle?.questions || [];
+  const pool = altChoicesData.length ? altChoicesData : [];
+  const seedBase = String(puzzle?.id || '1').split('').reduce((acc, ch) => ((acc * 31 + ch.charCodeAt(0)) >>> 0), 7);
+  const usedPrompts = new Set(qs.map(q => (q.prompt || '').toLowerCase()));
+  const pairs = [];
+
+  for (let i = 0; i < qs.length; i++) {
+    const optA = qs[i];
+    let optB = null;
+    if (pool.length) {
+      const start = (seedBase + i * 5) % pool.length;
+      for (let step = 0; step < pool.length; step++) {
+        const cand = pool[(start + step) % pool.length];
+        if (!cand) continue;
+        const sameCat = (cand.category || '').toLowerCase() === (optA.category || '').toLowerCase();
+        if (!sameCat && !usedPrompts.has((cand.prompt || '').toLowerCase())) {
+          optB = cand;
+          usedPrompts.add((cand.prompt || '').toLowerCase());
+          break;
+        }
+      }
+      if (!optB) {
+        optB = pool[start];
+      }
+    }
+    pairs.push({ a: optA, b: optB });
+  }
+  return pairs;
+}
+
+function getActiveQuestion(idx) {
+  return state.chosenQuestions[idx] || state.activePuzzle?.questions?.[idx];
+}
+
+async function showCategoryChoice(idx) {
+  if (!altChoicesData.length) {
+    await loadAltChoices();
+    if (altChoicesData.length && state.activePuzzle) {
+      state.roundPairs = buildRoundPairs(state.activePuzzle);
+      preloadPuzzleMegaBanks({ questions: state.roundPairs.flatMap(p => [p.a, p.b].filter(Boolean)) });
+    }
+  }
+  const pair = state.roundPairs[idx] || { a: state.activePuzzle.questions[idx], b: null };
+  // If no distinct Option B is available yet, go straight into Option A
+  if (!pair.b || !els.categoryChoiceCard) {
+    state.chosenQuestions[idx] = pair.a;
+    state.chosenSides[idx] = 'A';
+    loadQuestion(idx);
+    return;
+  }
+
+  stopTimer();
+  state.awaitingNext = false;
+  els.hudProgress.textContent = `PROMPT ${idx + 1} OF 7`;
+  els.hudDepth.textContent = `${state.depth.toLocaleString()}m`;
+  els.hudScore.textContent = String(state.score);
+  if (els.hudCombo) {
+    if (state.deepCombo >= 2) {
+      els.hudCombo.textContent = `🔥 ${state.deepCombo}× COMBO`;
+      els.hudCombo.classList.remove('hidden');
+    } else {
+      els.hudCombo.classList.add('hidden');
+    }
+  }
+
+  els.choiceKicker.textContent = `PROMPT ${idx + 1} OF 7 · CHOOSE YOUR CATEGORY`;
+  els.choiceRoundNum.textContent = String(idx + 1);
+  els.choiceAEmoji.textContent = getCategoryEmoji(pair.a.category);
+  els.choiceACat.textContent = pair.a.category || 'Category A';
+  els.choiceBEmoji.textContent = getCategoryEmoji(pair.b.category);
+  els.choiceBCat.textContent = pair.b.category || 'Category B';
+
+  els.questionCard.classList.add('hidden');
+  els.revealPanel.classList.add('hidden');
+  els.categoryChoiceCard.classList.remove('hidden');
+  renderDiveDots();
+
+  els.btnChoiceA.onclick = () => {
+    sound.playKeyClick();
+    state.chosenQuestions[idx] = pair.a;
+    state.chosenSides[idx] = 'A';
+    els.categoryChoiceCard.classList.add('hidden');
+    loadQuestion(idx);
+  };
+  els.btnChoiceB.onclick = () => {
+    sound.playKeyClick();
+    state.chosenQuestions[idx] = pair.b;
+    state.chosenSides[idx] = 'B';
+    els.categoryChoiceCard.classList.add('hidden');
+    loadQuestion(idx);
+  };
 }
 
 function startPackGame(pack, game, forceReplay = false) {
@@ -365,6 +500,10 @@ function startPackGame(pack, game, forceReplay = false) {
   }
 
   state.isReplayRun = Boolean(forceReplay && existing);
+  state.roundPairs = buildRoundPairs(puzzleObj);
+  state.chosenQuestions = [];
+  state.chosenSides = [];
+  preloadPuzzleMegaBanks({ questions: state.roundPairs.flatMap(p => [p.a, p.b].filter(Boolean)) });
   state.qIndex = 0;
   state.results = [];
   state.score = 0;
@@ -379,7 +518,7 @@ function startPackGame(pack, game, forceReplay = false) {
   if (els.gameChallengePill) els.gameChallengePill.classList.add('hidden');
   switchView('game');
   renderDiveDots();
-  loadQuestion(0);
+  showCategoryChoice(0);
 }
 
 function renderPacksModal() {
@@ -518,6 +657,10 @@ function startPuzzle(puzzleNum, forceReplay = false) {
   }
 
   state.isReplayRun = Boolean(forceReplay && existing);
+  state.roundPairs = buildRoundPairs(puzzle);
+  state.chosenQuestions = [];
+  state.chosenSides = [];
+  preloadPuzzleMegaBanks({ questions: state.roundPairs.flatMap(p => [p.a, p.b].filter(Boolean)) });
   state.qIndex = 0;
   state.results = [];
   state.score = 0;
@@ -540,7 +683,7 @@ function startPuzzle(puzzleNum, forceReplay = false) {
   }
   switchView('game');
   renderDiveDots();
-  loadQuestion(0);
+  showCategoryChoice(0);
 }
 
 function renderDiveDots() {
@@ -560,7 +703,7 @@ function renderDiveDots() {
 }
 
 function loadQuestion(idx) {
-  const q = state.activePuzzle.questions[idx];
+  const q = getActiveQuestion(idx);
   state.awaitingNext = false;
   state.activeTwist = getBrillionTwist(q, state.activePuzzle.id, idx);
 
@@ -662,7 +805,7 @@ function stopTimer() {
 async function submitAnswer(rawInput, timedOut = false, skipped = false) {
   if (state.awaitingNext || state.verifyingLive) return;
 
-  const q = state.activePuzzle.questions[state.qIndex];
+  const q = getActiveQuestion(state.qIndex);
   const trimmed = rawInput.trim();
 
   if (!timedOut && !skipped && !trimmed) {
@@ -790,7 +933,8 @@ async function submitAnswer(rawInput, timedOut = false, skipped = false) {
     comboAtHit: state.deepCombo,
     comboBonus,
     quip: matched?.quip || '',
-    timedOut
+    timedOut,
+    chosenSide: state.chosenSides[state.qIndex] || 'A'
   };
   state.results.push(record);
 
@@ -1027,7 +1171,7 @@ function advanceQuestion() {
   sound.playDescend();
   if (state.qIndex < 6) {
     state.qIndex += 1;
-    loadQuestion(state.qIndex);
+    showCategoryChoice(state.qIndex);
   } else {
     finishPuzzle();
   }
@@ -1097,8 +1241,12 @@ function updateHeaderLevelPill() {
 // ============================================================================
 
 async function renderSummary(pendingGlobalSubmit = null) {
+  await loadAltChoices();
+  const chosenForPreload = state.chosenQuestions.length
+    ? state.chosenQuestions
+    : buildRoundPairs(state.activePuzzle).flatMap(p => [p.a, p.b].filter(Boolean));
   await Promise.all([
-    preloadPuzzleMegaBanks(state.activePuzzle),
+    preloadPuzzleMegaBanks({ questions: chosenForPreload }),
     enrichPuzzleFacts(state.activePuzzle)
   ]);
   switchView('summary');
@@ -1164,8 +1312,10 @@ async function renderSummary(pendingGlobalSubmit = null) {
   renderGlobalLeaderboard(puzzle.id, officialFirstScore, state.isReplayRun);
 
   els.summaryBreakdown.innerHTML = '';
+  const pairsForSummary = state.roundPairs.length === 7 ? state.roundPairs : buildRoundPairs(puzzle);
   state.results.forEach((r, idx) => {
-    const q = puzzle.questions[idx];
+    const q = state.chosenQuestions[idx]
+      || (r.chosenSide === 'B' && pairsForSummary[idx]?.b ? pairsForSummary[idx].b : puzzle.questions[idx]);
     const tier = TIERS[r.tierId];
     const twist = getBrillionTwist(q, puzzle.id, idx);
     const allGrouped = getAllTieredAnswers(q, twist);
@@ -1936,6 +2086,7 @@ function initOceanCanvas() {
 function boot() {
   loadWikiBanks();
   loadPacks();
+  loadAltChoices();
   loadCreatorVaultIfLocal();
   initOceanCanvas();
   syncCompletedScoresToGlobal();
@@ -2116,7 +2267,7 @@ function boot() {
   if (els.btnSonarHint) {
     els.btnSonarHint.addEventListener('click', () => {
       if (!isSupporterUnlocked() || state.sonarHintsLeft <= 0 || state.awaitingNext) return;
-      const q = state.activePuzzle?.questions?.[state.qIndex];
+      const q = getActiveQuestion(state.qIndex);
       if (!q) return;
       const grouped = getAllTieredAnswers(q, state.activeTwist);
       const brPool = grouped.brillion && grouped.brillion.length

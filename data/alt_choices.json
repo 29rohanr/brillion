@@ -1,0 +1,410 @@
+[
+  {
+    "category": "Everyday Objects",
+    "prompt": "Name an item you might pack in a suitcase for a trip.",
+    "hint": "Think beyond obvious staples like socks or a toothbrush — niche travel gear rises highest!",
+    "wikiBank": "everyday_objects",
+    "answers": [
+      { "name": "Dopp Kit", "tier": "brillion", "aliases": ["dopp bag"], "quip": "Named after leather craftsman Charles Doppelt, who invented the structured men's toiletry bag in 1919." },
+      { "name": "Collar Stays", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Garment Steamer", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Luggage Scale", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Money Belt", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Packing Cubes", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Travel Adapter", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Neck Pillow", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Sleep Mask", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Luggage Tag", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Deodorant", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Sunglasses", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Pajamas", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Sunscreen", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Toothbrush", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Socks", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Passport", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Shirt", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Phone Charger", "tier": "plankton", "aliases": ["charger"], "quip": "" }
+    ]
+  },
+  {
+    "category": "Everyday Objects",
+    "prompt": "Name an item you might find in a bedroom closet or wardrobe.",
+    "hint": "Obvious clothes stay on the ground — rare wardrobe accessories rise into Starlight!",
+    "wikiBank": "everyday_objects",
+    "answers": [
+      { "name": "Cedar Shoe Tree", "tier": "brillion", "aliases": ["shoe tree"], "quip": "Unfinished aromatic red cedar shoe trees absorb moisture after wear and keep leather dress shoes from creasing." },
+      { "name": "Valet Stand", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Trouser Press", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Clothes Brush", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Hatbox", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Mothballs", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Cufflinks", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Suspenders", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Trench Coat", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Bow Tie", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Sweater", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Scarf", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Bathrobe", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Coat Hanger", "tier": "plankton", "aliases": ["hanger"], "quip": "" },
+      { "name": "Shirt", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Shoes", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Jacket", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Everyday Objects",
+    "prompt": "Name an item you might find in a kitchen drawer or cabinet.",
+    "hint": "Skip spoons and forks — specialty culinary gadgets shine brightest!",
+    "wikiBank": "everyday_objects",
+    "answers": [
+      { "name": "Mezzaluna", "tier": "brillion", "aliases": [], "quip": "Italian for 'half-moon', this curved rocking blade chops herbs and garlic in seconds with two handles." },
+      { "name": "Chinois", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Mandoline Slicer", "tier": "deep_cut", "aliases": ["mandoline"], "quip": "" },
+      { "name": "Microplane", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Bench Scraper", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Garlic Press", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Rolling Pin", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Corkscrew", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Measuring Cup", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Whisk", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Peeler", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Colander", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Spoon", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Fork", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Knife", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Plate", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Everyday Objects",
+    "prompt": "Name an item you might find in a garage, shed, or toolbox.",
+    "hint": "Look past hammers and wrenches to specialist craft tools!",
+    "wikiBank": "everyday_objects",
+    "answers": [
+      { "name": "Spokeshave", "tier": "brillion", "aliases": [], "quip": "Originally invented to shape wooden wagon wheel spokes, this two-handled blade smooths curved wood." },
+      { "name": "Plumb Bob", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Feeler Gauge", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Chalk Line", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Stud Finder", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Allen Wrench", "tier": "rare", "aliases": ["hex key"], "quip": "" },
+      { "name": "Spirit Level", "tier": "rare", "aliases": ["level"], "quip": "" },
+      { "name": "Soldering Iron", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Multimeter", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Duct Tape", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Crowbar", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Flashlight", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Hammer", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Screwdriver", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Wrench", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Drill", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Everyday Objects",
+    "prompt": "Name an item you might find on an office desk or in a study.",
+    "hint": "Pens and laptops are Bare — classic drafting or correspondence tools soar high!",
+    "wikiBank": "everyday_objects",
+    "answers": [
+      { "name": "French Curve", "tier": "brillion", "aliases": [], "quip": "A flat drafting template cut with smooth mathematical spirals used by designers to draw precise curves by hand." },
+      { "name": "Blotting Paper", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Wax Seal", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Slide Rule", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Letter Opener", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Binder Clip", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Hole Punch", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Correction Tape", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Protractor", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Highlighter", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Paperclip", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Calculator", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Pen", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Pencil", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Notebook", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Stapler", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Everyday Objects",
+    "prompt": "Name an item you might pack for a camping or hiking trip.",
+    "hint": "Tents and sleeping bags stay low — backcountry expedition gear rises into space!",
+    "wikiBank": "everyday_objects",
+    "answers": [
+      { "name": "Bivvy Sack", "tier": "brillion", "aliases": ["bivy sack", "bivouac sack"], "quip": "An ultralight waterproof shell that slips over a sleeping bag so mountaineers can sleep on ledges without a tent." },
+      { "name": "Ferro Rod", "tier": "deep_cut", "aliases": ["ferrocerium rod"], "quip": "" },
+      { "name": "Signal Mirror", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Crampons", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Tinderbox", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Carabiner", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Headlamp", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Dry Bag", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Paracord", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Pocket Knife", "tier": "schooler", "aliases": ["swiss army knife"], "quip": "" },
+      { "name": "Lantern", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "First Aid Kit", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Tent", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Sleeping Bag", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Flashlight", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Compass", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Everyday Objects",
+    "prompt": "Name an item you might find in a bathroom or medicine cabinet.",
+    "hint": "Toothbrushes and soap are Bare — specialized grooming items shine brightest!",
+    "wikiBank": "everyday_objects",
+    "answers": [
+      { "name": "Styptic Pencil", "tier": "brillion", "aliases": [], "quip": "A small medicated mineral stick made of aluminum sulfate used by barbers since the 1800s to seal tiny shaving nicks instantly." },
+      { "name": "Neti Pot", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Tongue Scraper", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Shaving Brush", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Cuticle Pusher", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Tweezers", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Nail Clippers", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Pumice Stone", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Contact Lens Case", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Mouthwash", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Dental Floss", "tier": "schooler", "aliases": ["floss"], "quip": "" },
+      { "name": "Hair Dryer", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Toothbrush", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Toothpaste", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Soap", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Towel", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "World Geography",
+    "prompt": "Name a famous river anywhere in the world.",
+    "hint": "The Nile and Amazon are Bare — lesser-known waterways soar high!",
+    "wikiBank": "rivers",
+    "answers": [
+      { "name": "Okavango River", "tier": "brillion", "aliases": ["okavango"], "quip": "Rather than emptying into an ocean, southern Africa's Okavango fans out into an inland desert delta in Botswana." },
+      { "name": "Irrawaddy", "tier": "deep_cut", "aliases": ["ayeyarwady"], "quip": "" },
+      { "name": "Orinoco", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Zambezi", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Mekong", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Danube", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Thames", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Nile", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Amazon", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Mississippi", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "World Geography",
+    "prompt": "Name a famous mountain or peak anywhere on Earth.",
+    "hint": "Everest and Fuji stay near the ground — remote peaks climb to Starlight!",
+    "wikiBank": "mountains",
+    "answers": [
+      { "name": "Mount Roraima", "tier": "brillion", "aliases": ["roraima"], "quip": "A sheer 2,810-meter tabletop tepui at the triple border of Venezuela, Brazil, and Guyana that inspired Arthur Conan Doyle's The Lost World." },
+      { "name": "Annapurna", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Eiger", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Aconcagua", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Denali", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Matterhorn", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Kilimanjaro", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Mount Everest", "tier": "plankton", "aliases": ["everest"], "quip": "" },
+      { "name": "Mount Fuji", "tier": "plankton", "aliases": ["fuji"], "quip": "" }
+    ]
+  },
+  {
+    "category": "Nature & Wildlife",
+    "prompt": "Name a species of tree found anywhere in the world.",
+    "hint": "Oak and Pine are Bare — rare botanical species climb into the stars!",
+    "wikiBank": "trees",
+    "answers": [
+      { "name": "Wollemi Pine", "tier": "brillion", "aliases": [], "quip": "Thought extinct for 2 million years until a park ranger stumbled upon a hidden canyon grove of them in Australia in 1994." },
+      { "name": "Bristlecone Pine", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Baobab", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Ginkgo", "tier": "rare", "aliases": ["ginkgo biloba"], "quip": "" },
+      { "name": "Banyan", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Birch", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Redwood", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Oak", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Maple", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Pine", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Nature & Wildlife",
+    "prompt": "Name a species of flower or flowering plant.",
+    "hint": "Roses and tulips stay low — rare blooms reach Starlight!",
+    "wikiBank": "flowers",
+    "answers": [
+      { "name": "Middlemist Red", "tier": "brillion", "aliases": [], "quip": "One of the rarest flowers on Earth, with only two known surviving specimens growing in London and New Zealand." },
+      { "name": "Edelweiss", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Protea", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Wisteria", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Bougainvillea", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Orchid", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Lavender", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Rose", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Tulip", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Sunflower", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Foods & Drinks",
+    "prompt": "Name a dessert or sweet treat from anywhere in the world.",
+    "hint": "Ice cream and cake are Bare — regional pastries and confections soar!",
+    "wikiBank": "desserts",
+    "answers": [
+      { "name": "Kouign-Amann", "tier": "brillion", "aliases": ["kouign amann"], "quip": "A caramelized Breton pastry whose name literally means 'butter cake' in Breton, folded like a croissant with layers of sugar." },
+      { "name": "Pavlova", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Knafeh", "tier": "deep_cut", "aliases": ["kunafa"], "quip": "" },
+      { "name": "Gulab Jamun", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Baklava", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Tiramisu", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Cheesecake", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Ice Cream", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Brownie", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Cookie", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Arts & Music",
+    "prompt": "Name a musical instrument from any culture or era.",
+    "hint": "Piano and guitar are Bare — rare folk or orchestral instruments shine brightest!",
+    "wikiBank": "musical_instruments",
+    "answers": [
+      { "name": "Nyckelharpa", "tier": "brillion", "aliases": [], "quip": "A traditional Swedish keyed fiddle with 16 strings and wooden keys that has been played since the 1350s." },
+      { "name": "Theremin", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Hurdy-Gurdy", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Sitar", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Harpsichord", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Saxophone", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Cello", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Piano", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Guitar", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Violin", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Games & Culture",
+    "prompt": "Name a tabletop board game from any country or era.",
+    "hint": "Chess and Monopoly are Bare — obscure strategy classics reach Brillion!",
+    "wikiBank": "board_games",
+    "answers": [
+      { "name": "Hnefatafl", "tier": "brillion", "aliases": ["tafl"], "quip": "An asymmetric Viking strategy board game played across northern Europe centuries before chess arrived." },
+      { "name": "Senet", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Shogi", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Carcassonne", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Backgammon", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Catan", "tier": "schooler", "aliases": ["settlers of catan"], "quip": "" },
+      { "name": "Risk", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Chess", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Monopoly", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Scrabble", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Sports & Games",
+    "prompt": "Name a major sports tournament, league, or championship.",
+    "hint": "World Cup and Super Bowl stay on the ground — niche international tournaments soar!",
+    "wikiBank": "sports_competitions",
+    "answers": [
+      { "name": "Tata Steel Chess", "tier": "brillion", "aliases": ["wijk aan zee"], "quip": "Held every January in the Dutch coastal village of Wijk aan Zee since 1938, it is nicknamed the 'Wimbledon of Chess'." },
+      { "name": "Bandy World Championship", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Six Nations", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Davis Cup", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Tour de France", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Wimbledon", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Super Bowl", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "FIFA World Cup", "tier": "plankton", "aliases": ["world cup"], "quip": "" }
+    ]
+  },
+  {
+    "category": "Pop Culture & Film",
+    "prompt": "Name a feature film released anywhere in the world.",
+    "hint": "Blockbusters stay Bare — arthouse or international cinema climbs into Starlight!",
+    "wikiBank": "movies",
+    "answers": [
+      { "name": "Stalker", "tier": "brillion", "aliases": [], "quip": "Andrei Tarkovsky's 1979 Soviet sci-fi masterpiece had to be reshot almost entirely after a lab error ruined the first negative." },
+      { "name": "Persona", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Rashomon", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Metropolis", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Interstellar", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Inception", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Titanic", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Avatar", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Literature & Books",
+    "prompt": "Name a published book, novel, or memoir.",
+    "hint": "Bestsellers stay Bare — cult classics and literary gems shine brightest!",
+    "wikiBank": "books_novels",
+    "answers": [
+      { "name": "Invisible Cities", "tier": "brillion", "aliases": [], "quip": "Italo Calvino's 1972 book consists of 55 poetic descriptions of imaginary cities told by Marco Polo to Kublai Khan." },
+      { "name": "Ficciones", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "The Master and Margarita", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Don Quixote", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Dune", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "1984", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "The Great Gatsby", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Myth & Folklore",
+    "prompt": "Name a mythological creature or legendary beast.",
+    "hint": "Dragons and unicorns are Bare — obscure folklore creatures rise to Brillion!",
+    "wikiBank": "mythological_creatures",
+    "answers": [
+      { "name": "Baku", "tier": "brillion", "aliases": [], "quip": "In Japanese folklore, this tapir-like supernatural creature devours bad dreams when summoned by children." },
+      { "name": "Kelpie", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Manticore", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Basilisk", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Minotaur", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Phoenix", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Dragon", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Unicorn", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Science & Space",
+    "prompt": "Name a rock, mineral, or gemstone.",
+    "hint": "Diamond and Quartz are Bare — rare geological specimens shine brightest!",
+    "wikiBank": "rocks_minerals",
+    "answers": [
+      { "name": "Painite", "tier": "brillion", "aliases": [], "quip": "Discovered in Myanmar in the 1950s, this borate mineral was once so rare that only two faceted crystals existed on Earth." },
+      { "name": "Alexandrite", "tier": "deep_cut", "aliases": [], "quip": "" },
+      { "name": "Malachite", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Lapis Lazuli", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Obsidian", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Amethyst", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Diamond", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Quartz", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Granite", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  },
+  {
+    "category": "Famous People",
+    "prompt": "Name a famous scientist who lived over 80 years.",
+    "hint": "Last names accepted! Look beyond household names for Starlight!",
+    "wikiBank": "scientists_over_80",
+    "answers": [
+      { "name": "Rita Levi-Montalcini", "tier": "brillion", "aliases": ["levi-montalcini"], "quip": "The Italian neurobiologist conducted nerve-growth experiments in a secret bedroom lab during WWII and lived to 103." },
+      { "name": "Freeman Dyson", "tier": "deep_cut", "aliases": ["dyson"], "quip": "" },
+      { "name": "Katherine Johnson", "tier": "rare", "aliases": ["johnson"], "quip": "" },
+      { "name": "Jane Goodall", "tier": "rare", "aliases": ["goodall"], "quip": "" },
+      { "name": "Nikola Tesla", "tier": "schooler", "aliases": ["tesla"], "quip": "" },
+      { "name": "Isaac Newton", "tier": "plankton", "aliases": ["newton"], "quip": "" },
+      { "name": "Galileo Galilei", "tier": "plankton", "aliases": ["galileo"], "quip": "" }
+    ]
+  },
+  {
+    "category": "World Culture",
+    "prompt": "Name a living or classical language spoken anywhere in the world.",
+    "hint": "English and Spanish stay low — endangered or regional tongues rise highest!",
+    "wikiBank": "world_languages",
+    "answers": [
+      { "name": "Silbo Gomero", "tier": "brillion", "aliases": [], "quip": "A UNESCO-protected whistled register of Spanish on the Canary Island of La Gomera that carries over 3 kilometers across ravines." },
+      { "name": "Basque", "tier": "deep_cut", "aliases": ["euskara"], "quip": "" },
+      { "name": "Quechua", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Swahili", "tier": "rare", "aliases": [], "quip": "" },
+      { "name": "Latin", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "Japanese", "tier": "schooler", "aliases": [], "quip": "" },
+      { "name": "English", "tier": "plankton", "aliases": [], "quip": "" },
+      { "name": "Spanish", "tier": "plankton", "aliases": [], "quip": "" }
+    ]
+  }
+]
