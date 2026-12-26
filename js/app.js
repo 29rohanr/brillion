@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=109';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=109';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=109';
-import { BluffingBlightGame } from './blight.js?v=109';
-import { sound } from './sound.js?v=109';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=110';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=110';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=110';
+import { BluffingBlightGame } from './blight.js?v=110';
+import { sound } from './sound.js?v=110';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -320,7 +320,7 @@ function loadCreatorVaultIfLocal() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=109')
+  return fetch('./data/packs.json?v=110')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -1383,15 +1383,16 @@ async function recordGlobalPuzzleScore(puzzleId, score) {
   }
 }
 
-// Auto-sync any previously completed puzzles on this device to Cloudflare KV
+// Auto-sync any previously completed puzzles on this device to Cloudflare KV (anonymous 1st-try score)
 async function syncCompletedScoresToGlobal() {
   const completed = state.save?.completed || {};
   const synced = getSyncedMap();
   const jobs = [];
   for (const [pid, rec] of Object.entries(completed)) {
     const clean = sanitizePid(pid);
-    if (!synced[clean] && rec && typeof rec.score === 'number') {
-      jobs.push(recordGlobalPuzzleScore(clean, rec.score));
+    const sc = rec && (typeof rec.firstScore === 'number' ? rec.firstScore : rec.score);
+    if (!synced[clean] && typeof sc === 'number') {
+      jobs.push(recordGlobalPuzzleScore(clean, sc));
     }
   }
   await Promise.all(jobs.slice(0, 12));
@@ -1486,19 +1487,26 @@ function drawBellCurveSvg(score, mean, sd, labelText) {
 
 async function renderScoreBellCurve(score, puzzleId, pendingGlobalSubmit = null) {
   // 1. Instant initial baseline render while live global stats sync
-  drawBellCurveSvg(score, 350, 150, 'LOADING GLOBAL AVG...');
+  drawBellCurveSvg(score, 350, 150, 'LOADING ALL-PLAYER AVG...');
 
-  // 2. Ensure this player's score for this puzzle is synced once globally, then fetch the shared global average!
+  // 2. Ensure this player's anonymous 1st-try score is recorded globally (even without leaderboard opt-in!),
+  //    and use the fresh POST response directly so Cloudflare KV eventual consistency never hides their score!
+  let globalStats = null;
   if (pendingGlobalSubmit) {
-    try { await pendingGlobalSubmit; } catch (_) {}
+    try { globalStats = await pendingGlobalSubmit; } catch (_) {}
   } else if (state.save?.completed?.[puzzleId]) {
-    try { await recordGlobalPuzzleScore(puzzleId, state.save.completed[puzzleId].score); } catch (_) {}
+    const rec = state.save.completed[puzzleId];
+    const sc = typeof rec.firstScore === 'number' ? rec.firstScore : rec.score;
+    try { globalStats = await recordGlobalPuzzleScore(puzzleId, sc); } catch (_) {}
   }
 
-  const globalStats = await fetchGlobalPuzzleStats(puzzleId);
+  if (!globalStats || !globalStats.totalPlays) {
+    globalStats = await fetchGlobalPuzzleStats(puzzleId);
+  }
+
   if (globalStats && globalStats.totalPlays > 0) {
     const pWord = globalStats.totalPlays === 1 ? 'player' : 'players';
-    drawBellCurveSvg(score, globalStats.mean, globalStats.sd, `GLOBAL AVG ${globalStats.mean} (${globalStats.totalPlays} ${pWord})`);
+    drawBellCurveSvg(score, globalStats.mean, globalStats.sd, `ALL PLAYERS AVG ${globalStats.mean} (${globalStats.totalPlays} ${pWord})`);
   } else {
     drawBellCurveSvg(score, 350, 150, 'AVG 350 (baseline)');
   }
@@ -1533,7 +1541,7 @@ async function saveLeaderboardScore(puzzleId, username, score) {
     markSynced(pid);
     if (data && data.totalPlays > 0) {
       const pWord = data.totalPlays === 1 ? 'player' : 'players';
-      drawBellCurveSvg(clampedScore, data.mean, data.sd, `GLOBAL AVG ${data.mean} (${data.totalPlays} ${pWord})`);
+      drawBellCurveSvg(clampedScore, data.mean, data.sd, `ALL PLAYERS AVG ${data.mean} (${data.totalPlays} ${pWord})`);
     }
     return Array.isArray(data?.leaderboard) ? data.leaderboard : [];
   } catch (_) {
