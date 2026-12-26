@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=111';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=111';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=111';
-import { BluffingBlightGame } from './blight.js?v=111';
-import { sound } from './sound.js?v=111';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=112';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=112';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=112';
+import { BluffingBlightGame } from './blight.js?v=112';
+import { sound } from './sound.js?v=112';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -52,6 +52,7 @@ function getLevelInfo(totalPts) {
 
 let packsData = [];
 let altChoicesData = [];
+let publishedAltsMap = {};
 let altChoicesPromise = null;
 let blightGame = null;
 let lastBlightMode = 'bots';
@@ -334,7 +335,7 @@ function loadCreatorVaultIfLocal() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=111')
+  return fetch('./data/packs.json?v=112')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -356,10 +357,14 @@ function applySavedTheme() {
 
 function loadAltChoices() {
   if (altChoicesPromise) return altChoicesPromise;
-  altChoicesPromise = fetch('./data/alt_choices.json?v=111')
-    .then(r => (r.ok ? r.json() : []))
-    .then(data => { altChoicesData = Array.isArray(data) ? data : []; return altChoicesData; })
-    .catch(() => { altChoicesData = []; return []; });
+  altChoicesPromise = Promise.all([
+    fetch('./data/published_alts.json?v=112').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/alt_choices.json?v=112').then(r => (r.ok ? r.json() : [])).catch(() => ([]))
+  ]).then(([pubMap, pool]) => {
+    publishedAltsMap = (pubMap && typeof pubMap === 'object') ? pubMap : {};
+    altChoicesData = Array.isArray(pool) ? pool : [];
+    return altChoicesData;
+  });
   return altChoicesPromise;
 }
 
@@ -390,8 +395,11 @@ function buildRoundPairs(puzzle) {
 
   for (let i = 0; i < qs.length; i++) {
     const optA = qs[i];
-    let optB = null;
-    if (pool.length) {
+    // 1. Prefer dedicated globally-unique Option B attached to the question (future Brillions #17-#1000)
+    // 2. Next prefer dedicated globally-unique Option B from published_alts.json (#1-#16)
+    // 3. Fallback to altChoicesData pool (for Themed Packs)
+    let optB = optA.alt || (!puzzle?.isPack ? publishedAltsMap[`${puzzle?.id}-${i}`] : null) || null;
+    if (!optB && pool.length) {
       const start = (seedBase + i * 5) % pool.length;
       for (let step = 0; step < pool.length; step++) {
         const cand = pool[(start + step) % pool.length];
@@ -417,9 +425,9 @@ function getActiveQuestion(idx) {
 }
 
 async function showCategoryChoice(idx) {
-  if (!altChoicesData.length) {
+  if (!altChoicesData.length && !Object.keys(publishedAltsMap).length) {
     await loadAltChoices();
-    if (altChoicesData.length && state.activePuzzle) {
+    if (state.activePuzzle) {
       state.roundPairs = buildRoundPairs(state.activePuzzle);
       preloadPuzzleMegaBanks({ questions: state.roundPairs.flatMap(p => [p.a, p.b].filter(Boolean)) });
     }
