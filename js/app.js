@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=107';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=107';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=107';
-import { BluffingBlightGame } from './blight.js?v=107';
-import { sound } from './sound.js?v=107';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=108';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=108';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=108';
+import { BluffingBlightGame } from './blight.js?v=108';
+import { sound } from './sound.js?v=108';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -163,7 +163,8 @@ const state = {
   depth: 0,
   timerId: null,
   awaitingNext: false,
-  activeChallenge: null
+  activeChallenge: null,
+  isReplayRun: false
 };
 
 const els = {
@@ -319,7 +320,7 @@ function loadCreatorVaultIfLocal() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=107')
+  return fetch('./data/packs.json?v=108')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -355,13 +356,15 @@ function startPackGame(pack, game, forceReplay = false) {
 
   const existing = state.save.completed[game.id];
   if (existing && !forceReplay) {
+    state.isReplayRun = false;
     state.results = existing.results;
-    state.score = existing.score;
-    state.depth = existing.depth;
+    state.score = typeof existing.firstScore === 'number' ? existing.firstScore : existing.score;
+    state.depth = state.score * 10;
     renderSummary();
     return;
   }
 
+  state.isReplayRun = Boolean(forceReplay && existing);
   state.qIndex = 0;
   state.results = [];
   state.score = 0;
@@ -373,15 +376,7 @@ function startPackGame(pack, game, forceReplay = false) {
   state.deepCombo = 0;
 
   updateOceanDepth(0);
-  if (els.gameChallengePill) {
-    const ch = state.activeChallenge;
-    if (ch && ch.puzzleId === puzzle.id) {
-      els.gameChallengePill.textContent = `⚔️ CHALLENGE TARGET: Beat ${ch.by}'s ${ch.score} pts (${(ch.score * 10).toLocaleString()}m)`;
-      els.gameChallengePill.classList.remove('hidden');
-    } else {
-      els.gameChallengePill.classList.add('hidden');
-    }
-  }
+  if (els.gameChallengePill) els.gameChallengePill.classList.add('hidden');
   switchView('game');
   renderDiveDots();
   loadQuestion(0);
@@ -514,13 +509,15 @@ function startPuzzle(puzzleNum, forceReplay = false) {
 
   const existing = state.save.completed[puzzle.id];
   if (existing && !forceReplay) {
+    state.isReplayRun = false;
     state.results = existing.results;
-    state.score = existing.score;
-    state.depth = existing.depth;
+    state.score = typeof existing.firstScore === 'number' ? existing.firstScore : existing.score;
+    state.depth = state.score * 10;
     renderSummary();
     return;
   }
 
+  state.isReplayRun = Boolean(forceReplay && existing);
   state.qIndex = 0;
   state.results = [];
   state.score = 0;
@@ -1038,18 +1035,20 @@ function advanceQuestion() {
 
 function finishPuzzle() {
   const pid = state.activePuzzle.id;
-  const firstTime = !state.save.completed[pid];
+  const prevRec = state.save.completed[pid];
+  const firstTime = !prevRec;
   const prevPts = getLifetimeScore(state.save);
   const prevLvl = getLevelInfo(prevPts).current.level;
 
-  state.save.completed[pid] = {
-    score: state.score,
-    depth: state.depth,
-    results: state.results,
-    datePlayed: new Date().toISOString()
-  };
-
   if (firstTime) {
+    state.save.completed[pid] = {
+      firstScore: state.score,
+      score: state.score,
+      depth: state.depth,
+      results: state.results,
+      datePlayed: new Date().toISOString()
+    };
+
     const st = state.save.stats;
     st.gamesPlayed += 1;
     st.totalDepth += state.depth;
@@ -1065,14 +1064,19 @@ function finishPuzzle() {
       st.lastDailyId = pid;
       if (st.streak > st.bestStreak) st.bestStreak = st.streak;
     }
+  } else if (typeof prevRec.firstScore !== 'number') {
+    prevRec.firstScore = prevRec.score;
   }
 
   const newLvl = getLevelInfo(getLifetimeScore(state.save)).current.level;
-  state.justLeveledUp = newLvl > prevLvl;
+  state.justLeveledUp = firstTime && newLvl > prevLvl;
 
-  // Record score globally across ALL players & devices (and locally as instant fallback)!
-  recordPuzzleScore(pid, state.score);
-  const globalSubmitPromise = recordGlobalPuzzleScore(pid, state.score);
+  // ONLY the 1st-try score counts toward the Global Average & Global Leaderboard!
+  let globalSubmitPromise = null;
+  if (firstTime) {
+    recordPuzzleScore(pid, state.score);
+    globalSubmitPromise = recordGlobalPuzzleScore(pid, state.score);
+  }
 
   persistSave(state.save);
   updateHeaderLevelPill();
@@ -1152,8 +1156,12 @@ async function renderSummary(pendingGlobalSubmit = null) {
   }
 
   // Render live Global Score Distribution Bell Curve + Opt-In Global Leaderboard
+  const savedRec = state.save?.completed?.[puzzle.id];
+  const officialFirstScore = savedRec
+    ? (typeof savedRec.firstScore === 'number' ? savedRec.firstScore : savedRec.score)
+    : state.score;
   renderScoreBellCurve(state.score, puzzle.id, pendingGlobalSubmit);
-  renderGlobalLeaderboard(puzzle.id, state.score);
+  renderGlobalLeaderboard(puzzle.id, officialFirstScore, state.isReplayRun);
 
   els.summaryBreakdown.innerHTML = '';
   state.results.forEach((r, idx) => {
@@ -1564,7 +1572,7 @@ function drawLeaderboardRows(listEl, countEl, entries) {
   }).join('');
 }
 
-async function renderGlobalLeaderboard(puzzleId, score) {
+async function renderGlobalLeaderboard(puzzleId, firstTryScore, isReplayRun = false) {
   const listEl = document.getElementById('lb-list');
   const countEl = document.getElementById('lb-count');
   const form = document.getElementById('lb-optin-form');
@@ -1574,7 +1582,18 @@ async function renderGlobalLeaderboard(puzzleId, score) {
 
   const savedUser = localStorage.getItem(LEADERBOARD_USER_KEY) || '';
   if (savedUser && !input.value) input.value = savedUser;
-  if (statusEl) statusEl.classList.add('hidden');
+
+  if (isReplayRun) {
+    form.classList.add('hidden');
+    if (statusEl) {
+      statusEl.style.color = '#fbbf24';
+      statusEl.textContent = `↻ Replay Practice — Replay scores cannot enter the leaderboard or affect the global average. Only your 1st-try score (${firstTryScore} pts) counts.`;
+      statusEl.classList.remove('hidden');
+    }
+  } else {
+    form.classList.remove('hidden');
+    if (statusEl) statusEl.classList.add('hidden');
+  }
   listEl.innerHTML = `<div class="lb-empty">Loading global leaderboard...</div>`;
 
   const data = await fetchGlobalPuzzleStats(puzzleId);
@@ -1583,6 +1602,7 @@ async function renderGlobalLeaderboard(puzzleId, score) {
 
   form.onsubmit = async (e) => {
     e.preventDefault();
+    if (isReplayRun) return;
     const uname = input.value.trim();
     if (!uname) {
       if (statusEl) {
@@ -1595,13 +1615,13 @@ async function renderGlobalLeaderboard(puzzleId, score) {
     }
     const btn = document.getElementById('btn-lb-submit');
     if (btn) { btn.disabled = true; btn.textContent = 'Posting...'; }
-    const updated = await saveLeaderboardScore(puzzleId, uname, score);
+    const updated = await saveLeaderboardScore(puzzleId, uname, firstTryScore);
     if (btn) { btn.disabled = false; btn.textContent = 'Post Score ↑'; }
     if (updated) {
       drawLeaderboardRows(listEl, countEl, updated);
       if (statusEl) {
         statusEl.style.color = '#34d399';
-        statusEl.textContent = `🏆 Posted "${uname}" (${score} pts) to the Global Leaderboard!`;
+        statusEl.textContent = `🏆 Posted "${uname}" (${firstTryScore} pts · 1st try) to the Global Leaderboard!`;
         statusEl.classList.remove('hidden');
       }
       sound.playTier('rare');
@@ -2200,16 +2220,35 @@ function boot() {
     }
   });
 
+  const modalReplayConfirm = document.getElementById('modal-replay-confirm');
+  const btnReplayYes = document.getElementById('btn-replay-yes');
+  const btnReplayNo = document.getElementById('btn-replay-no');
+  if (modalReplayConfirm) {
+    modalReplayConfirm.addEventListener('click', (e) => {
+      if (e.target === modalReplayConfirm) closeModal(modalReplayConfirm);
+    });
+  }
+  if (btnReplayNo) {
+    btnReplayNo.addEventListener('click', () => closeModal(modalReplayConfirm));
+  }
+  if (btnReplayYes) {
+    btnReplayYes.addEventListener('click', () => {
+      closeModal(modalReplayConfirm);
+      if (!state.activePuzzle) return;
+      if (state.activePuzzle.isPack) {
+        const pack = packsData.find(p => p.name === state.activePuzzle.packName);
+        const game = pack?.games.find(g => g.id === state.activePuzzle.id);
+        if (pack && game) startPackGame(pack, game, true);
+      } else {
+        startPuzzle(state.activePuzzle.id, true);
+      }
+    });
+  }
+
   els.btnShare.addEventListener('click', copyShareResults);
   els.btnReplay.addEventListener('click', () => {
     if (!state.activePuzzle) return;
-    if (state.activePuzzle.isPack) {
-      const pack = packsData.find(p => p.name === state.activePuzzle.packName);
-      const game = pack?.games.find(g => g.id === state.activePuzzle.id);
-      if (pack && game) startPackGame(pack, game, true);
-    } else {
-      startPuzzle(state.activePuzzle.id, true);
-    }
+    if (modalReplayConfirm) openModal(modalReplayConfirm);
   });
 }
 
