@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=106';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=106';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=106';
-import { BluffingBlightGame } from './blight.js?v=106';
-import { sound } from './sound.js?v=106';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=107';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=107';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=107';
+import { BluffingBlightGame } from './blight.js?v=107';
+import { sound } from './sound.js?v=107';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -162,7 +162,8 @@ const state = {
   score: 0,
   depth: 0,
   timerId: null,
-  awaitingNext: false
+  awaitingNext: false,
+  activeChallenge: null
 };
 
 const els = {
@@ -187,6 +188,13 @@ const els = {
   viewBlight: document.getElementById('view-blight'),
 
   landingEditionLabel: document.getElementById('landing-edition-label'),
+  challengeBanner: document.getElementById('challenge-banner'),
+  challengeBannerTitle: document.getElementById('challenge-banner-title'),
+  challengeBannerSub: document.getElementById('challenge-banner-sub'),
+  btnAcceptChallenge: document.getElementById('btn-accept-challenge'),
+  gameChallengePill: document.getElementById('game-challenge-pill'),
+  challengeResultBanner: document.getElementById('challenge-result-banner'),
+  btnChallengeFriend: document.getElementById('btn-challenge-friend'),
   btnStartDaily: document.getElementById('btn-start-daily'),
   btnOpenPacksHero: document.getElementById('btn-open-packs-hero'),
   btnOpenBlightHero: document.getElementById('btn-open-blight-hero'),
@@ -311,7 +319,7 @@ function loadCreatorVaultIfLocal() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=106')
+  return fetch('./data/packs.json?v=107')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -365,6 +373,15 @@ function startPackGame(pack, game, forceReplay = false) {
   state.deepCombo = 0;
 
   updateOceanDepth(0);
+  if (els.gameChallengePill) {
+    const ch = state.activeChallenge;
+    if (ch && ch.puzzleId === puzzle.id) {
+      els.gameChallengePill.textContent = `⚔️ CHALLENGE TARGET: Beat ${ch.by}'s ${ch.score} pts (${(ch.score * 10).toLocaleString()}m)`;
+      els.gameChallengePill.classList.remove('hidden');
+    } else {
+      els.gameChallengePill.classList.add('hidden');
+    }
+  }
   switchView('game');
   renderDiveDots();
   loadQuestion(0);
@@ -515,6 +532,15 @@ function startPuzzle(puzzleNum, forceReplay = false) {
   state.deepCombo = 0;
 
   updateOceanDepth(0);
+  if (els.gameChallengePill) {
+    const ch = state.activeChallenge;
+    if (ch && ch.puzzleId === puzzle.id) {
+      els.gameChallengePill.textContent = `⚔️ CHALLENGE TARGET: Beat ${ch.by}'s ${ch.score} pts (${(ch.score * 10).toLocaleString()}m)`;
+      els.gameChallengePill.classList.remove('hidden');
+    } else {
+      els.gameChallengePill.classList.add('hidden');
+    }
+  }
   switchView('game');
   renderDiveDots();
   loadQuestion(0);
@@ -1086,6 +1112,28 @@ async function renderSummary(pendingGlobalSubmit = null) {
   els.summaryScore.textContent = `${state.score.toLocaleString()} / 1,010`;
   els.shareToast.classList.add('hidden');
 
+  // Show Friend Challenge Win/Tie/Loss Comparison Banner if playing a challenged Brillion
+  if (els.challengeResultBanner) {
+    const ch = state.activeChallenge;
+    if (ch && ch.puzzleId === puzzle.id) {
+      const diff = state.score - ch.score;
+      els.challengeResultBanner.className = 'challenge-result-banner';
+      if (diff > 0) {
+        els.challengeResultBanner.classList.add('win');
+        els.challengeResultBanner.textContent = `🏆 YOU BEAT ${ch.by.toUpperCase()} BY +${diff} PTS! (${state.score} vs ${ch.score}) — Send a counter-challenge below!`;
+      } else if (diff === 0) {
+        els.challengeResultBanner.classList.add('tie');
+        els.challengeResultBanner.textContent = `🤝 DEAD HEAT! You tied ${ch.by} at ${state.score} pts (${(state.score * 10).toLocaleString()}m)!`;
+      } else {
+        els.challengeResultBanner.classList.add('loss');
+        els.challengeResultBanner.textContent = `🔥 ${ch.by} leads by ${Math.abs(diff)} pts (${ch.score} vs ${state.score}) — Replay or challenge someone else!`;
+      }
+      els.challengeResultBanner.classList.remove('hidden');
+    } else {
+      els.challengeResultBanner.classList.add('hidden');
+    }
+  }
+
   // Render Diver Level & XP Progress Bar (+ Level Up Celebration!)
   const lvlInfo = getLevelInfo(getLifetimeScore(state.save));
   els.summaryLevelTitle.textContent = `${lvlInfo.current.emoji} LVL ${lvlInfo.current.level} · ${lvlInfo.current.title}`;
@@ -1565,19 +1613,70 @@ async function renderGlobalLeaderboard(puzzleId, score) {
   };
 }
 
+function parseChallengeFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const p = parseInt(params.get('p'), 10);
+    const c = parseInt(params.get('c'), 10);
+    if (!Number.isFinite(p) || p < 1 || !Number.isFinite(c) || c < 0) return null;
+    const rawBy = params.get('by') || 'A Friend';
+    const by = rawBy.replace(/[^a-zA-Z0-9 _.-]/g, '').trim().slice(0, 18) || 'A Friend';
+    return { puzzleId: p, score: Math.max(0, Math.min(1010, c)), by };
+  } catch (_) {
+    return null;
+  }
+}
+
+function renderChallengeBanner() {
+  const ch = state.activeChallenge;
+  if (!els.challengeBanner || !ch) return;
+  els.challengeBannerTitle.textContent = `⚔️ ${ch.by.toUpperCase()} CHALLENGED YOU ON BRILLION #${ch.puzzleId}!`;
+  els.challengeBannerSub.textContent = `Target to beat: ${ch.score.toLocaleString()} pts (${(ch.score * 10).toLocaleString()}m altitude) — can you rise higher?`;
+  els.challengeBanner.classList.remove('hidden');
+}
+
+function copyChallengeLink() {
+  const puzzle = state.activePuzzle;
+  if (!puzzle) return;
+  const band = getRankBand(state.score);
+  const inputName = document.getElementById('lb-username-input')?.value?.trim() || '';
+  const savedName = localStorage.getItem(LEADERBOARD_USER_KEY) || '';
+  const byName = (inputName || savedName || 'A Friend').replace(/[^a-zA-Z0-9 _.-]/g, '').trim().slice(0, 18) || 'A Friend';
+
+  const baseUrl = window.location.origin + window.location.pathname;
+  const url = puzzle.isPack
+    ? baseUrl
+    : `${baseUrl}?p=${encodeURIComponent(puzzle.id)}&c=${encodeURIComponent(state.score)}&by=${encodeURIComponent(byName)}`;
+
+  const label = puzzle.isPack ? `${puzzle.packName} #${puzzle.num}` : `Brillion #${puzzle.id}`;
+  const text = [
+    `⚔️ I scored ${state.score}/1,010 (${(state.score * 10).toLocaleString()}m) on ${label} — ${band.emoji} ${band.title}!`,
+    `Think you know rarer trivia? Beat my score:`,
+    url
+  ].join('\n');
+
+  navigator.clipboard.writeText(text).then(() => {
+    els.shareToast.textContent = '⚔️ Challenge link copied! Send it to a friend to beat your score!';
+    els.shareToast.classList.remove('hidden');
+    setTimeout(() => els.shareToast.classList.add('hidden'), 3500);
+  }).catch(() => prompt('Copy your Brillion challenge link:', text));
+}
+
 function copyShareResults() {
   const puzzle = state.activePuzzle;
   const band = getRankBand(state.score);
   const grid = state.results.map(r => TIERS[r.tierId].emoji).join('');
   const crown = isSupporterUnlocked() ? '👑 ' : '';
+  const baseUrl = window.location.origin + window.location.pathname;
   const text = [
     `${crown}🌟 Brillion #${puzzle.id} — ${band.emoji} ${band.title}`,
     `Altitude: ${(state.score * 10).toLocaleString()}m (${state.score}/1,010)`,
     grid,
-    window.location.href.split('#')[0]
+    baseUrl
   ].join('\n');
 
   navigator.clipboard.writeText(text).then(() => {
+    els.shareToast.textContent = 'Copied spoiler-free results to clipboard!';
     els.shareToast.classList.remove('hidden');
     setTimeout(() => els.shareToast.classList.add('hidden'), 3000);
   }).catch(() => prompt('Copy your Brillion results:', text));
@@ -1815,6 +1914,16 @@ function boot() {
   applySavedTheme();
   updateHeaderLevelPill();
   updateLandingButtonLabel();
+  state.activeChallenge = parseChallengeFromUrl();
+  if (state.activeChallenge) renderChallengeBanner();
+  if (els.btnAcceptChallenge) {
+    els.btnAcceptChallenge.addEventListener('click', () => {
+      if (state.activeChallenge) startPuzzle(state.activeChallenge.puzzleId, true);
+    });
+  }
+  if (els.btnChallengeFriend) {
+    els.btnChallengeFriend.addEventListener('click', copyChallengeLink);
+  }
   if (els.btnDonateLink) els.btnDonateLink.href = DONATE_CHECKOUT_URL;
   els.muteIcon.textContent = sound.muted ? '🔇' : '🔊';
 

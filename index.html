@@ -5,19 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brillion — The Daily Sky-Ascent Trivia Game</title>
   <meta name="description" content="Rarer answers rise higher and shine brighter! 7 daily questions, 25 seconds each, 6 ranks from Bare ground to Brillion in the stars. Resets daily at 9:00 PM PT." />
+  <meta name="keywords" content="Brillion, daily trivia game, obscure trivia, games like Krillion, Wordle alternative, daily quiz, sky ascent trivia, rare answers game, free browser trivia" />
   <link rel="canonical" href="https://29rohanr.github.io/brillion/" />
   <meta property="og:title" content="Brillion — The Daily Sky-Ascent Trivia Game" />
   <meta property="og:description" content="Rarer answers rise higher and shine brighter! Play today's 7-question sky-ascent trivia, Themed Packs, or Bluffing Blight with friends." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://29rohanr.github.io/brillion/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://29rohanr.github.io/brillion/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Brillion — Daily Sky-Ascent Trivia Game. Rarer answers rise higher from Bare to Brillion." />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Brillion — The Daily Sky-Ascent Trivia Game" />
   <meta name="twitter:description" content="Rarer answers rise higher and shine brighter! 7 daily trivia questions, 6 sky ranks from Bare to Brillion, daily reset at 9:00 PM PT." />
+  <meta name="twitter:image" content="https://29rohanr.github.io/brillion/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Brillion",
+    "alternateName": "Brillion Daily Sky-Ascent Trivia",
+    "description": "Free daily obscure trivia game where rarer answers rise higher and shine brighter across 6 sky ranks from Bare ground to Brillion. 7 daily questions, 25 seconds each, resets daily at 9:00 PM PT.",
+    "url": "https://29rohanr.github.io/brillion/",
+    "image": "https://29rohanr.github.io/brillion/og-image.png",
+    "genre": ["Trivia", "Word Game", "Daily Puzzle"],
+    "gamePlatform": "Web Browser",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "playMode": ["SinglePlayer", "MultiPlayer"],
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f1c2e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-weight='800' fill='%23ff4d7d' font-family='monospace'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=106" />
+  <link rel="stylesheet" href="styles.css?v=107" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
@@ -86,6 +114,15 @@
           <strong class="gold-text">Brillion</strong>.
         </p>
 
+        <!-- Live Friend Challenge Banner (shown when opened via ?p=ID&c=SCORE&by=NAME) -->
+        <div id="challenge-banner" class="challenge-banner hidden">
+          <div class="challenge-banner-text">
+            <span id="challenge-banner-title" class="challenge-banner-title">⚔️ FRIEND CHALLENGE!</span>
+            <span id="challenge-banner-sub" class="challenge-banner-sub">Can you beat their score?</span>
+          </div>
+          <button id="btn-accept-challenge" class="btn-challenge btn-lg">⚔️ Accept Challenge ↑</button>
+        </div>
+
         <div class="hero-actions">
           <button id="btn-start-daily" class="btn-primary btn-lg">Start Today's Ascent ↑</button>
           <button id="btn-open-packs-hero" class="btn-secondary btn-lg">📦 Themed Packs</button>
@@ -122,6 +159,8 @@
           <span class="hud-box-val pink-text mono" id="hud-score">0</span>
         </div>
       </div>
+
+      <div id="game-challenge-pill" class="game-challenge-pill mono hidden"></div>
 
       <!-- Prompt Card (Dark navy scanline card over ocean) -->
       <div class="question-card krill-card" id="question-card">
@@ -218,6 +257,8 @@
             </div>
           </div>
 
+          <div id="challenge-result-banner" class="challenge-result-banner hidden"></div>
+
           <!-- Diver Level & XP Progress Bar -->
           <div id="summary-level-box" class="summary-level-box">
             <div id="level-up-banner" class="level-up-banner hidden">🎉 LEVEL UP!</div>
@@ -258,6 +299,7 @@
         </div>
 
         <div class="summary-actions">
+          <button id="btn-challenge-friend" class="btn-challenge btn-lg">⚔️ Challenge a Friend</button>
           <button id="btn-share" class="btn-primary btn-lg">📋 Share Results</button>
           <button id="btn-summary-archive" class="btn-secondary btn-lg">🗂️ Archive</button>
           <button id="btn-replay" class="btn-ghost">↻ Replay</button>
@@ -525,7 +567,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=106"></script>
+  <script type="module" src="js/app.js?v=107"></script>
   <script data-goatcounter="https://hilolaitn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

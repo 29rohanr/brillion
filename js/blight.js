@@ -6,10 +6,10 @@
 // Bluff UX: Never gives away valid answers — if your guess isn't in the database,
 // asks "Not in our database — do you want to BLUFF with '<word>'?"
 
-import { COUNTRIES, US_STATES, CAPITALS, ELEMENTS } from './knowledge.js?v=106';
-import { getWikiBanksSync } from './wiki.js?v=106';
-import { normalize } from './matcher.js?v=106';
-import { sound } from './sound.js?v=106';
+import { COUNTRIES, US_STATES, CAPITALS, ELEMENTS } from './knowledge.js?v=107';
+import { getWikiBanksSync } from './wiki.js?v=107';
+import { normalize } from './matcher.js?v=107';
+import { sound } from './sound.js?v=107';
 
 const PUBLIC_LOBBY_PEER_ID = 'brillion-public-lobby-v1';
 
