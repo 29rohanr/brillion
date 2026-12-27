@@ -2210,7 +2210,7 @@ export const PUZZLES = [
       },
       {
         category: 'Pop Culture & Movies',
-        prompt: 'Name a famous movie (horror, thriller, or any genre).',
+        prompt: 'Name a feature film released after 1970 whose title contains at least 2 words.',
         hint: 'Over 10,000 verified movies qualify!',
         answers: [
           a('Suspiria', 'brillion', [], 'Dario Argento’s neon-lit Italian horror fever dream — 1,000m!'),
@@ -2338,7 +2338,7 @@ export const PUZZLES = [
       },
       {
         category: 'Sports',
-        prompt: 'Name a water sport.',
+        prompt: 'Name a water sport played in pools, lakes, or oceans whose name contains the letter "R" or "S" (at least 5 letters).',
         hint: 'Played in a pool, river, lake, or open ocean.',
         answers: [
           a('Underwater Hockey', 'brillion', ['Octopush'], 'Puck on the pool floor with snorkels and mini-sticks — fittingly 1,000m!'),
@@ -2364,7 +2364,7 @@ export const PUZZLES = [
       },
       {
         category: 'Food & Drink',
-        prompt: 'Name a famous soup or stew from anywhere in the world.',
+        prompt: 'Name a traditional soup or stew from anywhere in the world whose name has at least 5 letters.',
         hint: 'Broths, chowders, bisques, curries, and traditional stews.',
         answers: [
           a('Cullen Skink', 'brillion', [], 'Thick, smoky Scottish soup of smoked haddock, potatoes, and onions born in the tiny Moray Firth fishing village of Cullen.'),
@@ -2394,7 +2394,7 @@ export const PUZZLES = [
       },
       {
         category: 'Festivals & Calendars',
-        prompt: 'Name a calendar system (historic or modern) OR a zodiac animal.',
+        prompt: 'Name an everyday object or item you would pack in a suitcase or find in a closet (at least 5 letters).',
         hint: 'E.g. Gregorian, Hijri, Mayan, or any of the 12 Chinese zodiac animals.',
         answers: [
           a('Ethiopian Calendar', 'brillion', ['Ge’ez Calendar', 'Ethiopian'], '13 months and ~7–8 years behind Gregorian — timeless 1,000m pick!'),
@@ -5216,7 +5216,7 @@ export const PUZZLES = [
                       },
                       {
                           "category":  "Periodic Table",
-                          "prompt":  "Name a chemical element whose English name contains the letter \"I\" [Daily #12].",
+                          "prompt":  "Name a chemical element whose English name contains the letter \"I\".",
                           "hint":  "96 valid elements!",
                           "answers":  [
                                           {
@@ -7639,7 +7639,7 @@ export const PUZZLES = [
                       },
                       {
                           "category":  "World Cities",
-                          "prompt":  "Name a city anywhere in the world. [Daily #13-7]",
+                          "prompt":  "Name a city anywhere in the world.",
                           "hint":  "151,000+ verified world cities!",
                           "answers":  [
                                           {
@@ -10236,7 +10236,7 @@ export const PUZZLES = [
                       },
                       {
                           "category":  "Food \u0026 Drink",
-                          "prompt":  "Name a traditional soup, stew, or broth. [Daily #15-4]",
+                          "prompt":  "Name a traditional soup, stew, or broth.",
                           "hint":  "Soups, chowders, stews \u0026 broths worldwide.",
                           "answers":  [
                                           {
@@ -10304,7 +10304,7 @@ export const PUZZLES = [
                       },
                       {
                           "category":  "World Culture",
-                          "prompt":  "Name a famous holiday or cultural festival. [Daily #15-5]",
+                          "prompt":  "Name a famous holiday or cultural festival.",
                           "hint":  "Celebrations \u0026 festivals worldwide.",
                           "answers":  [
                                           {
@@ -13382,7 +13382,7 @@ export const PUZZLES = [
                       },
                       {
                           "category":  "Periodic Table",
-                          "prompt":  "Name a famous tree species. [Daily #17-2]",
+                          "prompt":  "Name a famous tree species.",
                           "hint":  "Trees from forests worldwide.",
                           "answers":  [
                                           {
@@ -14716,7 +14716,7 @@ export const PUZZLES = [
                       },
                       {
                           "category":  "Film \u0026 Stage",
-                          "prompt":  "Name a film or stage actor/actress. [Daily #17-7]",
+                          "prompt":  "Name a film or stage actor/actress.",
                           "hint":  "26,885+ verified actors \u0026 actresses!",
                           "answers":  [
                                           {
