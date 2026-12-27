@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=114';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=114';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=114';
-import { BluffingBlightGame } from './blight.js?v=114';
-import { sound } from './sound.js?v=114';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=115';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=115';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=115';
+import { BluffingBlightGame } from './blight.js?v=115';
+import { sound } from './sound.js?v=115';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -335,7 +335,7 @@ function loadCreatorVaultIfLocal() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=114')
+  return fetch('./data/packs.json?v=115')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -358,8 +358,8 @@ function applySavedTheme() {
 function loadAltChoices() {
   if (altChoicesPromise) return altChoicesPromise;
   altChoicesPromise = Promise.all([
-    fetch('./data/published_alts.json?v=114').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/alt_choices.json?v=114').then(r => (r.ok ? r.json() : [])).catch(() => ([]))
+    fetch('./data/published_alts.json?v=115').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/alt_choices.json?v=115').then(r => (r.ok ? r.json() : [])).catch(() => ([]))
   ]).then(([pubMap, pool]) => {
     publishedAltsMap = (pubMap && typeof pubMap === 'object') ? pubMap : {};
     altChoicesData = Array.isArray(pool) ? pool : [];
@@ -425,62 +425,11 @@ function getActiveQuestion(idx) {
 }
 
 async function showCategoryChoice(idx) {
-  if (!altChoicesData.length && !Object.keys(publishedAltsMap).length) {
-    await loadAltChoices();
-    if (state.activePuzzle) {
-      state.roundPairs = buildRoundPairs(state.activePuzzle);
-      preloadPuzzleMegaBanks({ questions: state.roundPairs.flatMap(p => [p.a, p.b].filter(Boolean)) });
-    }
-  }
-  const pair = state.roundPairs[idx] || { a: state.activePuzzle.questions[idx], b: null };
-  // If no distinct Option B is available yet, go straight into Option A
-  if (!pair.b || !els.categoryChoiceCard) {
-    state.chosenQuestions[idx] = pair.a;
-    state.chosenSides[idx] = 'A';
-    loadQuestion(idx);
-    return;
-  }
-
-  stopTimer();
-  state.awaitingNext = false;
-  els.hudProgress.textContent = `PROMPT ${idx + 1} OF 7`;
-  els.hudDepth.textContent = `${state.depth.toLocaleString()}m`;
-  els.hudScore.textContent = String(state.score);
-  if (els.hudCombo) {
-    if (state.deepCombo >= 2) {
-      els.hudCombo.textContent = `🔥 ${state.deepCombo}× COMBO`;
-      els.hudCombo.classList.remove('hidden');
-    } else {
-      els.hudCombo.classList.add('hidden');
-    }
-  }
-
-  els.choiceKicker.textContent = `PROMPT ${idx + 1} OF 7 · CHOOSE YOUR CATEGORY`;
-  els.choiceRoundNum.textContent = String(idx + 1);
-  els.choiceAEmoji.textContent = getCategoryEmoji(pair.a.category);
-  els.choiceACat.textContent = pair.a.category || 'Category A';
-  els.choiceBEmoji.textContent = getCategoryEmoji(pair.b.category);
-  els.choiceBCat.textContent = pair.b.category || 'Category B';
-
-  els.questionCard.classList.add('hidden');
-  els.revealPanel.classList.add('hidden');
-  els.categoryChoiceCard.classList.remove('hidden');
-  renderDiveDots();
-
-  els.btnChoiceA.onclick = () => {
-    sound.playKeyClick();
-    state.chosenQuestions[idx] = pair.a;
-    state.chosenSides[idx] = 'A';
-    els.categoryChoiceCard.classList.add('hidden');
-    loadQuestion(idx);
-  };
-  els.btnChoiceB.onclick = () => {
-    sound.playKeyClick();
-    state.chosenQuestions[idx] = pair.b;
-    state.chosenSides[idx] = 'B';
-    els.categoryChoiceCard.classList.add('hidden');
-    loadQuestion(idx);
-  };
+  const q = state.activePuzzle.questions[idx];
+  state.chosenQuestions[idx] = q;
+  state.chosenSides[idx] = 'A';
+  if (els.categoryChoiceCard) els.categoryChoiceCard.classList.add('hidden');
+  loadQuestion(idx);
 }
 
 function startPackGame(pack, game, forceReplay = false) {
