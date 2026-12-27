@@ -12703,6 +12703,2197 @@ export const PUZZLES = [
                                    }
                       }
                   ]
+},
+  // Published automatically at 9:00 PM PT
+  {
+    "id":  17,
+    "date":  "2026-12-27",
+    "title":  "Brillion #17",
+    "questions":  [
+                      {
+                          "category":  "Geography",
+                          "prompt":  "Name a country whose English name contains the letter \"S\".",
+                          "hint":  "At least 25 sovereign countries contain the letter S.",
+                          "answers":  [
+                                          {
+                                              "name":  "Sao Tome and Principe",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Comoros",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Saint Vincent and the Grenadines",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Eswatini",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Lesotho",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Timor-Leste",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Saint Kitts and Nevis",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Guinea-Bissau",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Marshall Islands",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Micronesia",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Suriname",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Tajikistan",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Solomon Islands",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Kyrgyzstan",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Burkina Faso",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Seychelles",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "An ultra-niche Brillion pick in Geography — soaring all the way to the top of the sky!"
+                                          },
+                                          {
+                                              "name":  "Saint Lucia",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Turkmenistan",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Liechtenstein",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Mauritius",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Samoa",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "San Marino",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Botswana",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Sierra Leone",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Uzbekistan",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "South Sudan",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Laos",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Bosnia and Herzegovina",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Estonia",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Cyprus",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Barbados",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Kazakhstan",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Belarus",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Maldives",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Slovenia",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Senegal",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Tunisia",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "El Salvador",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Somalia",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Slovakia",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Serbia",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Honduras",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Sudan",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Sri Lanka",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Afghanistan",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Madagascar",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Syria",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Bangladesh",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Costa Rica",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Bahamas",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Malaysia",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "United Arab Emirates",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Singapore",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Austria",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Pakistan",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Philippines",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Israel",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Saudi Arabia",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Indonesia",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Netherlands",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "South Africa",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Sweden",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "South Korea",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Switzerland",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Spain",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Australia",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Russia",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "United States",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "alt":  {
+                                      "category":  "World Geography",
+                                      "prompt":  "Name a mountain or peak anywhere on Earth starting with \"M\" or \"O\".",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "mountains",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Monte Massico",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Monte Massico — a rare world geography pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Maol Chean-dearg",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Craddock",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Hungabee",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Dama Ali",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mittelhorn",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Morning",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Iliamna",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Waddington",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mont Panié",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Everest",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Fuji",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Vesuvius",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "Periodic Table",
+                          "prompt":  "Name a famous tree species. [Daily #17-2]",
+                          "hint":  "Trees from forests worldwide.",
+                          "answers":  [
+                                          {
+                                              "name":  "Citrusdal orange tree",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "An ultra-niche Brillion pick in Periodic Table — soaring all the way to the top of the sky!"
+                                          },
+                                          {
+                                              "name":  "Baobab",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Ginkgo",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Sequoia",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Birch",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Maple",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Oak",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Pine",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "wikiBank":  "trees",
+                          "alt":  {
+                                      "category":  "World Geography",
+                                      "prompt":  "Name an island anywhere in the world starting with \"M\" or \"O\".",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "islands",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Malmøya",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Malmøya — a rare world geography pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Maziwi Island",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Maly Island",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Maly Shantar",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Malo Island",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mitkof Island",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Miangas Island",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Onekotan",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mackenzie King Island",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Manuae",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Montserrat",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mallorca",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mindanao",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "Sports",
+                          "prompt":  "Name an \"Open\" or \"Cup\" sports tournament (name includes Open or Cup).",
+                          "hint":  "Narrowed deep-trivia challenge — 1,000+ verified answers!",
+                          "wikiBank":  "sports_competitions",
+                          "answers":  [
+                                          {
+                                              "name":  "2022 Women\u0027s Cricket World Cup",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "An ultra-niche Brillion pick matching this narrow challenge!"
+                                          },
+                                          {
+                                              "name":  "Evian Championship",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Copa Sudamericana",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Six Nations",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Davis Cup",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Giro d\u0027Italia",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Ryder Cup",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "UEFA Europa League",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "NBA Finals",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Stanley Cup",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Wimbledon",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Tour de France",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "The Masters",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "US Open",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Super Bowl",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "FIFA World Cup",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Olympic Games",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "rule":  {
+                                       "value":  [
+                                                     "open",
+                                                     "cup"
+                                                 ],
+                                       "type":  "contains_word_any"
+                                   },
+                          "alt":  {
+                                      "category":  "World Geography",
+                                      "prompt":  "Name a lake anywhere in the world starting with \"M\" or \"O\".",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "lakes",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Otter Lake",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Otter Lake — a rare world geography pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Okrúhle pleso",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Maloye Yeravnoye",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Ozero Sabro",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Möckeln",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Maindong Co",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Munozero",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mummelsee",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mandioré Lake",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Marsh Lake",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mälaren",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mývatn",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mjøsa",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "Food \u0026 Drink",
+                          "prompt":  "Name a drink, tea, coffee, or culinary specialty from anywhere in the world (containing the letter \"E\").",
+                          "hint":  "7,500+ verified drinks \u0026 dishes.",
+                          "wikiBank":  "world_foods",
+                          "answers":  [
+                                          {
+                                              "name":  "Pu-erh",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Yerba Mate",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Rooibos",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Kombucha",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Horchata",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Matcha",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Masala Chai",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Cold Brew",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "An ultra-niche Brillion pick in Food \u0026 Drink — soaring all the way to the top of the sky!"
+                                          },
+                                          {
+                                              "name":  "Oolong",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Espresso",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Latte",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Cappuccino",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Green Tea",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Coffee",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Tea",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Water",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Orange Juice",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "rule":  {
+                                       "value":  "e",
+                                       "type":  "contains_letter"
+                                   },
+                          "alt":  {
+                                      "category":  "World Culture",
+                                      "prompt":  "Name a museum anywhere in the world starting with \"M\" or \"O\".",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "museums",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Musée du Vieux Toulouse",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Musée du Vieux Toulouse — a rare world culture pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Mingachevir City History Museum",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Midgard Viking Centre",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Museum of the Dog",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Museo Sefardí",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Museum of Contemporary Art of Rosario",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Museu da Água",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Melikhovo",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Montefiore Windmill",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mondsee Abbey",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mausoleum at Halicarnassus",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Museum of Modern Art",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Museum of Philistine Culture",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "Everyday Objects",
+                          "prompt":  "Name an item you might pack in a suitcase for a trip.",
+                          "hint":  "Think beyond the obvious everyday staples — niche objects rise highest!",
+                          "wikiBank":  "everyday_objects",
+                          "answers":  [
+                                          {
+                                              "name":  "Induction furnace",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "Induction furnace — a clever, rarely-thought-of everyday object that rises straight to Brillion."
+                                          },
+                                          {
+                                              "name":  "Dopp Kit",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Collar Stays",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Shoe Horn",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Garment Steamer",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Luggage Scale",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Money Belt",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Neck Pillow",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Travel Adapter",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Luggage Tag",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Lint Roller",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Packing Cubes",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Sleep Mask",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Deodorant",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Sunglasses",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Pajamas",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Umbrella",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Hairbrush",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Sunscreen",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Toothbrush",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Socks",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Shirt",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Passport",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Phone Charger",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Underwear",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Shoes",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "alt":  {
+                                      "category":  "Architecture",
+                                      "prompt":  "Name a famous bridge starting with \"M\" or \"O\".",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "bridges",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Miloš Sýkora bridge",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Miloš Sýkora bridge — a rare architecture pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Okhtinsky No 3 Bridge",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Marmorbroen",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Most Barikádníků",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Malir River Bridge",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Marble Bridge",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Maribyrnong River Viaduct",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Metekhi bridge",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mellows Bridge",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mkapa Bridge",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mes Bridge",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Monnow Bridge",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mahatma Gandhi Setu",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "Famous People",
+                          "prompt":  "Name a famous novelist whose last name starts with \"A\", \"D\", or \"M\".",
+                          "hint":  "Narrowed deep-trivia challenge — 1,000+ verified answers!",
+                          "wikiBank":  "novelists",
+                          "answers":  [
+                                          {
+                                              "name":  "Patricia Kennealy-Morrison",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "An ultra-niche Brillion pick matching this narrow challenge!"
+                                          },
+                                          {
+                                              "name":  "Italo Calvino",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Jorge Luis Borges",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Kazuo Ishiguro",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Gabriel Garcia Marquez",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Haruki Murakami",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "George Orwell",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Virginia Woolf",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Leo Tolstoy",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Fyodor Dostoevsky",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Jane Austen",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Charles Dickens",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Mark Twain",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Stephen King",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "J. K. Rowling",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "J. R. R. Tolkien",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Agatha Christie",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "rule":  {
+                                       "value":  [
+                                                     "a",
+                                                     "d",
+                                                     "m"
+                                                 ],
+                                       "type":  "last_name_starts_with_any"
+                                   },
+                          "alt":  {
+                                      "category":  "Nature \u0026 Wildlife",
+                                      "prompt":  "Name a waterfall starting with \"M\" or \"O\".",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "waterfalls",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Okere Falls",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Okere Falls — a rare nature \u0026 wildlife pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Omanawa Falls",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Matakil Falls",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Oakley Creek waterfall",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Middle Quarry Cascade",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Middle Twin Falls",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mountview Falls",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Ozone Falls",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Millstream Falls",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Milmilgee Falls",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Murchison Falls",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Ouzoud Falls",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Maletsunyane Falls",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "Film \u0026 Stage",
+                          "prompt":  "Name a film or stage actor/actress. [Daily #17-7]",
+                          "hint":  "26,885+ verified actors \u0026 actresses!",
+                          "answers":  [
+                                          {
+                                              "name":  "Dhafer L\u0027Abidine",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "An ultra-niche Brillion gem out of tens of thousands — soaring to the peak of the sky!"
+                                          },
+                                          {
+                                              "name":  "Mads Mikkelsen",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Tilda Swinton",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Cillian Murphy",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Meryl Streep",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Tom Hanks",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "rule":  {
+                                       "value":  "a",
+                                       "type":  "contains_letter"
+                                   },
+                          "wikiBank":  "actors",
+                          "alt":  {
+                                      "category":  "Nature \u0026 Wildlife",
+                                      "prompt":  "Name a volcano starting with \"M\" or \"O\".",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "volcanoes",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Mbetpit",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Mbetpit — a rare nature \u0026 wildlife pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Mount Iō",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Tabor",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Monumento Natural de Los Ajaches",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Recheshnoi",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Dutton",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Overlord",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Osore",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mutnovsky",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Chōkai",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Ararat",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mauna Kea",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mount Erebus",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      }
+                  ]
 }
 ];
 
