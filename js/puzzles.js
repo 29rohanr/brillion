@@ -12714,53 +12714,186 @@ export const PUZZLES = [
   "category": "Geography",
   "prompt": "Name a country ranked in the bottom 5 of its continent by population.",
   "hint": "Think of microstates and small island or coastal nations across all 6 inhabited continents.",
-  "krillion": {
-    "text": "Sao Tome and Principe",
-    "fact": "Africa’s second-smallest sovereign nation, an equatorial island state in the Gulf of Guinea with roughly 230,000 residents."
-  },
-  "answers": {
-    "plankton": [
-      "Vatican City",
-      "Monaco",
-      "Maldives",
-      "Uruguay",
-      "Bhutan"
-    ],
-    "schooler": [
-      "San Marino",
-      "Liechtenstein",
-      "Andorra",
-      "Brunei",
-      "Bahrain",
-      "Seychelles",
-      "Paraguay",
-      "Bolivia"
-    ],
-    "rare": [
-      "Suriname",
-      "Guyana",
-      "Grenada",
-      "Dominica",
-      "Antigua and Barbuda",
-      "Cabo Verde",
-      "Djibouti",
-      "Timor-Leste"
-    ],
-    "deep_cut": [
-      "Nauru",
-      "Tuvalu",
-      "Palau",
-      "Marshall Islands",
-      "Micronesia",
-      "Saint Kitts and Nevis",
-      "Saint Vincent and the Grenadines",
-      "Comoros"
-    ]
-  },
-  "tooClever": [
+  "answers": [
     {
-      "text": "Vatican City",
-      "fact": "Vatican City is one of the most well-known answers to this prompt."
+      "name": "Sao Tome and Principe",
+      "tier": "brillion",
+      "aliases": [],
+      "quip": "Africa’s second-smallest sovereign nation, an equatorial island state in the Gulf of Guinea with roughly 230,000 residents."
+    },
+    {
+      "name": "Nauru",
+      "tier": "deep_cut",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Tuvalu",
+      "tier": "deep_cut",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Palau",
+      "tier": "deep_cut",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Marshall Islands",
+      "tier": "deep_cut",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Micronesia",
+      "tier": "deep_cut",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Saint Kitts and Nevis",
+      "tier": "deep_cut",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Saint Vincent and the Grenadines",
+      "tier": "deep_cut",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Comoros",
+      "tier": "deep_cut",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Suriname",
+      "tier": "rare",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Guyana",
+      "tier": "rare",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Grenada",
+      "tier": "rare",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Dominica",
+      "tier": "rare",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Antigua and Barbuda",
+      "tier": "rare",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Cabo Verde",
+      "tier": "rare",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Djibouti",
+      "tier": "rare",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Timor-Leste",
+      "tier": "rare",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "San Marino",
+      "tier": "schooler",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Liechtenstein",
+      "tier": "schooler",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Andorra",
+      "tier": "schooler",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Brunei",
+      "tier": "schooler",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Bahrain",
+      "tier": "schooler",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Seychelles",
+      "tier": "schooler",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Paraguay",
+      "tier": "schooler",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Bolivia",
+      "tier": "schooler",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Vatican City",
+      "tier": "plankton",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Monaco",
+      "tier": "plankton",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Maldives",
+      "tier": "plankton",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Uruguay",
+      "tier": "plankton",
+      "aliases": [],
+      "quip": ""
+    },
+    {
+      "name": "Bhutan",
+      "tier": "plankton",
+      "aliases": [],
+      "quip": ""
     }
   ]
 },
