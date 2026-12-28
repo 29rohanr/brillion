@@ -1,9 +1,9 @@
 // Brillion — Main Application Engine (Krillion-Matched Visuals, Sinking Answer & Tick-Only Audio)
-import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=116';
-import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=116';
-import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=116';
-import { BluffingBlightGame } from './blight.js?v=116';
-import { sound } from './sound.js?v=116';
+import { PUZZLES, TIERS, getRankBand } from './puzzles.js?v=117';
+import { matchAnswer, normalize, getAllTieredAnswers, getBrillionTwist, checkTwist } from './matcher.js?v=117';
+import { loadWikiBanks, preloadPuzzleMegaBanks, verifyLiveWithWikidata, enrichPuzzleFacts } from './wiki.js?v=117';
+import { BluffingBlightGame } from './blight.js?v=117';
+import { sound } from './sound.js?v=117';
 
 const QUESTION_TIME_SECONDS = 25;
 const STORAGE_KEY = 'brillion_save_v1';
@@ -335,7 +335,7 @@ function loadCreatorVaultIfLocal() {
 }
 
 function loadPacks() {
-  return fetch('./data/packs.json?v=116')
+  return fetch('./data/packs.json?v=117')
     .then(r => (r.ok ? r.json() : []))
     .then(data => { packsData = Array.isArray(data) ? data : []; return packsData; })
     .catch(() => []);
@@ -358,8 +358,8 @@ function applySavedTheme() {
 function loadAltChoices() {
   if (altChoicesPromise) return altChoicesPromise;
   altChoicesPromise = Promise.all([
-    fetch('./data/published_alts.json?v=116').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch('./data/alt_choices.json?v=116').then(r => (r.ok ? r.json() : [])).catch(() => ([]))
+    fetch('./data/published_alts.json?v=117').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('./data/alt_choices.json?v=117').then(r => (r.ok ? r.json() : [])).catch(() => ([]))
   ]).then(([pubMap, pool]) => {
     publishedAltsMap = (pubMap && typeof pubMap === 'object') ? pubMap : {};
     altChoicesData = Array.isArray(pool) ? pool : [];
