@@ -15996,6 +15996,1630 @@ export const PUZZLES = [
                                   }
                       }
                   ]
+},
+  // Published automatically at 9:00 PM PT
+  {
+    "id":  19,
+    "date":  "2026-12-29",
+    "title":  "Brillion #19",
+    "questions":  [
+                      {
+                          "category":  "Everyday Objects",
+                          "prompt":  "Name an item you might find in a bedroom closet that starts with \"A\".",
+                          "hint":  "Must match: that starts with \"A\". Rarer answers rise higher!",
+                          "wikiBank":  "everyday_objects",
+                          "rule":  {
+                                       "type":  "starts_with",
+                                       "value":  "A"
+                                   },
+                          "answers":  [
+                                          {
+                                              "name":  "Ancile",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "Ancile — a rare everyday objects pick matching \"that starts with \"A\"\"."
+                                          },
+                                          {
+                                              "name":  "Arm warmer",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "ASUS PadFone",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Ant",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Aulos",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Association football boots",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Air fryer",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Arak",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Aioli",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Antonov An-2",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Allium sativum",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Axe",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Avena sativa",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "alt":  {
+                                      "category":  "Pop Culture \u0026 Film",
+                                      "prompt":  "Name a romance movie starting with \"M\" or \"O\" whose name ends in \"E\" or contains \"A\" (at least 4 letters).",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "romance_movies",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Mere Sanam",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Mere Sanam — a rare pop culture \u0026 film pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Mai Ratima",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Manmadhan",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "One of Those",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mare Nostrum",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "My Son, My Son!",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "More Than Blue",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mississippi Masala",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Onegin",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "One from the Heart",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Maleficent",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mulholland Drive",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "My Fair Lady",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "Periodic Table",
+                          "prompt":  "Name a rock, gem, or mineral whose name contains the letter \"A\" and has at least 4 letters.",
+                          "hint":  "Minerals, gemstones \u0026 rock types.",
+                          "answers":  [
+                                          {
+                                              "name":  "tetra-auricupride",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "An ultra-niche Brillion pick in Periodic Table — soaring all the way to the top of the sky!"
+                                          },
+                                          {
+                                              "name":  "Tanzanite",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Malachite",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Obsidian",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Quartz",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Emerald",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Diamond",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "wikiBank":  "rocks_minerals",
+                          "alt":  {
+                                      "category":  "Pop Culture \u0026 Film",
+                                      "prompt":  "Name a TV drama series starting with \"M\" or \"O\" whose name starts with a letter from A–M and contains \"A\".",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "tv_dramas",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "One Foot in the Grave",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "One Foot in the Grave — a rare pop culture \u0026 film pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Ohsama Sentai King-Ohger",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Maestra: Strings of Truth",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "My Lady Jane",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mary Stayed Out All Night",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "One Life to Live",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "McMillan \u0026 Wife",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Master\u0027s Sun",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Moon Embracing the Sun",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mystery Science Theater 3000",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mr. Bean",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Money Heist",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Modern Family",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "Sports",
+                          "prompt":  "Name a famous professional tennis player (containing the letter \"A\").",
+                          "hint":  "7,900+ pro tennis players.",
+                          "wikiBank":  "tennis_champions",
+                          "answers":  [
+                                          {
+                                              "name":  "Goran Ivanisevic",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Gustavo Kuerten",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "An ultra-niche Brillion pick in Sports — soaring all the way to the top of the sky!"
+                                          },
+                                          {
+                                              "name":  "Marat Safin",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Justine Henin",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Li Na",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Andy Murray",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Carlos Alcaraz",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Iga Swiatek",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Pete Sampras",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Venus Williams",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Maria Sharapova",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Andre Agassi",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Bjorn Borg",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Roger Federer",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Rafael Nadal",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Novak Djokovic",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Serena Williams",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "rule":  {
+                                       "value":  "a",
+                                       "type":  "contains_letter"
+                                   },
+                          "alt":  {
+                                      "category":  "Literature \u0026 Books",
+                                      "prompt":  "Name a published book or novel starting with \"M\" or \"O\".",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "books_novels",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "My Sister\u0027s Keeper",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "My Sister\u0027s Keeper — a rare literature \u0026 books pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Martyrdom of Polycarp",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "On the Principles of Political Economy, And Taxation",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Marriage by Compulsion",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Moominland Midwinter",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mangala Sutta",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Oroonoko",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Orlando: A Biography",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Olonkho",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Murder on the Links",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Macbeth",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Othello",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Much Ado About Nothing",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "Food \u0026 Drink",
+                          "prompt":  "Name a famous food, dessert, snack, or culinary dish worldwide (containing the letter \"E\").",
+                          "hint":  "7,500+ verified global foods \u0026 dishes.",
+                          "wikiBank":  "world_foods",
+                          "answers":  [
+                                          {
+                                              "name":  "Garcinia parvifolia",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "An ultra-niche Brillion pick in Food \u0026 Drink — soaring all the way to the top of the sky!"
+                                          },
+                                          {
+                                              "name":  "Pootharekulu",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Baklava",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Kulfi",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Cannoli",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Churros",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Tiramisu",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Croissant",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Gelato",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Macaron",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Cheesecake",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Brownie",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Donut",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Pancake",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Ice Cream",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Chocolate Cake",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Pizza",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Cookies",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "rule":  {
+                                       "value":  "e",
+                                       "type":  "contains_letter"
+                                   },
+                          "alt":  {
+                                      "category":  "Famous People",
+                                      "prompt":  "Name an actor or actress starting with \"M\" or \"O\" whose name ends in \"E\" or contains \"A\" (at least 4 letters).",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "actors",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Morgan Fairchild",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Morgan Fairchild — a rare famous people pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "María Valverde",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mark Salling",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mamie Gummer",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Oleksii Reznikov",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mouni Roy",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Malaika Arora",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Moon Geun-young",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mallika Sherawat",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "O. J. Simpson",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Marilyn Monroe",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mikhail Gorbachev",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Marlene Dietrich",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "World History",
+                          "prompt":  "Name a famous historical event, battle, or treaty whose name contains the letter \"A\" and has at least 4 letters.",
+                          "hint":  "Landmark moments in world history.",
+                          "answers":  [
+                                          {
+                                              "name":  "Prunaru Charge",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "An ultra-niche starlight-to-brillion gem in World History!"
+                                          },
+                                          {
+                                              "name":  "Battle of Waterloo",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Magna Carta",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Treaty of Versailles",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "French Revolution",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "World War II",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Moon Landing",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "wikiBank":  "historical_events",
+                          "alt":  {
+                                      "category":  "Arts \u0026 Music",
+                                      "prompt":  "Name a singer or musician starting with \"M\" or \"O\" whose name starts with a letter from A–M and contains \"A\".",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "musicians_singers",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Mía Maestro",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Mía Maestro — a rare arts \u0026 music pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Olga Buzova",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Marni Nixon",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Marina Satti",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Monica",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Maria Malibran",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Olena Topolia",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mina",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Manu Chao",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Maddie Taylor",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Michael Jackson",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Marilyn Monroe",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Marlene Dietrich",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "Famous People",
+                          "prompt":  "Name a famous painter whose last name starts with \"M\", \"R\", or \"V\".",
+                          "hint":  "Narrowed deep-trivia challenge — 1,000+ verified answers!",
+                          "wikiBank":  "painters",
+                          "answers":  [
+                                          {
+                                              "name":  "Isidore Verheyden",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  "An ultra-niche Brillion pick matching this narrow challenge!"
+                                          },
+                                          {
+                                              "name":  "Cecil Higgs",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Artemisia Gentileschi",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Johannes Vermeer",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Gustav Klimt",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Caravaggio",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Hokusai",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Frida Kahlo",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Salvador Dali",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Rembrandt",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Claude Monet",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Andy Warhol",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Michelangelo",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Raphael",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Edvard Munch",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Leonardo da Vinci",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Vincent van Gogh",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Pablo Picasso",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "rule":  {
+                                       "value":  [
+                                                     "m",
+                                                     "r",
+                                                     "v"
+                                                 ],
+                                       "type":  "last_name_starts_with_any"
+                                   },
+                          "alt":  {
+                                      "category":  "Arts \u0026 Music",
+                                      "prompt":  "Name a band or musical group starting with \"M\" or \"O\" whose name contains the letter \"A\" and has at least 4 letters.",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "rock_pop_bands",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Ozomatli",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Ozomatli — a rare arts \u0026 music pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Opera IX",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "MSTRKRFT",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Make Them Suffer",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Moby Grape",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Madrugada",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Michael Schenker Group",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Magic!",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mountain",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Modjo",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Metallica",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "One Direction",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Modern Talking",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      },
+                      {
+                          "category":  "Literature",
+                          "prompt":  "Name a published book or novel whose title includes \"House\", \"Night\", \"Dark\", \"King\", \"Secret\", or \"World\".",
+                          "hint":  "Specific deep-trivia challenge — 1,500–5,000+ verified answers!",
+                          "answers":  [
+                                          {
+                                              "name":  "A House Divided",
+                                              "tier":  "brillion",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "In Boundlessness",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Middlemarch",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Beloved",
+                                              "tier":  "deep_cut",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Macbeth",
+                                              "tier":  "rare",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "Hamlet",
+                                              "tier":  "schooler",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          },
+                                          {
+                                              "name":  "The Great Gatsby",
+                                              "tier":  "plankton",
+                                              "aliases":  [
+
+                                                          ],
+                                              "quip":  ""
+                                          }
+                                      ],
+                          "wikiBank":  "books_novels",
+                          "rule":  {
+                                       "value":  [
+                                                     "house",
+                                                     "night",
+                                                     "dark",
+                                                     "king",
+                                                     "secret",
+                                                     "world"
+                                                 ],
+                                       "type":  "contains_word_any"
+                                   },
+                          "alt":  {
+                                      "category":  "Arts \u0026 Music",
+                                      "prompt":  "Name a musical instrument starting with \"M\" or \"O\" whose name ends in \"E\" or contains \"A\" (at least 4 letters).",
+                                      "hint":  "Must match: starting with \"M\" or \"O\". Rarer answers rise higher!",
+                                      "wikiBank":  "musical_instruments",
+                                      "rule":  {
+                                                   "type":  "starts_with_any",
+                                                   "value":  [
+                                                                 "M",
+                                                                 "O"
+                                                             ]
+                                               },
+                                      "answers":  [
+                                                      {
+                                                          "name":  "Mascioni opus 508",
+                                                          "tier":  "brillion",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  "Mascioni opus 508 — a rare arts \u0026 music pick matching \"starting with \"M\" or \"O\"\"."
+                                                      },
+                                                      {
+                                                          "name":  "Mascioni opus 946",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mascioni opus 947",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mascioni opus 1165",
+                                                          "tier":  "deep_cut",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mascioni opus 1050",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "mellotron",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "main organ of Nantes Cathedral",
+                                                          "tier":  "rare",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "organ of the Oiwake Church",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "organ of the Parnasus Hall",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "organ of the Positiv",
+                                                          "tier":  "schooler",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Oboe",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Mandolin",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      },
+                                                      {
+                                                          "name":  "Organ",
+                                                          "tier":  "plankton",
+                                                          "aliases":  [
+
+                                                                      ],
+                                                          "quip":  ""
+                                                      }
+                                                  ]
+                                  }
+                      }
+                  ]
 }
 ];
 
